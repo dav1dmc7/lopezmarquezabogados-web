@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RetirementChecker from '../../components/RetirementChecker.astro';
+---
+<Layout title="Simulador avanzado de jubilación y pensiones en España" description="Simula tu edad de jubilación, jubilación anticipada, cotizaciones y una estimación de pensión con reglas legales versionadas. Herramienta orientativa de López Márquez Abogados.">
+  <section class="section"><div class="container prose">
+    <span class="eyebrow">Seguridad Social · Barcelona y toda España</span>
+    <h1>Simulador avanzado de jubilación y pensiones</h1>
+    <p>Analiza una fecha y modalidad de jubilación cada vez con un motor determinista basado en reglas legales identificadas y revisables. Puedes repetir el cálculo y guardar cada informe para comparar escenarios. La herramienta diferencia la orientación sobre el acceso de la estimación económica, que solo se muestra cuando los datos de cotización son suficientes.</p>
+    <p>El objetivo no es sustituir el simulador oficial ni anticipar una resolución del INSS. Es ayudarte a detectar qué datos necesitas, qué modalidad conviene estudiar y qué consecuencias puede tener adelantar o demorar la jubilación.</p>
+  </div></section>
+  <RetirementChecker lang="es" />
+  <section class="section"><div class="container prose">
+    <h2>Qué analiza el simulador</h2>
+    <ul>
+      <li>Edad ordinaria de referencia según el año del hecho causante y el periodo cotizado.</li>
+      <li>Requisitos generales de jubilación ordinaria, anticipada voluntaria e involuntaria y demorada.</li>
+      <li>Periodos de anticipación y coeficientes reductores por meses y tramos de cotización.</li>
+      <li>Porcentaje de la base reguladora por meses cotizados.</li>
+      <li>Aplicación de la fórmula transitoria de base reguladora vigente en el ejercicio, cuando se aporta el historial mensual y los factores IPC necesarios.</li>
+      <li>Tope máximo de pensión y, para los ejercicios parametrizados, comprobación económica inicial del mínimo requerido para la anticipada voluntaria.</li>
+    </ul>
+    <h2>Qué datos hacen falta para estimar la cuantía</h2>
+    <p>La base reguladora no se obtiene del último salario ni de una media sencilla. Se necesitan las bases mensuales de los periodos legalmente computables, su actualización por IPC cuando proceda y el tratamiento correcto de las lagunas. Las bases de los últimos 24 meses se consideran nominalmente; las anteriores deben actualizarse según la regla legal aplicable. La integración de lagunas depende del régimen y de las circunstancias, por lo que la herramienta no rellena automáticamente meses vacíos.</p>
+    <p>Por prudencia, esta versión solo muestra una cuantía matemática cuando se ha aportado el periodo completo y los factores de actualización. No incorpora complementos a mínimos, complemento para la reducción de la brecha de género ni todas las situaciones especiales. Los resultados deben contrastarse con el informe oficial de vida laboral, las bases y la documentación del expediente.</p>
+    <h2>Casos que requieren estudio individual</h2>
+    <p>Autónomos, carreras mixtas, pluriactividad, Clases Pasivas, cotizaciones en otros países, discapacidad, mutualismo, actividades con coeficientes reductores, trabajo a tiempo parcial con particularidades y situaciones sujetas a legislación anterior necesitan reglas específicas. El motor las identifica como fuera de su ámbito validado y evita presentar una cuantía como si fuera completa.</p>
+    <h2>Fuentes oficiales</h2>
+    <ul>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener noreferrer">Ley General de la Seguridad Social, texto consolidado</a>.</li>
+      <li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28472/177422" target="_blank" rel="noopener noreferrer">Seguridad Social: edad y requisitos de jubilación</a>.</li>
+      <li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28475?changeLanguage=es" target="_blank" rel="noopener noreferrer">Seguridad Social: cuantía y base reguladora</a>.</li>
+      <li><a href="https://www.boe.es/eli/es/rdl/2026/12/15/46" target="_blank" rel="noopener noreferrer">Real Decreto-ley 46/2026: límites máximos y cuantías mínimas de 2027</a>.</li>
+    </ul>
+    <p><small>Motor de reglas versión 2026-12-17.10. Información general y estimación no vinculante. No constituye asesoramiento jurídico individual, resolución administrativa ni garantía de reconocimiento de una prestación.</small></p>
+  </div></section>
+</Layout>

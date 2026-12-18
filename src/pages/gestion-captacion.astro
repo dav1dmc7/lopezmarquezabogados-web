@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Panel de captación | López Márquez Abogados" description="Panel privado de captación, seguimiento de consultas y actividad del sitio web." noindex={true}>
+  <section class="section lm-dashboard" data-dashboard-root>
+    <div class="container">
+      <div class="lm-dashboard-header">
+        <div><p class="eyebrow">López Márquez Abogados · Gestión interna</p><h1>Panel de captación</h1><p class="lead">Visitas, consultas y seguimiento comercial. Los datos personales solo aparecen en este panel privado.</p></div>
+        <label class="lm-period">Periodo <select id="lm-period"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select></label>
+      </div>
+      <p id="lm-dashboard-status" class="callout" role="status">Cargando indicadores…</p>
+      <div class="lm-metric-grid" id="lm-metrics" aria-live="polite"></div>
+      <div class="lm-dashboard-grid">
+        <section class="lm-panel"><h2>Interés por áreas</h2><div id="lm-categories"></div></section>
+        <section class="lm-panel"><h2>Canales de contacto</h2><div id="lm-channels"></div></section>
+        <section class="lm-panel"><h2>Procedencia de visitas</h2><div id="lm-referrers"></div></section>
+        <section class="lm-panel"><h2>Evolución diaria</h2><div id="lm-daily"></div></section>
+        <section class="lm-panel"><h2>Páginas más consultadas</h2><div id="lm-pages"></div></section>
+        <section class="lm-panel"><h2>Páginas de entrada</h2><p class="small">Primera página vista en cada sesión con consentimiento.</p><div id="lm-landings"></div></section>
+        <section class="lm-panel"><h2>Recorridos frecuentes</h2><p class="small">Transiciones entre páginas dentro de la misma sesión.</p><div id="lm-journeys"></div></section>
+        <section class="lm-panel"><h2>Embudo de contacto</h2><div id="lm-funnel"></div></section>
+        <section class="lm-panel"><h2>Consultas por especialidad e idioma</h2><div id="lm-areas"></div></section>
+        <section class="lm-panel"><h2>Estado comercial</h2><div id="lm-pipeline-summary"></div></section>
+      </div>
+      <section class="lm-panel lm-leads-panel">
+        <div class="lm-panel-heading"><div><p class="eyebrow">Seguimiento manual</p><h2>Consultas recibidas</h2><p class="small">Cambia la fase tras revisar cada consulta. No se envían respuestas automáticas.</p></div></div>
+        <div class="lm-table-wrap"><table class="lm-leads-table"><thead><tr><th>Fecha</th><th>Persona</th><th>Área / idioma</th><th>Consulta</th><th>Estado comercial</th><th>Email</th></tr></thead><tbody id="lm-leads"><tr><td colspan="6">Cargando…</td></tr></tbody></table></div>
+      </section>
+      <p class="small lm-dashboard-footnote">Los visitantes, sesiones, páginas vistas y acciones se cuentan únicamente cuando la persona acepta la analítica opcional; no representan el total absoluto de tráfico. Las consultas registradas proceden de D1 y sí incluyen todos los formularios recibidos. La analítica no contiene nombres, emails, teléfonos, direcciones IP, texto de formularios ni expedientes. Los datos personales de consulta aparecen aquí porque el acceso está restringido a la única identidad autorizada.</p>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('[data-dashboard-root]');
+      if (!root) return;
+      const $ = (id) => document.getElementById(id);
+      const stageLabels = { new:'Nueva', under_review:'En revisión', qualified:'Cualificada', proposal_sent:'Propuesta enviada', client:'Cliente', not_accepted:'No aceptada', referred:'Derivada', spam:'Spam' };
+      const stages = Object.keys(stageLabels);
+      const number = (v) => new Intl.NumberFormat('es-ES').format(Number(v || 0));
+      const text = (value) => String(value ?? '');
+      const escape = (value) => text(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const rows = (items, labelKey, valueKey) => items?.length ? `<div class="lm-bars">${items.map((item) => `<div class="lm-bar-row"><span>${escape(item[labelKey])}</span><strong>${number(item[valueKey])}</strong></div>`).join('')}</div>` : '<p class="small">Todavía no hay datos para este periodo.</p>';
+      const status = (message, error = false) => { $('lm-dashboard-status').textContent = message; $('lm-dashboard-status').classList.toggle('is-error', error); };
+      const renderLeads = (leads) => {
+        $('lm-leads').innerHTML = leads.length ? leads.map((lead) => {
+          const ref = `LM-${text(lead.id).slice(0,8).toUpperCase()}`;
+          const date = new Date(lead.created_at).toLocaleDateString('es-ES');
+          const stageOptions = stages.map((stage) => `<option value="${stage}" ${lead.stage === stage ? 'selected' : ''}>${stageLabels[stage]}</option>`).join('');
+          const canDelete = ['not_accepted','referred','spam'].includes(lead.stage);
+          return `<tr data-lead-id="${escape(lead.id)}"><td>${date}<br><small>${ref}</small></td><td><strong>${escape(lead.name)}</strong><br><small>${escape(lead.phone || '')}</small></td><td>${escape(lead.area)}<br><small>${escape(lead.locale).toUpperCase()}</small></td><td><details><summary>Ver consulta</summary><p>${escape(lead.message)}</p><p class="small">Fecha relevante: ${escape(lead.relevant_date || 'No indicada')}</p><p class="small">Aviso interno: ${escape(lead.internal_notification_status || '—')} · Confirmación: ${escape(lead.customer_confirmation_status || '—')}</p></details></td><td><select class="lm-stage-select" aria-label="Estado de ${escape(lead.name)}">${stageOptions}</select>${canDelete ? `<button class="lm-delete-lead link-arrow" type="button" data-reference="${ref}">Eliminar registro</button>` : ''}</td><td><a href="mailto:${encodeURIComponent(lead.email)}">${escape(lead.email)}</a></td></tr>`;
+        }).join('') : '<tr><td colspan="6">No hay consultas en la base de datos.</td></tr>';
+        $('lm-leads').querySelectorAll('.lm-stage-select').forEach((select) => select.addEventListener('change', async (event) => {
+          const row = event.target.closest('tr');
+          try { const response = await fetch('/gestion-captacion/api/pipeline', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:row.dataset.leadId,stage:event.target.value}) }); if (!response.ok) throw new Error('No se pudo actualizar el estado.'); status('Estado comercial actualizado.'); await load(); }
+          catch (error) { status(error.message, true); }
+        }));
+        $('lm-leads').querySelectorAll('.lm-delete-lead').forEach((button) => button.addEventListener('click', async () => {
+          const reference = button.dataset.reference;
+          const confirmation = window.prompt(`Para eliminar el registro cerrado ${reference}, escribe exactamente su referencia:`);
+          if (confirmation !== reference) { status('Eliminación cancelada: la referencia no coincide.'); return; }
+          try { const response = await fetch('/gestion-captacion/api/delete-lead', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({reference,confirmation}) }); if (!response.ok) throw new Error('No se pudo eliminar. Comprueba que la consulta está cerrada como no aceptada, derivada o spam.'); status('Registro eliminado.'); await load(); }
+          catch (error) { status(error.message, true); }
+        }));
+      };
+      const load = async () => {
+        status('Actualizando indicadores…');
+        try {
+          const response = await fetch(`/gestion-captacion/api/dashboard?days=${$('lm-period').value}`, { credentials:'same-origin', headers:{Accept:'application/json'} });
+          if (response.status === 401 || response.status === 403) throw new Error('Sesión de acceso caducada o no autorizada. Vuelve a entrar con tu email autorizado.');
+          if (!response.ok) throw new Error('No se han podido cargar los indicadores.');
+          const data = await response.json();
+          const t = data.totals || {};
+          const stageTotal = (stage) => Number((data.pipeline || []).find((item) => item.stage === stage)?.total || 0);
+          const metrics = [['Visitantes con consentimiento',t.visitors],['Sesiones con consentimiento',t.sessions],['Páginas vistas medibles',t.page_views],['Clics reales en contacto',t.contact_clicks],['Sesiones con clic de contacto',t.contact_click_sessions],['Clics en CTA',t.cta_clicks],['Formularios iniciados',t.form_starts],['Envíos intentados',t.form_submit_attempts],['Errores de formulario',t.form_errors],['Consultas registradas',data.enquiry_count || 0],['Cualificadas',stageTotal('qualified')],['Propuestas enviadas',stageTotal('proposal_sent')],['Clientes contratados',stageTotal('client')]];
+          $('lm-metrics').innerHTML = metrics.map(([label,value]) => `<article class="lm-metric"><span>${label}</span><strong>${number(value)}</strong></article>`).join('');
+          $('lm-categories').innerHTML = rows(data.categories,'page_category','sessions');
+          $('lm-channels').innerHTML = rows(data.channels,'channel','events');
+          $('lm-referrers').innerHTML = rows(data.referrers,'referrer_host','sessions');
+          $('lm-daily').innerHTML = rows(data.daily,'day','visitors');
+          $('lm-pages').innerHTML = rows(data.pages,'path','page_views');
+          $('lm-landings').innerHTML = rows(data.landing_pages,'path','sessions');
+          $('lm-journeys').innerHTML = data.journeys?.length ? `<div class=\"lm-bars\">${data.journeys.map((item)=>`<div class=\"lm-bar-row\"><span>${escape(item.from_path)} → ${escape(item.next_path)}</span><strong>${number(item.transitions)}</strong></div>`).join('')}</div>` : '<p class=\"small\">Todavía no hay suficientes recorridos con consentimiento.</p>';
+          $('lm-funnel').innerHTML = rows([{label:'Sesiones',value:t.sessions},{label:'Clics de contacto',value:t.contact_clicks},{label:'Inicio de formulario',value:t.form_starts},{label:'Envíos intentados',value:t.form_submit_attempts},{label:'Consultas registradas (todos los formularios)',value:data.enquiry_count || 0},{label:'Consultas cualificadas',value:stageTotal('qualified')},{label:'Clientes',value:stageTotal('client')}],'label','value');
+          $('lm-areas').innerHTML = data.enquiries_by_area?.length ? `<div class="lm-bars">${data.enquiries_by_area.map((item)=>`<div class="lm-bar-row"><span>${escape(item.area)} · ${escape(item.locale).toUpperCase()}</span><strong>${number(item.total)}</strong></div>`).join('')}</div>` : '<p class="small">Sin consultas en este periodo.</p>';
+          $('lm-pipeline-summary').innerHTML = rows((data.pipeline || []).map((item)=>({stage:stageLabels[item.stage] || item.stage,total:item.total})),'stage','total');
+          renderLeads(data.recent_leads || []);
+          status(`Datos actualizados · últimos ${data.days} días. La analítica solo cuenta sesiones con consentimiento.`);
+        } catch (error) { status(error.message || 'Error al cargar los datos.', true); }
+      };
+      $('lm-period').addEventListener('change', load);
+      load();
+    })();
+  </script>
+</Layout>

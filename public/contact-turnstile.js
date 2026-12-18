@@ -6,20 +6,17 @@
   if (!(container instanceof HTMLElement) || !(tokenField instanceof HTMLInputElement)) return;
 
   const isEnglish = container.dataset.locale === 'en';
+  const isCatalan = container.dataset.locale === 'ca';
   let widgetId;
   let scriptLoading = false;
 
   const showStatus = (kind) => {
     if (!(status instanceof HTMLElement)) return;
-    const messages = isEnglish
-      ? {
-          expired: 'The security check expired. Please complete it again.',
-          unavailable: 'The security check could not be loaded. Retry it, or contact us by email or WhatsApp. The form has not been sent.'
-        }
-      : {
-          expired: 'La comprobación de seguridad ha caducado. Complétala de nuevo.',
-          unavailable: 'No se ha podido cargar la comprobación de seguridad. Reinténtala o escríbenos por email o WhatsApp. El formulario no se ha enviado.'
-        };
+    const messages = isCatalan
+      ? { expired: 'La comprovació de seguretat ha caducat. Torna-la a completar.', unavailable: 'No s’ha pogut carregar la comprovació de seguretat. Torna-ho a provar o contacta amb nosaltres per correu electrònic o WhatsApp. El formulari no s’ha enviat.' }
+      : isEnglish
+        ? { expired: 'The security check expired. Please complete it again.', unavailable: 'The security check could not be loaded. Retry it, or contact us by email or WhatsApp. The form has not been sent.' }
+        : { expired: 'La comprobación de seguridad ha caducado. Complétala de nuevo.', unavailable: 'No se ha podido cargar la comprobación de seguridad. Reinténtala o escríbenos por email o WhatsApp. El formulario no se ha enviado.' };
     status.textContent = messages[kind] || messages.unavailable;
     status.hidden = false;
     if (retryButton instanceof HTMLButtonElement) retryButton.hidden = false;
@@ -62,7 +59,7 @@
       widgetId = window.turnstile.render(container, {
         sitekey: container.dataset.sitekey,
         action: 'contact',
-        language: isEnglish ? 'en' : 'es',
+        language: isCatalan ? 'ca' : isEnglish ? 'en' : 'es',
         theme: 'light',
         size: 'compact',
         responseField: false,

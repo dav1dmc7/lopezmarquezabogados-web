@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CatalanContactForm from './CatalanContactForm.astro';
+import ExtranjeriaTriage from './ExtranjeriaTriage.astro';
+import CompanySelfAssessment from './CompanySelfAssessment.astro';
+import IndemnizacionCalculator from './IndemnizacionCalculator.astro';
+
+interface CatalanPageData {
+  path: string;
+  sourcePath: string;
+  eyebrow: string;
+  title: string;
+  seoTitle: string;
+  description: string;
+  lead: string;
+  bodyHtml: string;
+  noindex?: boolean;
+}
+interface Props { page: CatalanPageData; }
+const { page } = Astro.props;
+const isHome = page.path === '/ca/';
+const isContact = page.path === '/ca/contacte';
+const isConfirmation = page.path === '/ca/consulta-rebuda';
+const noindex = Boolean(page.noindex) || import.meta.env.PUBLIC_CATALAN_RELEASE_ENABLED !== 'true';
+const confirmation = Astro.url.searchParams.get('confirmation') === 'sent' ? 'sent' : 'pending';
+const reference = Astro.url.searchParams.get('reference') || '';
+const pathLabel = page.path.split('/').filter(Boolean).slice(-1)[0]?.replace(/-/g, ' ') || 'Inici';
+const related = page.path.startsWith('/ca/dret-laboral')
+  ? [{ href: '/ca/dret-laboral', label: 'Dret laboral' }, { href: '/ca/recursos/primeres-hores-despres-acomiadament', label: 'Guies laborals' }]
+  : page.path.startsWith('/ca/estrangeria')
+    ? [{ href: '/ca/estrangeria', label: 'Estrangeria' }, { href: '/ca/recursos/arrelament-dos-anys-2026', label: 'Guies d’estrangeria' }]
+    : page.path.startsWith('/ca/empreses')
+      ? [{ href: '/ca/empreses', label: 'Empreses' }, { href: '/ca/dret-laboral/assessorament-empreses', label: 'Assessorament laboral' }]
+      : [{ href: '/ca/recursos', label: 'Recursos' }, { href: '/ca/actualitat-juridica', label: 'Actualitat jurídica' }];
+---
+<Layout title={page.seoTitle} description={page.description} noindex={noindex}>
+  <section class="page-hero catalan-page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Fil d’Ariadna"><a href="/ca/">Inici</a><span aria-hidden="true">·</span><span aria-current="page">{page.eyebrow || pathLabel}</span></nav>
+      <span class="eyebrow">{page.eyebrow}</span>
+      <h1>{page.title}</h1>
+      <p>{page.lead}</p>
+      {!isContact && !isConfirmation && <div class="hero-actions page-hero-actions">
+        <a class="btn btn-dark" href="/ca/contacte" data-track="primary_cta_click">Consultar la meva situació</a>
+        <a class="btn btn-outline" href={related[0].href} data-track="secondary_cta_click">{related[0].label}</a>
+      </div>}
+    </div>
+  </section>
+  {isContact ? <CatalanContactForm /> : isConfirmation ? (
+    <section class="section"><div class="container narrow catalan-confirmation">
+      <span class="eyebrow">Confirmació de recepció</span>
+      <h2>{confirmation === 'sent' ? 'Hem rebut la teva consulta.' : 'La teva consulta s’ha desat.'}</h2>
+      <p>{confirmation === 'sent' ? 'Hem enviat un correu de confirmació a l’adreça que has indicat.' : 'La consulta ha quedat registrada. La confirmació per correu electrònic està pendent.'}</p>
+      {reference && <p><strong>Referència: {reference}</strong></p>}
+      <p>Revisarem la informació inicial i, si cal, ens posarem en contacte amb tu per aclarir algun punt o explicar-te el pas següent.</p>
+      <p class="small">Enviar una consulta no implica l’acceptació de l’encàrrec ni suspèn cap termini legal.</p>
+      <a class="btn btn-dark" href="/ca/">Tornar a l’inici</a>
+    </div></section>
+  ) : (
+    <>
+      {page.path === '/ca/estrangeria' && <ExtranjeriaTriage lang="ca" />}
+      {page.path === '/ca/empreses' && <CompanySelfAssessment lang="ca" />}
+      <section class="section catalan-content-section"><div class="container prose catalan-content" set:html={page.bodyHtml}></div></section>
+      {page.path === '/ca/dret-laboral/indemnitzacio-acomiadament' && <IndemnizacionCalculator lang="ca" />}
+      <section class="section catalan-bottom-cta"><div class="container"><div class="contact-card"><span class="eyebrow">López Márquez Abogados · Barcelona</span><h2>Vols revisar la teva situació?</h2><p>Explica’ns els fets principals i les dates rellevants. Valorarem quin pot ser el pas següent.</p><a class="btn btn-dark" href="/ca/contacte" data-track="primary_cta_click">Enviar una consulta</a></div></div></section>
+    </>
+  )}
+</Layout>

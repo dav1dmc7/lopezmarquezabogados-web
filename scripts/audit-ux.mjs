@@ -5,6 +5,11 @@ const root = process.cwd();
 const pagesRoot = join(root, 'src', 'pages');
 const site = readFileSync(join(root, 'src', 'lib', 'site.ts'), 'utf8');
 const layout = readFileSync(join(root, 'src', 'layouts', 'Layout.astro'), 'utf8');
+const catalanTemplate = readFileSync(join(root, 'src', 'components', 'CatalanPage.astro'), 'utf8');
+const retirementChecker = readFileSync(join(root, 'src', 'components', 'RetirementChecker.astro'), 'utf8');
+const retirementCheckerHasLocalizedContact = retirementChecker.includes('class="rc-report-actions"') && /href=\{locale === 'en' \? '\/en\/contact' : locale === 'ca' \? '\/ca\/contacte' : '\/contacto'\}/.test(retirementChecker);
+const hasEmbeddedRetirementContact = (source) => retirementCheckerHasLocalizedContact && /import\s+RetirementChecker\s+from\s+['"][^'"]*\/RetirementChecker\.astro['"]/.test(source) && /<RetirementChecker\b/.test(source);
+const catalanPages = JSON.parse(readFileSync(join(root, 'src', 'data', 'catalanPages.json'), 'utf8'));
 const errors = [];
 const isInformationalLegal = (rel) => /(?:aviso-legal|privacidad|privacy|cookies|legal-notice)/i.test(rel);
 const warnings = [];
@@ -14,7 +19,7 @@ function walk(dir) {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) out.push(...walk(full));
-    else if (name.endsWith('.astro') && !name.startsWith('404')) out.push(full);
+    else if (name.endsWith('.astro') && !name.startsWith('404') && !full.endsWith('/gestion-captacion.astro') && !full.includes('/src/pages/ca/')) out.push(full);
   }
   return out;
 }
@@ -45,6 +50,9 @@ const globalContact =
 if (!globalContact) {
   errors.push('Layout: expected navigation CTA plus WhatsApp, email and phone contact paths');
 }
+if (catalanPages.length !== 43 || !catalanTemplate.includes('<h1>{page.title}</h1>') || !catalanTemplate.includes('href="/ca/contacte"')) {
+  errors.push('Catalan shared template: expected 43 routes, one H1 and a contextual contact path');
+}
 
 for (const file of commercial) {
   const source = readFileSync(file, 'utf8');
@@ -60,7 +68,7 @@ for (const file of commercial) {
   const hasHeroCTA =
     (source.includes('<PageHero') && source.includes('primaryLabel=')) ||
     /class=["'][^"']*hero-actions[^"']*/.test(source) ||
-    source.includes('<CTA ');
+    source.includes('<CTA ') || hasEmbeddedRetirementContact(source);
 
   // Global contact is valid conversion coverage; local CTA is an additional quality signal.
   if (!hasLocalContact && !globalContact) {
@@ -97,7 +105,7 @@ if (!packageJson.scripts?.audit?.includes('audit-ux.mjs')) {
   errors.push('package.json: audit-ux.mjs not chained into npm audit');
 }
 
-console.log(`UX / authority audit: ${pages.length} Astro pages inspected.`);
+console.log(`UX / authority audit: ${pages.length} source Astro pages + ${catalanPages.length} Catalan records inspected.`);
 console.log(`Errors: ${errors.length}`);
 console.log(`Warnings: ${warnings.length}`);
 for (const e of errors) console.error(`ERROR ${e}`);

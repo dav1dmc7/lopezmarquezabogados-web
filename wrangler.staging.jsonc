@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lopezmarquezabogados-staging",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-09-28",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "lopezmarquez_consultas",
+      "database_name": "lopezmarquez-consultas-staging",
+      "database_id": "f2a4e291-9dc3-4cfa-bb26-91de4b36645f",
+      "remote": true
+    }
+  ],
+  "vars": {
+    "STAGING_MODE": "true",
+    "TURNSTILE_REQUIRED": "true",
+    "TURNSTILE_TEST_MODE": "true",
+    "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA"
+  }
+}

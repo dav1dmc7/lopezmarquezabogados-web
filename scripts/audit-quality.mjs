@@ -30,7 +30,7 @@ if (layout.includes('mobile-conversion-bar') || layout.includes('floating-contac
 if (!layout.includes('class="nav-cta"') || !layout.includes('href={site.whatsapp}')) errors.push('Layout.astro: primary contact and WhatsApp paths missing');
 if (!layout.includes('twitter:title') || !layout.includes('twitter:description') || !layout.includes('twitter:image')) errors.push('Layout.astro: Twitter card metadata incomplete');
 if (!hero.includes("const isWorkersDev = Astro.url.hostname.endsWith('.workers.dev');")) errors.push('PageHero.astro: workers.dev guard missing');
-if (!hero.includes('{!isWorkersDev && <script type="application/ld+json"')) errors.push('PageHero.astro: breadcrumb JSON-LD still emitted on workers.dev');
+if (!hero.includes("const isStagingBuild = import.meta.env.PUBLIC_STAGING_BUILD === 'true';") || !/\{!isWorkersDev\s*&&\s*!isStagingBuild\s*&&\s*<script type="application\/ld\+json"/.test(hero)) errors.push('PageHero.astro: breadcrumb JSON-LD must be suppressed for workers.dev and staging builds');
 if (!cta.includes('href={href}') || !cta.includes('site.whatsapp') || !cta.includes('site.emailHref')) errors.push('CTA.astro: primary contact action or written alternatives missing');
 if (!contact.includes('data-endpoint="/api/contact"')) errors.push('contacto.astro: direct form endpoint missing');
 if (!/name="email"/.test(contact)) errors.push('contacto.astro: email field missing');

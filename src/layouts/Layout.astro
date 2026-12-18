@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, localizedPathMap } from '../lib/site';
+import { site, localizedPathMap, catalanPathMap, catalanSourcePathMap } from '../lib/site';
 
 interface Props {
   title: string;
@@ -14,18 +14,29 @@ const canonicalUrl = canonical.replace(/\/$/, '') || site.url;
 const pageTitle = title.includes('López Márquez') ? title : `${title} | López Márquez Abogados`;
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isEnglish = pathname.startsWith('/en');
-const pageLang = isEnglish ? 'en' : 'es';
-const hasLocalizedAlternate = Boolean(localizedPathMap[pathname]);
-const languageHref = localizedPathMap[pathname] || (isEnglish ? '/' : '/en');
-const xDefaultHref = hasLocalizedAlternate
-  ? (isEnglish ? new URL(languageHref, site.url).toString() : canonicalUrl)
-  : site.url;
-const languageLabel = isEnglish ? 'Español' : 'English';
-const languageAria = isEnglish
-  ? (hasLocalizedAlternate ? 'Ver la versión en español de esta página' : 'Ver la página principal en español')
-  : (hasLocalizedAlternate ? 'View the English version of this page' : 'View the English home page');
+const isCatalan = pathname === '/ca' || pathname.startsWith('/ca/');
+const catalanReleaseEnabled = import.meta.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true';
+// Show Catalan in the language switcher on staging without opening the production SEO release gate.
+const catalanPreviewNavigationEnabled = import.meta.env.PUBLIC_CATALAN_NAV_ENABLED === 'true';
+const catalanNavigationEnabled = catalanReleaseEnabled || catalanPreviewNavigationEnabled;
+const pageLang = isCatalan ? 'ca' : isEnglish ? 'en' : 'es';
+const countryLabel = isCatalan ? 'Espanya' : isEnglish ? 'Spain' : 'España';
+const regionLabel = isCatalan ? 'Catalunya' : isEnglish ? 'Catalonia' : 'Cataluña';
+const spanishPath = isCatalan ? (catalanSourcePathMap[pathname] || '/') : isEnglish ? (localizedPathMap[pathname] || '/') : pathname;
+const englishHref = localizedPathMap[spanishPath] || (spanishPath === '/' ? '/en' : '/en');
+const catalanHref = catalanPathMap[spanishPath] || '/ca/';
+const hasEnglishAlternate = Boolean(localizedPathMap[spanishPath]);
+const hasCatalanAlternate = catalanReleaseEnabled && Boolean(catalanPathMap[spanishPath]);
+const showCatalanLanguageLink = catalanNavigationEnabled && Boolean(catalanPathMap[spanishPath]);
+const isStagingBuild = import.meta.env.PUBLIC_STAGING_BUILD === 'true';
 const isWorkersDev = Astro.url.hostname.endsWith('.workers.dev');
-const effectiveNoindex = noindex || isWorkersDev;
+const isContactPage = pathname === '/contacto' || pathname === '/en/contact' || pathname === '/ca/contacte';
+const effectiveNoindex = noindex || isStagingBuild || isWorkersDev || (isCatalan && !catalanReleaseEnabled);
+const languageLinks = [
+  { code: 'ES', href: spanishPath, label: 'Español' },
+  ...(hasEnglishAlternate || !isCatalan ? [{ code: 'EN', href: englishHref, label: 'English' }] : []),
+  ...(showCatalanLanguageLink || isCatalan ? [{ code: 'CA', href: catalanHref, label: 'Català' }] : [])
+];
 const isNavActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 
@@ -35,7 +46,7 @@ const businessSchema = {
   '@id': `${site.url}#legal-service`,
   name: site.name,
   url: site.url,
-  description: isEnglish ? site.descriptionEn : site.description,
+  description: isCatalan ? site.descriptionCa : isEnglish ? site.descriptionEn : site.description,
   telephone: site.phone,
   email: site.email,
   image: `${site.url}/og-image.png`,
@@ -44,30 +55,30 @@ const businessSchema = {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,
     addressLocality: site.address.locality,
-    addressRegion: site.address.region,
+    addressRegion: regionLabel,
     postalCode: site.address.postalCode,
     addressCountry: site.address.country
   },
   areaServed: [
     { '@type': 'City', name: 'Barcelona' },
-    { '@type': 'AdministrativeArea', name: 'Catalonia' },
-    { '@type': 'Country', name: isEnglish ? 'Spain' : 'España' }
+    { '@type': 'AdministrativeArea', name: regionLabel },
+    { '@type': 'Country', name: countryLabel }
   ],
-  knowsAbout: isEnglish
+  knowsAbout: isCatalan ? ['Dret laboral', 'Acomiadaments', 'Estrangeria', 'Nacionalitat espanyola per residència', 'Assessorament laboral a empreses'] : isEnglish
     ? ['Employment law', 'Dismissal', 'Immigration law', 'Spanish nationality', 'Employment advice for companies']
     : ['Derecho laboral', 'Despidos laborales', 'Extranjería', 'Nacionalidad española por residencia', 'Asesoramiento laboral a empresas'],
   sameAs: [site.instagram],
   hasMap: site.maps,
-  serviceType: isEnglish
+  serviceType: isCatalan ? ['Dret laboral', 'Estrangeria', 'Assessorament laboral a empreses'] : isEnglish
     ? ['Employment law', 'Immigration law', 'Employment advice for companies']
     : ['Derecho Laboral', 'Extranjería', 'Asesoramiento laboral a empresas'],
-  availableLanguage: ['es', 'en'],
+  availableLanguage: catalanReleaseEnabled ? ['es', 'en', 'ca'] : ['es', 'en'],
   contactPoint: {
     '@type': 'ContactPoint',
-    contactType: isEnglish ? 'English-speaking enquiries' : 'Consultas jurídicas',
+    contactType: isCatalan ? 'Consultes jurídiques en català' : isEnglish ? 'English-speaking enquiries' : 'Consultas jurídicas',
     telephone: site.phone,
     email: site.email,
-    availableLanguage: ['es', 'en']
+    availableLanguage: catalanReleaseEnabled ? ['es', 'en', 'ca'] : ['es', 'en']
   }
 };
 
@@ -102,13 +113,13 @@ const webPageSchema = {
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#15261f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={canonicalUrl} />
+    {!isStagingBuild && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={isEnglish ? 'en_GB' : 'es_ES'} />
+    <meta property="og:locale" content={isCatalan ? 'ca_ES' : isEnglish ? 'en_GB' : 'es_ES'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!isStagingBuild && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={`${site.url}/og-image.png`} />
     <meta property="og:image:alt" content={site.name} />
     <meta property="og:image:type" content="image/png" />
@@ -119,10 +130,11 @@ const webPageSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${site.url}/og-image.png`} />
     <title>{pageTitle}</title>
-    {!effectiveNoindex && hasLocalizedAlternate && <>
-      <link rel="alternate" hreflang="es" href={isEnglish ? new URL(languageHref, site.url).toString() : canonicalUrl} />
-      <link rel="alternate" hreflang="en" href={isEnglish ? canonicalUrl : new URL(languageHref, site.url).toString()} />
-      <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+    {!effectiveNoindex && <>
+      <link rel="alternate" hreflang="es" href={new URL(spanishPath === '/' ? '/' : spanishPath, site.url).toString()} />
+      {hasEnglishAlternate && <link rel="alternate" hreflang="en" href={new URL(englishHref, site.url).toString()} />}
+      {hasCatalanAlternate && <link rel="alternate" hreflang="ca" href={new URL(catalanHref, site.url).toString()} />}
+      <link rel="alternate" hreflang="x-default" href={new URL(spanishPath, site.url).toString()} />
     </>}
     {!effectiveNoindex && <>
       <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
@@ -134,18 +146,31 @@ const webPageSchema = {
 </head>
   <body>
     <div class="lm-progress" aria-hidden="true"></div>
-    <a class="skip-link" href="#contenido">{isEnglish ? 'Skip to content' : 'Ir al contenido'}</a>
+    <a class="skip-link" href="#contenido">{isCatalan ? 'Ves al contingut' : isEnglish ? 'Skip to content' : 'Ir al contenido'}</a>
     <div class="site-shell">
       <div class="scroll-progress" aria-hidden="true"></div>
       <header class="site-header">
         <div class="container nav-wrap">
-          <a class="brand" href={isEnglish ? '/en' : '/'} aria-label={isEnglish ? `${site.name} — home` : `${site.name} — inicio`} data-track="logo_click"><img class="brand-logo" src="/brand/logo.svg" width="168" height="48" alt={site.name} decoding="async" /></a>
-          <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label={isEnglish ? 'Open menu' : 'Abrir menú'}>{isEnglish ? 'Menu' : 'Menú'}</button>
-          <nav id="main-nav" class="main-nav" aria-label={isEnglish ? 'Primary navigation' : 'Navegación principal'}>
-            {isEnglish ? (
+          <a class="brand" href={isCatalan ? '/ca/' : isEnglish ? '/en' : '/'} aria-label={isCatalan ? `${site.name} — inici` : isEnglish ? `${site.name} — home` : `${site.name} — inicio`} data-track="logo_click"><img class="brand-logo" src="/brand/logo.svg" width="168" height="48" alt={site.name} decoding="async" /></a>
+          {!isContactPage && <a class="mobile-contact-cta" href={isCatalan ? '/ca/contacte' : isEnglish ? '/en/contact' : '/contacto'} data-track="primary_cta_click">{isCatalan ? 'Contactar' : isEnglish ? 'Contact' : 'Consultar'}</a>}
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label={isCatalan ? 'Obrir el menú' : isEnglish ? 'Open menu' : 'Abrir menú'}>{isEnglish ? 'Menu' : 'Menú'}</button>
+          <nav id="main-nav" class="main-nav" aria-label={isCatalan ? 'Navegació principal' : isEnglish ? 'Primary navigation' : 'Navegación principal'}>
+            {isCatalan ? (
+              <>
+                <a href="/ca/dret-laboral" aria-current={isNavActive('/ca/dret-laboral') ? 'page' : undefined}>Dret laboral</a>
+                <a href="/ca/dret-laboral/simulador-jubilacio" aria-current={isNavActive('/ca/dret-laboral/simulador-jubilacio') ? 'page' : undefined}>Jubilació</a>
+                <a href="/ca/estrangeria" aria-current={isNavActive('/ca/estrangeria') ? 'page' : undefined}>Estrangeria</a>
+                <a href="/ca/empreses" aria-current={isNavActive('/ca/empreses') ? 'page' : undefined}>Empreses</a>
+                <a href="/ca/altres-arees" aria-current={isNavActive('/ca/altres-arees') ? 'page' : undefined}>Altres àrees</a>
+                <a href="/ca/recursos" aria-current={isNavActive('/ca/recursos') ? 'page' : undefined}>Recursos</a>
+                <a href="/ca/actualitat-juridica" aria-current={isNavActive('/ca/actualitat-juridica') ? 'page' : undefined}>Actualitat</a>
+                <a href="/ca/el-despatx" aria-current={isNavActive('/ca/el-despatx') ? 'page' : undefined}>Despatx</a>
+              </>
+            ) : isEnglish ? (
               <>
                 <a href="/en/immigration" aria-current={isNavActive('/en/immigration') ? 'page' : undefined}>Immigration</a>
                 <a href="/en/employment" aria-current={isNavActive('/en/employment') ? 'page' : undefined}>Employment</a>
+                <a href="/en/employment/retirement-checker" aria-current={isNavActive('/en/employment/retirement-checker') ? 'page' : undefined}>Retirement</a>
                 <a href="/en/business" aria-current={isNavActive('/en/business') ? 'page' : undefined}>Business</a>
                 <a href="/en/about" aria-current={isNavActive('/en/about') ? 'page' : undefined}>About</a>
                 <a href="/en/resources" aria-current={isNavActive('/en/resources') ? 'page' : undefined}>Resources</a>
@@ -154,6 +179,7 @@ const webPageSchema = {
             ) : (
               <>
                 <a href="/laboral" aria-current={isNavActive('/laboral') ? 'page' : undefined}>Laboral</a>
+                <a href="/laboral/simulador-jubilacion" aria-current={isNavActive('/laboral/simulador-jubilacion') ? 'page' : undefined}>Jubilación</a>
                 <a href="/extranjeria" aria-current={isNavActive('/extranjeria') ? 'page' : undefined}>Extranjería</a>
                 <a href="/empresas" aria-current={isNavActive('/empresas') ? 'page' : undefined}>Empresas</a>
                 <a href="/otras-areas" aria-current={isNavActive('/otras-areas') ? 'page' : undefined}>Otras áreas</a>
@@ -162,8 +188,10 @@ const webPageSchema = {
                 <a href="/sobre-nosotros" aria-current={isNavActive('/sobre-nosotros') ? 'page' : undefined}>Despacho</a>
               </>
             )}
-            <a class="language-switch" href={languageHref} aria-label={languageAria} data-track="language_switch_click">{languageLabel}</a>
-            <a href={isEnglish ? '/en/contact' : '/contacto'} data-track="primary_cta_click" class="nav-cta">{isEnglish ? 'Contact the firm' : 'Enviar consulta'}</a>
+            <div class="language-switch-group" aria-label={isCatalan ? "Canviar d’idioma" : isEnglish ? "Change language" : "Cambiar de idioma"}>
+              {languageLinks.map((language) => <a class="language-switch" href={language.href} aria-current={pageLang === language.code.toLowerCase() ? 'page' : undefined} aria-label={language.label} data-track="language_switch_click">{language.code === 'CA' ? 'Català' : language.code}</a>)}
+            </div>
+            <a href={isCatalan ? '/ca/contacte' : isEnglish ? '/en/contact' : '/contacto'} data-track="primary_cta_click" class="nav-cta">{isCatalan ? 'Enviar consulta' : isEnglish ? 'Contact the firm' : 'Enviar consulta'}</a>
           </nav>
         </div>
       </header>
@@ -174,38 +202,57 @@ const webPageSchema = {
         <div class="container footer-grid">
           <div>
             <img class="footer-logo" src="/brand/logo.svg" width="170" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <p class="footer-note">{isEnglish ? 'Employment · Immigration · Business · Barcelona' : 'Derecho Laboral · Extranjería · Empresas · Barcelona'}</p>
+            <p class="footer-note">{isCatalan ? 'Dret laboral · Estrangeria · Empreses · Barcelona' : isEnglish ? 'Employment · Immigration · Business · Barcelona' : 'Derecho Laboral · Extranjería · Empresas · Barcelona'}</p>
           </div>
           <div>
-            <p class="footer-label">{isEnglish ? 'Office' : 'Despacho'}</p>
-            <a href={site.maps} target="_blank" rel="noopener noreferrer" data-track="maps_click" aria-label={`${site.address.street}, ${site.address.postalCode} ${site.address.locality}, Spain`}>
+            <p class="footer-label">{isCatalan ? 'Despatx' : isEnglish ? 'Office' : 'Despacho'}</p>
+            <a href={site.maps} target="_blank" rel="noopener noreferrer" data-track="maps_click" aria-label={`${site.address.street}, ${site.address.postalCode} ${site.address.locality}, ${countryLabel}`}>
               <span class="footer-address-line">{site.address.street}</span>
-              <span class="footer-address-line">{site.address.postalCode} {site.address.locality}, Spain</span>
+              <span class="footer-address-line">{site.address.postalCode} {site.address.locality}, {countryLabel}</span>
             </a>
             <a href={site.phoneHref} data-track="phone_click">{site.phone}</a>
             <a href={site.emailHref} data-track="email_click">{site.email}</a>
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">{isEnglish ? 'WhatsApp the firm' : 'Escribir por WhatsApp'}</a>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">{isCatalan ? 'Escriure per WhatsApp' : isEnglish ? 'WhatsApp the firm' : 'Escribir por WhatsApp'}</a>
           </div>
           <div>
-            <p class="footer-label">{isEnglish ? 'Main services' : 'Principales servicios'}</p>
-            {(isEnglish ? site.areasEn : site.areas).map((area) => <a href={area.href}>{area.title}</a>)}
-            <a href={isEnglish ? '/en/faqs' : '/preguntas-frecuentes'}>{isEnglish ? 'FAQs' : 'Preguntas frecuentes'}</a>
-            <a href={isEnglish ? '/en/resources' : '/recursos'}>{isEnglish ? 'Resources' : 'Recursos'}</a>
-            <a href={isEnglish ? '/en/legal-updates' : '/actualidad-juridica'}>{isEnglish ? 'Legal updates' : 'Actualidad jurídica'}</a>
-            <a href={isEnglish ? '/en/contact' : '/contacto'}>{isEnglish ? 'Contact' : 'Contacto'}</a>
+            <p class="footer-label">{isCatalan ? 'Serveis principals' : isEnglish ? 'Main services' : 'Principales servicios'}</p>
+            {(isCatalan ? site.areasCa : isEnglish ? site.areasEn : site.areas).map((area) => <a href={area.href}>{area.title}</a>)}
+            <a href={isCatalan ? '/ca/preguntes-frequents' : isEnglish ? '/en/faqs' : '/preguntas-frecuentes'}>{isCatalan ? 'Preguntes freqüents' : isEnglish ? 'FAQs' : 'Preguntas frecuentes'}</a>
+            <a href={isCatalan ? '/ca/recursos' : isEnglish ? '/en/resources' : '/recursos'}>{isEnglish ? 'Resources' : 'Recursos'}</a>
+            <a href={isCatalan ? '/ca/actualitat-juridica' : isEnglish ? '/en/legal-updates' : '/actualidad-juridica'}>{isCatalan ? 'Actualitat jurídica' : isEnglish ? 'Legal updates' : 'Actualidad jurídica'}</a>
+            <a href={isCatalan ? '/ca/contacte' : isEnglish ? '/en/contact' : '/contacto'}>{isCatalan ? 'Contacte' : isEnglish ? 'Contact' : 'Contacto'}</a>
           </div>
         </div>
         <div class="container footer-bottom">
           <span>© {new Date().getFullYear()} {site.name}</span>
           <span class="footer-legal-links">
-            <a href={isEnglish ? '/en/legal-notice' : '/aviso-legal'}>{isEnglish ? 'Legal notice' : 'Aviso legal'}</a>
-            <a href={isEnglish ? '/en/privacy' : '/privacidad'}>{isEnglish ? 'Privacy' : 'Privacidad'}</a>
-            <a href={isEnglish ? '/en/cookies' : '/cookies'}>{isEnglish ? 'Cookies' : 'Cookies'}</a>
+            <a href={isCatalan ? '/ca/avis-legal' : isEnglish ? '/en/legal-notice' : '/aviso-legal'}>{isCatalan ? 'Avís legal' : isEnglish ? 'Legal notice' : 'Aviso legal'}</a>
+            <a href={isCatalan ? '/ca/privacitat' : isEnglish ? '/en/privacy' : '/privacidad'}>{isCatalan ? 'Privacitat' : isEnglish ? 'Privacy' : 'Privacidad'}</a>
+            <a href={isCatalan ? '/ca/cookies' : isEnglish ? '/en/cookies' : '/cookies'}>Cookies</a>
+            <button type="button" class="footer-consent-manage" id="lm-consent-manage">{isCatalan ? 'Preferències de galetes' : isEnglish ? 'Cookie preferences' : 'Preferencias de cookies'}</button>
           </span>
         </div>
       </footer>
 
     </div>
+
+    <section id="lm-consent-banner" class="lm-consent-banner" role="dialog" aria-modal="false" aria-labelledby="lm-consent-title" hidden>
+      <div class="lm-consent-copy">
+        <p class="eyebrow">{isCatalan ? 'Opcions de privacitat' : isEnglish ? 'Privacy choices' : 'Privacidad'}</p>
+        <h2 id="lm-consent-title">{isCatalan ? 'Tria si permets l’analítica opcional' : isEnglish ? 'Choose whether to allow optional analytics' : 'Elige si permites la analítica opcional'}</h2>
+        <p>{isCatalan ? 'Les funcions essencials del web funcionen igual amb qualsevol opció. Si acceptes, fem servir analítica pròpia per entendre les visites, la navegació i les accions de contacte. No enviem noms, correus, telèfons ni missatges de consulta a l’analítica.' : isEnglish ? 'Essential site functions work either way. If you accept, we use first-party analytics to understand visits, navigation and contact actions. We never send names, emails, phone numbers or enquiry text to analytics.' : 'La web funciona igual con cualquiera de las opciones. Si aceptas, usamos analítica propia para comprender visitas, navegación y acciones de contacto. Nunca enviamos nombres, emails, teléfonos ni mensajes de consulta a la analítica.'} <a href={isCatalan ? '/ca/privacitat' : isEnglish ? '/en/privacy' : '/privacidad'}>{isCatalan ? 'Política de privacitat' : isEnglish ? 'Privacy notice' : 'Política de privacidad'}</a>.</p>
+        <div id="lm-consent-settings-panel" class="lm-consent-settings" hidden>
+          <label><input id="lm-consent-analytics" type="checkbox" /> {isCatalan ? 'Permetre l’analítica opcional' : isEnglish ? 'Allow optional analytics' : 'Permitir analítica opcional'}</label>
+          <p class="small">{isCatalan ? 'Les dades dels esdeveniments d’analítica es conserven fins a 90 dies. Pots canviar aquesta opció en qualsevol moment.' : isEnglish ? 'Analytics event data is retained for up to 90 days. You can change this choice at any time.' : 'Los eventos de analítica se conservan hasta 90 días. Puedes cambiar esta decisión cuando quieras.'}</p>
+          <button type="button" class="btn btn-dark" id="lm-consent-save">{isCatalan ? 'Desar la meva opció' : isEnglish ? 'Save my choice' : 'Guardar mi elección'}</button>
+        </div>
+      </div>
+      <div class="lm-consent-actions">
+        <button type="button" class="btn btn-dark" id="lm-consent-accept">{isCatalan ? 'Acceptar l’analítica opcional' : isEnglish ? 'Accept optional analytics' : 'Aceptar analítica opcional'}</button>
+        <button type="button" class="btn btn-outline" id="lm-consent-reject">{isCatalan ? 'Rebutjar l’analítica opcional' : isEnglish ? 'Reject optional analytics' : 'Rechazar analítica opcional'}</button>
+        <button type="button" class="link-arrow" id="lm-consent-settings">{isCatalan ? 'Personalitzar' : isEnglish ? 'Personalise' : 'Personalizar'}</button>
+      </div>
+    </section>
 
     <script src="/site.js" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f6d617066f68494b9cb6908f20ba6764"}'></script>

@@ -10,17 +10,19 @@
   const emailButton = document.querySelector('#calculadora-email');
   if (!(form instanceof HTMLFormElement) || !result || !error || !amount || !summary || !daysOutput || !monthsOutput || !capOutput) return;
 
-  const en = form.closest('.calculator-shell')?.dataset.locale === 'en';
+  const locale = form.closest('.calculator-shell')?.dataset.locale || 'es';
+  const en = locale === 'en';
+  const ca = locale === 'ca';
   const cutoff = new Date(Date.UTC(2012, 1, 12));
-  const euro = new Intl.NumberFormat(en ? 'en-GB' : 'es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
+  const euro = new Intl.NumberFormat(en ? 'en-GB' : ca ? 'ca-ES' : 'es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
   const t = {
-    missingDates: en ? 'Enter both dates to calculate the estimate.' : 'Introduce las dos fechas para realizar la estimación.',
-    invalidDates: en ? 'The dismissal date cannot be earlier than the employment start date.' : 'La fecha de despido no puede ser anterior a la fecha de inicio.',
-    invalidSalary: en ? 'Enter a valid annual gross salary.' : 'Introduce un salario bruto anual válido.',
-    months: (n) => en ? `${n} ${n === 1 ? 'month' : 'months'}` : `${n} ${n === 1 ? 'mes' : 'meses'}`,
-    days: (n) => en ? `${n.toFixed(2)} days` : `${n.toFixed(2).replace('.', ',')} días`,
-    cap: (n) => en ? `Cap: ${money(n)}` : money(n),
-    legacy: en ? ' The historical tranche is calculated under the transitional unfair-dismissal rule; the file still requires professional review.' : ' El tramo histórico se calcula con la regla transitoria prevista para improcedencia; la revisión del expediente sigue siendo necesaria.'
+    missingDates: ca ? 'Introdueix les dues dates per calcular l’estimació.' : en ? 'Enter both dates to calculate the estimate.' : 'Introduce las dos fechas para realizar la estimación.',
+    invalidDates: ca ? 'La data d’acomiadament no pot ser anterior a la data d’inici de la relació laboral.' : en ? 'The dismissal date cannot be earlier than the employment start date.' : 'La fecha de despido no puede ser anterior a la fecha de inicio.',
+    invalidSalary: ca ? 'Introdueix un salari brut anual vàlid.' : en ? 'Enter a valid annual gross salary.' : 'Introduce un salario bruto anual válido.',
+    months: (n) => ca ? `${n} ${n === 1 ? 'mes' : 'mesos'}` : en ? `${n} ${n === 1 ? 'month' : 'months'}` : `${n} ${n === 1 ? 'mes' : 'meses'}`,
+    days: (n) => ca ? `${n.toFixed(2).replace('.', ',')} dies` : en ? `${n.toFixed(2)} days` : `${n.toFixed(2).replace('.', ',')} días`,
+    cap: (n) => en ? `Cap: ${money(n)}` : ca ? `Límit: ${money(n)}` : money(n),
+    legacy: ca ? ' El tram anterior al canvi normatiu es calcula d’acord amb la regla transitòria d’improcedència; cal revisar professionalment l’expedient.' : en ? ' The historical tranche is calculated under the transitional unfair-dismissal rule; the file still requires professional review.' : ' El tramo histórico se calcula con la regla transitoria prevista para improcedencia; la revisión del expediente sigue siendo necesaria.'
   };
 
   const parseDate = (value) => {
@@ -50,7 +52,7 @@
     const rawDays = months * (20 / 12);
     const capAmount = daily * 360;
     const amount = Math.min(rawDays * daily, capAmount);
-    return { amount, days: amount / daily, months, cap: capAmount, summary: en ? `${t.months(months)} of service · 20 days of salary per year, capped at 12 monthly payments.` : `${t.months(months)} de servicio · 20 días de salario por año, con un máximo de 12 mensualidades.`, legacy: false };
+    return { amount, days: amount / daily, months, cap: capAmount, summary: ca ? `${t.months(months)} de servei · 20 dies de salari per any, amb un màxim de 12 mensualitats.` : en ? `${t.months(months)} of service · 20 days of salary per year, capped at 12 monthly payments.` : `${t.months(months)} de servicio · 20 días de salario por año, con un máximo de 12 mensualidades.`, legacy: false };
   };
 
   const calculateUnfair = (start, end, annualSalary) => {
@@ -60,7 +62,7 @@
       const rawDays = months * (33 / 12);
       const capAmount = daily * 720;
       const amount = Math.min(rawDays * daily, capAmount);
-      return { amount, days: amount / daily, months, cap: capAmount, summary: en ? `${t.months(months)} of service · 33 days of salary per year, capped at 24 monthly payments.` : `${t.months(months)} de servicio · 33 días de salario por año, con un máximo de 24 mensualidades.`, legacy: false };
+      return { amount, days: amount / daily, months, cap: capAmount, summary: ca ? `${t.months(months)} de servei · 33 dies de salari per any, amb un màxim de 24 mensualitats.` : en ? `${t.months(months)} of service · 33 days of salary per year, capped at 24 monthly payments.` : `${t.months(months)} de servicio · 33 días de salario por año, con un máximo de 24 mensualidades.`, legacy: false };
     }
 
     const preEnd = end < cutoff ? end : new Date(cutoff.getTime() - 86400000);
@@ -74,7 +76,7 @@
     const legacyCap = Math.min(preDays * daily, daily * 1260);
     const capAmount = preDays > 720 ? legacyCap : standardCap;
     const amount = Math.min(rawAmount, capAmount);
-    return { amount, days: amount / daily, months: serviceMonths(start, end), cap: capAmount, summary: en ? `Contract signed before 12 February 2012 · ${t.months(preMonths)} at 45 days/year before the cutoff and ${t.months(postMonths)} at 33 days/year after it.` : `Contrato anterior al 12/02/2012 · ${t.months(preMonths)} a 45 días/año antes del corte y ${t.months(postMonths)} a 33 días/año después.`, legacy: true };
+    return { amount, days: amount / daily, months: serviceMonths(start, end), cap: capAmount, summary: ca ? `Contracte anterior al 12/02/2012 · ${t.months(preMonths)} a 45 dies/any abans del tall i ${t.months(postMonths)} a 33 dies/any després.` : en ? `Contract signed before 12 February 2012 · ${t.months(preMonths)} at 45 days/year before the cutoff and ${t.months(postMonths)} at 33 days/year after it.` : `Contrato anterior al 12/02/2012 · ${t.months(preMonths)} a 45 días/año antes del corte y ${t.months(postMonths)} a 33 días/año después.`, legacy: true };
   };
 
   form.addEventListener('submit', (event) => {
@@ -97,9 +99,9 @@
 
     if (emailButton instanceof HTMLAnchorElement) {
       const email = form.dataset.email;
-      const message = en ? 'Hello, I used the López Márquez Abogados severance calculator and would like to review my case.' : 'Hola, he usado la calculadora de indemnización de López Márquez Abogados y quisiera revisar mi caso.';
+      const message = ca ? 'Bon dia, he fet servir la calculadora d’indemnització de López Márquez Abogados i voldria revisar el meu cas.' : en ? 'Hello, I used the López Márquez Abogados severance calculator and would like to review my case.' : 'Hola, he usado la calculadora de indemnización de López Márquez Abogados y quisiera revisar mi caso.';
       if (email) {
-        emailButton.href = `mailto:${email}?subject=${encodeURIComponent(en ? 'Dismissal severance review' : 'Revisión de estimación de indemnización por despido')}&body=${encodeURIComponent(message)}`;
+        emailButton.href = `mailto:${email}?subject=${encodeURIComponent(ca ? 'Revisió de la indemnització per acomiadament' : en ? 'Dismissal severance review' : 'Revisión de estimación de indemnización por despido')}&body=${encodeURIComponent(message)}`;
         emailButton.hidden = false;
       }
     }

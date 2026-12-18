@@ -3,25 +3,27 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../lib/site';
 ---
-<Layout title="Política de privacidad | López Márquez Abogados" description="Información sobre el tratamiento de datos personales y las consultas enviadas a través de la web." noindex={true}>
-<PageHero eyebrow="Información legal" title="Política de privacidad" description="Cómo se tratan los datos enviados mediante esta web y cómo ejercer tus derechos." />
+<Layout title="Política de privacidad | López Márquez Abogados" description="Información sobre consultas, analítica, proveedores y ejercicio de derechos." noindex={true}>
+<PageHero eyebrow="Información legal" title="Política de privacidad" description="Cómo se tratan los datos de las consultas y la información técnica de navegación." />
 <section class="section"><div class="container prose">
-  <h2>1. Contacto y tratamiento de consultas</h2>
-  <p>El canal de contacto se identifica públicamente como <strong>{site.name}</strong>. Para comunicaciones relacionadas con privacidad: <a href={site.emailHref}>{site.email}</a>.</p>
-  <h2>2. Datos tratados</h2>
-  <p>Según lo que incluyas en una consulta, pueden tratarse nombre, email, teléfono si lo facilitas, área jurídica, fecha relevante, contenido del mensaje, página de origen y datos técnicos necesarios para proteger el servicio. No envíes DNI, NIE, pasaporte, datos bancarios ni información médica en el primer contacto.</p>
-  <h2>3. Finalidades y bases jurídicas</h2>
-  <p>Los datos se utilizan para recibir y responder consultas, comprender el asunto y su posible urgencia, valorar si encaja con los servicios ofrecidos, gestionar una posible relación profesional y proteger la seguridad del formulario. La base jurídica dependerá del tratamiento concreto y podrá incluir el consentimiento expresado al enviar el formulario y las medidas precontractuales solicitadas por la persona interesada.</p>
-  <h2>4. Destinatarios</h2>
-  <p>El acceso se limita a quienes necesitan gestionar la consulta y a proveedores que prestan servicios de alojamiento, infraestructura web, almacenamiento, seguridad y envío de comunicaciones. Esos proveedores deben tratar los datos de acuerdo con las funciones y garantías aplicables a cada servicio.</p>
-  <h2>5. Transferencias internacionales</h2>
-  <p>Los proveedores tecnológicos pueden operar desde distintos países. Cuando un tratamiento implique una transferencia internacional de datos, deberán aplicarse los mecanismos y garantías previstos por la normativa de protección de datos que correspondan a esa operación.</p>
-  <h2>6. Conservación</h2>
-  <p>Los datos se conservan durante el tiempo necesario para gestionar la consulta y realizar el seguimiento solicitado. Posteriormente, se eliminan o dejan de estar disponibles para uso ordinario cuando ya no son necesarios, sin perjuicio de los plazos exigibles para cumplir obligaciones legales o atender posibles reclamaciones.</p>
+  <p><strong>Nota de revisión:</strong> antes de publicar esta política como versión definitiva deben incorporarse y verificarse la identidad jurídica exacta del responsable del tratamiento, sus datos registrales/profesionales y la información contractual vigente de los proveedores y transferencias. Esta página permanece excluida de indexación mientras se completa esa comprobación.</p>
+  <h2>1. Consultas enviadas al despacho</h2>
+  <p>El formulario permite recibir una primera descripción de la situación. Según lo que la persona decida facilitar, se tratan nombre, dirección de email, teléfono opcional, área, fecha relevante y texto de la consulta. También se conserva la fecha de recepción, el idioma, la ruta de origen y estados técnicos de entrega de las notificaciones. No se deben incluir DNI, NIE, pasaporte, datos bancarios, documentación médica ni otros datos sensibles en el primer contacto.</p>
+  <h2>2. Finalidades y bases jurídicas</h2>
+  <p>La información de contacto se utiliza para recibir y responder la consulta, valorar su posible encaje y urgencia, realizar las comprobaciones profesionales necesarias antes de aceptar un encargo y gestionar la relación precontractual o profesional cuando corresponda. La base jurídica debe determinarse para cada finalidad concreta: puede incluir medidas precontractuales solicitadas por la persona, el consentimiento que resulte aplicable y el cumplimiento de obligaciones legales o profesionales.</p>
+  <h2>3. Analítica opcional y consentimiento</h2>
+  <p>La analítica propia solo se activa cuando el visitante acepta expresamente la opción de analítica opcional. Si la rechaza o no elige, el sistema propio no crea identificadores ni envía eventos. La decisión se guarda en una cookie técnica de preferencias denominada <code>lm_consent</code>, con una duración máxima de 180 días, que solo registra la elección. La preferencia puede modificarse desde el enlace «Preferencias de cookies» del pie de página.</p>
+  <p>Con consentimiento, la web usa un identificador aleatorio de visitante durante un máximo de 90 días y un identificador de sesión que se renueva tras 30 minutos de inactividad. Los eventos propios se conservan durante un máximo de 90 días y después se eliminan automáticamente. Se registran páginas, categoría temática, idioma, acciones de contacto, profundidad de lectura y uso de herramientas. No se registran nombres, emails, teléfonos, mensajes, campos del formulario, direcciones IP, agentes de usuario, cadenas de consulta ni URLs de referencia completas.</p>
+  <h2>4. Proveedores tecnológicos</h2>
+  <p>La infraestructura web y el almacenamiento de consultas utilizan servicios de Cloudflare. La base de datos de staging se ha creado en la jurisdicción de la Unión Europea y no contiene datos reales de clientes. Los avisos y confirmaciones de correo se envían mediante Resend. Cloudflare Turnstile se utiliza para comprobar que el formulario no está siendo enviado por automatismos. Antes de publicar la versión definitiva deben verificarse los acuerdos, ubicaciones efectivas de tratamiento, subencargados, mecanismos de transferencia y garantías contractuales aplicables a cada servicio.</p>
+  <h2>5. Conservación de consultas</h2>
+  <p>La retención de eventos analíticos está limitada a 90 días. Esta regla no se aplica a los datos de consultas. Las consultas y los expedientes profesionales deben conservarse durante el tiempo que resulte necesario según su estado, las obligaciones legales y profesionales y los posibles plazos de responsabilidad. No se ha activado un borrado automático de consultas: el plazo máximo concreto para consultas no aceptadas debe ser aprobado por el responsable del tratamiento antes de la puesta en producción del sistema de eliminación.</p>
+  <p>El panel interno permite marcar una consulta como no aceptada, derivada o spam y, solo después de ese cierre y de una confirmación expresa de su referencia, eliminarla manualmente. Las consultas contratadas no pueden eliminarse desde ese control. Las eliminaciones realizadas deben quedar sujetas a la política documental y de conservación del despacho.</p>
+  <h2>6. Destinatarios y acceso</h2>
+  <p>Las consultas solo deben ser accesibles para las personas autorizadas que las gestionan y para proveedores que presten los servicios necesarios. El panel de captación está protegido mediante Cloudflare Access y restringido a una única identidad autorizada. La información personal del formulario no se envía al sistema de analítica.</p>
   <h2>7. Derechos</h2>
-  <p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición y portabilidad cuando proceda, y retirar el consentimiento cuando el tratamiento se base en él. Escribe a <a href={site.emailHref}>{site.email}</a> indicando el derecho que deseas ejercer.</p>
-  <p>También puedes reclamar ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>
-  <h2>8. Seguridad y datos sensibles</h2>
-  <p>La web aplica medidas técnicas y organizativas proporcionadas para gestionar las consultas. El formulario inicial no requiere documentos ni categorías especiales de datos. Si es necesario revisar documentación, se indicará el canal adecuado.</p>
+  <p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición y portabilidad cuando proceda, así como retirar un consentimiento cuando el tratamiento se base en él. Para ejercer tus derechos, contacta con <a href={site.emailHref}>{site.email}</a>. También puedes presentar una reclamación ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>
+  <h2>8. Seguridad y contacto</h2>
+  <p>La web incorpora controles de origen, límites de tamaño, protección antiautomatismos, validación de servidor, conexiones HTTPS y acceso restringido al panel. La dirección pública de contacto es <a href={site.emailHref}>{site.email}</a>. El envío de un formulario no formaliza por sí mismo un encargo profesional ni suspende plazos legales.</p>
 </div></section>
 </Layout>

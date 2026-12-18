@@ -66,3 +66,12 @@ git diff --check
 ```
 
 Prueba de producción: enviar una consulta de prueba en español e inglés, comprobar ambos correos, comprobar ambos `Reply-To` y verificar los estados de D1.
+
+
+## Nueva fase: staging, Turnstile y Access
+
+Se ha creado una D1 vacía `lopezmarquez-consultas-staging` (ID `f2a4e291-9dc3-4cfa-bb26-91de4b36645f`) con jurisdicción UE. Aplicar las migraciones únicamente con `npm run db:migrate:staging`. El Worker de staging se llama `lopezmarquezabogados-staging`, no usa rutas de dominio público y tiene `STAGING_MODE=true`, por lo que nunca envía emails.
+
+El widget productivo `LMA Contact Form` usa modo Managed, hostnames apex y www, y clave pública `0x4AAAAAAGbiJ94IFX5FWd16`. La clave secreta no se guarda en el repositorio. Antes de publicar el HTML que muestra el widget, guardar en el Worker el secreto mediante `npx wrangler secret put TURNSTILE_SECRET_KEY` y activar `TURNSTILE_REQUIRED=true` en el mismo despliegue. No activar solo un lado: el formulario podría quedar bloqueado.
+
+El panel de captación se encuentra en `/gestion-captacion`, protegido por Cloudflare Access y además por validación JWT en el Worker. El acceso está limitado a `itciardavid@gmail.com` mediante Email OTP.

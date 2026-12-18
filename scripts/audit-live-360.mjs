@@ -323,6 +323,32 @@ if (liveContact?.body) {
     detail: `Se encontró un plazo de respuesta publicado que debe validarse con la capacidad real del despacho: ${promiseMatches.join(', ')}`,
   });
 }
+const liveLegalNotice = endpointResults.find(x => x.path === '/aviso-legal');
+const livePrivacyNotice = endpointResults.find(x => x.path === '/privacidad');
+const legalNoticeText = textContent(liveLegalNotice?.body || '');
+const privacyNoticeText = textContent(livePrivacyNotice?.body || '');
+const hasOperatorDisclosure = /\b(?:NIF|CIF|denominaci[oó]n social|registro mercantil|colegiaci[oó]n|colegio profesional)\b/i.test(legalNoticeText);
+const hasControllerDisclosure = /\b(?:responsable del tratamiento|responsable de los datos|data controller|controller identity)\b/i.test(privacyNoticeText);
+const legalSiteSource = srcByFile.get(path.join(ROOT, 'src', 'lib', 'site.ts')) || '';
+const legalIdentityConfigExists = /\b(?:legalOperatorName|dataControllerName|professionalBody|barRegistration|taxId)\s*:/i.test(legalSiteSource);
+if (!hasOperatorDisclosure || !hasControllerDisclosure || !legalIdentityConfigExists) {
+  report.findings.push({
+    severity: 'ALTO',
+    area: 'Identidad legal y privacidad',
+    url: liveLegalNotice?.requested || new URL('/aviso-legal', BASE).href,
+    file: 'src/lib/site.ts; src/pages/aviso-legal.astro; src/pages/privacidad.astro',
+    detail: `La inspección actual no encuentra una identidad legal verificable del operador/controlador y sus datos profesionales en la configuración y páginas públicas (operador: ${hasOperatorDisclosure ? 'señales textuales detectadas' : 'no detectado'}; responsable de datos: ${hasControllerDisclosure ? 'identificación textual detectada' : 'no identificado'}). La marca y el canal de contacto no bastan para que esta auditoría certifique la información obligatoria; revisión legal y datos reales pendientes.`,
+  });
+}
+if (!/\b(?:Resend|Cloudflare\s+D1)\b/i.test(privacyNoticeText) || !/\b(?:Estados Unidos|EE\.?\s*UU\.?|United States|U\.S\.)\b/i.test(privacyNoticeText)) {
+  report.findings.push({
+    severity: 'MEDIO',
+    area: 'Proveedores y transferencias',
+    url: livePrivacyNotice?.requested || new URL('/privacidad', BASE).href,
+    file: 'src/pages/privacidad.astro',
+    detail: 'La política pública no identifica con suficiente precisión el almacenamiento de consultas en Cloudflare D1 ni el envío de correo por Resend y su procesamiento en Estados Unidos; confirmar los proveedores activos y completar el aviso con el alcance, las garantías y la retención reales.',
+  });
+}
 const sitemap = endpointResults.find(x => x.path === '/sitemap.xml');
 let routeUrls = [];
 let sitemapFetchedSuccessfully = false;

@@ -20,6 +20,7 @@ const layout = read('src/layouts/Layout.astro');
 const site = read('src/lib/site.ts');
 const siteJs = read('public/site.js');
 const packageSource = read('package.json');
+const robots = read('public/robots.txt');
 
 const internalTone = [
   /informaci[oó]n jur[ií]dica [uú]til, sin convertirla en asesoramiento autom[aá]tico/i,
@@ -42,6 +43,9 @@ if (!layout.includes("aria-current={isNavActive('/actualidad-juridica') ? 'page'
 if (!layout.includes('og:image:width') || !layout.includes('twitter:image')) errors.push('Layout: social metadata incomplete');
 if (!layout.includes('hreflang')) errors.push('Layout: hreflang missing');
 if (!layout.includes('language-switch')) errors.push('Layout: language switch missing');
+if (!layout.includes('class="mobile-contact-cta"') || !layout.includes('isContactPage')) errors.push('Layout: mobile contact CTA or contact-page guard missing');
+if (!layout.includes("isEnglish ? '/en/contact' : '/contacto'")) errors.push('Layout: mobile contact CTA must use the current language route');
+if (!robots.includes('User-agent: OAI-SearchBot\nAllow: /')) errors.push('robots.txt: OAI-SearchBot must be explicitly allowed for ChatGPT search discovery');
 
 if (siteJs.includes('form.dataset.whatsapp')) errors.push('site.js: legacy WhatsApp form');
 if (!siteJs.includes("fetch(form.dataset.endpoint || '/api/contact'")) errors.push('site.js: direct contact API flow missing');
@@ -101,7 +105,10 @@ const requiredOfficialUpdates = [
   'BOE-A-2026-19200',
   'BOE-A-2026-8284',
   'BOE-A-2026-18504',
-  'BOE-A-2026-20265'
+  'BOE-A-2026-20265',
+  'BOE-A-2026-24121',
+  'BOE-A-2026-19632',
+  'BOE-A-2026-19633'
 ];
 
 for (const reference of requiredOfficialUpdates) {
@@ -111,14 +118,30 @@ for (const reference of requiredOfficialUpdates) {
 }
 
 const actualidad = read('src/pages/actualidad-juridica.astro');
-if ((actualidad.match(/Revisado: 20 de octubre de 2026/g) || []).length < 2) {
+const updateDates = [...updates.matchAll(/^\s{4}date: '(\d{2})\/(\d{2})\/(\d{4})',/gm)]
+  .map(([, day, month, year]) => Date.UTC(Number(year), Number(month) - 1, Number(day)));
+for (let i = 1; i < updateDates.length; i++) {
+  if (updateDates[i] > updateDates[i - 1]) errors.push('legalUpdates: entries must be ordered newest first');
+}
+for (const [, title] of updates.matchAll(/^\s{4}title: '([^']+)',/gm)) {
+  if (!actualidad.includes(`'${title}':`)) errors.push(`actualidad: missing detail route for ${title}`);
+}
+if ((actualidad.match(/Revisado: 6 de diciembre de 2026/g) || []).length < 2) {
   errors.push('actualidad: Spanish review date must match the latest editorial source check');
 }
-if (!read('src/pages/en/legal-updates.astro').includes('Reviewed: 20 October 2026')) {
+if (!read('src/pages/en/legal-updates.astro').includes('Reviewed: 6 December 2026')) {
   errors.push('legal-updates: English review date must match the latest editorial source check');
 }
 if (!actualidad.includes('La publicación oficial prevalece sobre este resumen.')) {
   errors.push('actualidad: official source notice missing');
+}
+for (const [file, reference] of [
+  ['src/pages/actualidad/reglamento-extranjeria-2026.astro', 'BOE-A-2026-19632'],
+  ['src/pages/actualidad/reglamento-extranjeria-2026.astro', 'BOE-A-2026-19633'],
+  ['src/pages/en/legal-updates/immigration-regulation-amendments-2026.astro', 'BOE-A-2026-19632'],
+  ['src/pages/en/legal-updates/immigration-regulation-amendments-2026.astro', 'BOE-A-2026-19633']
+]) {
+  if (!read(file).includes(reference)) errors.push(`${file}: missing official source ${reference}`);
 }
 
 const calculator = read('src/components/IndemnizacionCalculator.astro');

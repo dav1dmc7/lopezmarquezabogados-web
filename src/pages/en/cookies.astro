@@ -2,19 +2,16 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 ---
-<Layout title="Cookie Policy | López Márquez Abogados" description="Information about cookies, storage and technical measurement on this website." noindex={true}>
-<PageHero eyebrow="Legal information" title="Cookie Policy" description="Technologies that may be involved when using this website." />
+<Layout title="Cookie policy | López Márquez Abogados" description="Information about cookies and optional analytics preferences." noindex={true}>
+<PageHero eyebrow="Legal information" title="Cookie policy" description="The technologies used on this website and how you can choose optional analytics." />
 <section class="section"><div class="container prose">
-  <h2>1. Advertising cookies</h2>
-  <p>This website does not use profiling to display personalised advertising. Its calculators and guidance tools run in the browser to produce their results.</p>
-  <h2>2. Technical measurement</h2>
-  <p>Cloudflare provides a website performance measurement tool which, according to its documentation, uses aggregated loading metrics and does not require cookies or local storage. If enabled for this domain, its purpose is technical performance measurement rather than advertising profiles.</p>
-  <p>The website code does not include advertising tags from Google Analytics, Google Tag Manager, Meta Pixel or Microsoft Clarity. Technical settings applied when the page is delivered may also affect the requests visible in a browser.</p>
-  <h2>3. Necessary storage</h2>
-  <p>The hosting platform may process technical data needed to deliver, protect and maintain the service. Technologies that are not necessary for a requested function must be handled according to applicable consent rules before activation.</p>
-  <h2>4. Policy changes</h2>
-  <p>If a tool using cookies or equivalent technologies is added, this policy must be updated before activation and the appropriate choice mechanism must be provided.</p>
-  <h2>5. Contact</h2>
-  <p>For privacy matters, email <a href="mailto:lopezmarquezabogados@gmail.com">lopezmarquezabogados@gmail.com</a>.</p>
+  <h2>1. Preferences</h2>
+  <p>The website uses a first-party cookie named <code>lm_consent</code> to remember for up to 180 days whether you accepted or rejected optional analytics. It is used to respect your choice and is not used for advertising.</p>
+  <h2>2. Optional first-party analytics</h2>
+  <p>Only after you expressly accept, the site creates a random visitor identifier for up to 90 days and a session identifier renewed after 30 minutes of inactivity. Events are retained for up to 90 days and then automatically deleted. Names, emails, phone numbers, IP addresses, user agents, enquiry text and form fields are not stored in the analytics table.</p>
+  <h2>3. Cloudflare technical analytics</h2>
+  <p>The website includes Cloudflare Web Analytics for aggregated technical visit and performance metrics. Cloudflare states that this service does not use tracking cookies or collect personally identifiable data for its metrics. The provider and its configuration remain subject to review in the privacy notice.</p>
+  <h2>4. Changing your choice</h2>
+  <p>You can reopen the panel using the “Cookie preferences” link at the bottom of every page. Accepting and rejecting optional analytics are presented as equivalent choices. Essential website features and the contact form remain available if you reject analytics.</p>
 </div></section>
 </Layout>

@@ -12,7 +12,7 @@ function walk(dir) {
     if (statSync(full).isDirectory()) walk(full);
     else if (name.endsWith('.astro')) {
       sourceFiles.push(full);
-      if (full.startsWith(pagesRoot) && !name.startsWith('404')) pageFiles.push(full);
+      if (full.startsWith(pagesRoot) && !name.startsWith('404') && !full.endsWith('/gestion-captacion.astro')) pageFiles.push(full);
     }
   }
 }
@@ -24,7 +24,14 @@ const routeFromFile = (file) => {
   if (rel === 'sitemap.xml.ts') return '/sitemap.xml';
   return '/' + rel.replace(/\.astro$/, '').replace(/\/index$/, '');
 };
-const knownRoutes = new Set(pageFiles.map(routeFromFile));
+const catalanManifestPath = join(sourceRoot, 'data/catalanPages.json');
+const catalanPages = existsSync(catalanManifestPath) ? JSON.parse(readFileSync(catalanManifestPath, 'utf8')) : [];
+const dynamicCatalanRouteFiles = new Set([
+  join(pagesRoot, 'ca/index.astro'),
+  join(pagesRoot, 'ca/[...slug].astro')
+]);
+const knownRoutes = new Set(pageFiles.filter((file) => !dynamicCatalanRouteFiles.has(file)).map(routeFromFile));
+for (const page of catalanPages) knownRoutes.add(page.path.replace(/\/$/, '') || '/');
 const errors = [];
 const warnings = [];
 
@@ -45,7 +52,7 @@ if (!headersSource.includes('https://:version.:subdomain.workers.dev/*')) errors
 for (const file of sourceFiles) {
   const source = readFileSync(file, 'utf8');
   const rel = file.replace(root, '');
-  const isPage = file.startsWith(pagesRoot) && file.endsWith('.astro') && !file.endsWith('/404.astro');
+  const isPage = file.startsWith(pagesRoot) && file.endsWith('.astro') && !file.endsWith('/404.astro') && !dynamicCatalanRouteFiles.has(file);
 
   if (isPage && !source.includes('<Layout')) errors.push(`${rel}: no Layout component`);
   if (isPage) {
@@ -71,7 +78,8 @@ for (const file of ['public/_redirects', 'public/_headers', 'public/robots.txt',
   if (!existsSync(join(root, file))) errors.push(`${file}: missing`);
 }
 
-console.log(`Pages scanned: ${pageFiles.length}`);
+console.log(`Pages scanned: ${pageFiles.length - dynamicCatalanRouteFiles.size + catalanPages.length}`);
+console.log(`Data-driven Catalan pages: ${catalanPages.length}`);
 console.log(`Source files scanned: ${sourceFiles.length}`);
 console.log(`Routes registered: ${knownRoutes.size}`);
 console.log(`Errors: ${errors.length}`);

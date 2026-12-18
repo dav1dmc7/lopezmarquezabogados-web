@@ -5,8 +5,14 @@
   "compatibility_date": "2026-09-28",
   "workers_dev": true,
   "routes": [
-    { "pattern": "lopezmarquezabogados.com", "custom_domain": true },
-    { "pattern": "www.lopezmarquezabogados.com", "custom_domain": true }
+    {
+      "pattern": "lopezmarquezabogados.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.lopezmarquezabogados.com",
+      "custom_domain": true
+    }
   ],
   "assets": {
     "directory": "./dist",
@@ -35,5 +41,16 @@
         "web@lopezmarquezabogados.com"
       ]
     }
-  ]
+  ],
+  "triggers": {
+    "crons": [
+      "0 3 * * *"
+    ]
+  },
+  "vars": {
+    "CF_ACCESS_TEAM_DOMAIN": "lopezmarquezabogados.cloudflareaccess.com",
+    "CF_ACCESS_AUD": "1fe10cec58fa156058be219331a1de474caca364f712c9f4614eba402f645255",
+    "ACCESS_ALLOWED_EMAILS": "itciardavid@gmail.com",
+    "TURNSTILE_REQUIRED": "true"
+  }
 }

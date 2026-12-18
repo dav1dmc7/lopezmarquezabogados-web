@@ -1,6 +1,8 @@
 (() => {
   document.documentElement.classList.add('js-enabled');
   const isEnglish = document.documentElement.lang === 'en';
+  const isCatalan = document.documentElement.lang === 'ca';
+  const locale = isCatalan ? 'ca' : isEnglish ? 'en' : 'es';
   const track = (name, details = {}) => {
     try {
       if (window.__LM_ANALYTICS_CONSENT__ === true) {
@@ -26,7 +28,7 @@
   if (toggle && nav) {
     const setMenu = (open, restoreFocus = false) => {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? (isEnglish ? 'Close menu' : 'Cerrar menú') : (isEnglish ? 'Open menu' : 'Abrir menú'));
+      toggle.setAttribute('aria-label', open ? (isCatalan ? 'Tancar el menú' : isEnglish ? 'Close menu' : 'Cerrar menú') : (isCatalan ? 'Obrir el menú' : isEnglish ? 'Open menu' : 'Abrir menú'));
       toggle.textContent = open ? '×' : (isEnglish ? 'Menu' : 'Menú');
       nav.classList.toggle('is-open', open);
       document.body.classList.toggle('menu-open', open);
@@ -55,7 +57,7 @@
     const link = target.closest('a[href]');
     if (!(link instanceof HTMLAnchorElement)) return;
     const destination = new URL(link.href, window.location.href);
-    const contactPaths = ['/contacto', '/en/contact'];
+    const contactPaths = ['/contacto', '/en/contact', '/ca/contacte'];
     if (contactPaths.includes(destination.pathname) && !contactPaths.includes(window.location.pathname)) {
       destination.searchParams.set('origen', window.location.pathname);
       link.href = destination.toString();
@@ -119,19 +121,19 @@
   if (confirmationStatus instanceof HTMLElement) {
     const validConfirmation = confirmationState === 'sent' || confirmationState === 'pending';
     if (confirmationHeading instanceof HTMLElement) confirmationHeading.textContent = validConfirmation
-      ? (isEnglish ? 'Your enquiry has been received.' : 'Hemos recibido tu consulta.')
-      : (isEnglish ? 'No confirmed enquiry was found.' : 'No encontramos una consulta confirmada.');
+      ? (isCatalan ? 'Hem rebut la teva consulta.' : isEnglish ? 'Your enquiry has been received.' : 'Hemos recibido tu consulta.')
+      : (isCatalan ? 'No hem trobat cap consulta confirmada.' : isEnglish ? 'No confirmed enquiry was found.' : 'No encontramos una consulta confirmada.');
     if (confirmationEyebrow instanceof HTMLElement) confirmationEyebrow.textContent = validConfirmation
-      ? (isEnglish ? 'Enquiry received' : 'Consulta recibida')
-      : (isEnglish ? 'Enquiry status' : 'Estado de consulta');
+      ? (isCatalan ? 'Consulta rebuda' : isEnglish ? 'Enquiry received' : 'Consulta recibida')
+      : (isCatalan ? 'Estat de la consulta' : isEnglish ? 'Enquiry status' : 'Estado de consulta');
     if (confirmationDescription instanceof HTMLElement) confirmationDescription.textContent = validConfirmation
-      ? (isEnglish ? 'The server has confirmed that your enquiry was registered. Email confirmation may still be pending.' : 'El servidor ha confirmado el registro de la consulta. El email de confirmación puede quedar pendiente.')
-      : (isEnglish ? 'If you just submitted the form, return to the contact page and check whether the submission completed.' : 'Si acabas de enviar el formulario, vuelve a contacto y comprueba si el envío llegó a completarse.');
+      ? (isCatalan ? 'El servidor ha confirmat que la consulta s’ha registrat. La confirmació per correu electrònic encara pot estar pendent.' : isEnglish ? 'The server has confirmed that your enquiry was registered. Email confirmation may still be pending.' : 'El servidor ha confirmado el registro de la consulta. El email de confirmación puede quedar pendiente.')
+      : (isCatalan ? 'Si acabes d’enviar el formulari, torna a la pàgina de contacte i comprova si l’enviament s’ha completat.' : isEnglish ? 'If you just submitted the form, return to the contact page and check whether the submission completed.' : 'Si acabas de enviar el formulario, vuelve a contacto y comprueba si el envío llegó a completarse.');
     confirmationStatus.textContent = validConfirmation
       ? confirmationState === 'sent'
-        ? (isEnglish ? 'A confirmation email was sent to the address you provided. Check your spam folder if it is not in your inbox.' : 'Hemos enviado una confirmación al email que indicaste. Revisa también la carpeta de spam si no aparece en la bandeja de entrada.')
-        : (isEnglish ? 'Your enquiry is registered, but the confirmation email is still pending. The registration remains on record.' : 'La consulta está registrada, pero el email de confirmación sigue pendiente. El registro de la consulta se mantiene.')
-      : (isEnglish ? 'No registration has been confirmed on this page.' : 'Esta página no contiene una confirmación de registro.');
+        ? (isCatalan ? 'Hem enviat un correu de confirmació a l’adreça que has indicat. Si no el trobes, revisa la carpeta de correu brossa.' : isEnglish ? 'A confirmation email was sent to the address you provided. Check your spam folder if it is not in your inbox.' : 'Hemos enviado una confirmación al email que indicaste. Revisa también la carpeta de spam si no aparece en la bandeja de entrada.')
+        : (isCatalan ? 'La consulta està registrada, però el correu de confirmació encara està pendent. El registre de la consulta es manté.' : isEnglish ? 'Your enquiry is registered, but the confirmation email is still pending. The registration remains on record.' : 'La consulta está registrada, pero el email de confirmación sigue pendiente. El registro de la consulta se mantiene.')
+      : (isCatalan ? 'Aquesta pàgina no conté cap confirmació de registre.' : isEnglish ? 'No registration has been confirmed on this page.' : 'Esta página no contiene una confirmación de registro.');
   }
   const reference = contactParams.get('reference') || '';
   const referenceCard = document.querySelector('#confirmation-reference');
@@ -147,7 +149,7 @@
     let submitting = false;
     const submitButton = form.querySelector('button[type="submit"]');
     const submitLabel = submitButton instanceof HTMLButtonElement ? submitButton.textContent : '';
-    const sendingLabel = isEnglish ? 'Sending enquiry…' : 'Enviando consulta…';
+    const sendingLabel = isCatalan ? 'Enviant la consulta…' : isEnglish ? 'Sending enquiry…' : 'Enviando consulta…';
     form.addEventListener('focusin', () => {
       if (!started) { started = true; track('form_start'); }
     });
@@ -161,6 +163,7 @@
         return;
       }
       submitting = true;
+      track('form_submit_attempt');
       const status = document.querySelector('#consulta-status');
       if (submitButton instanceof HTMLButtonElement) {
         submitButton.disabled = true;
@@ -170,7 +173,7 @@
 
       const data = new FormData(form);
       const payload = {
-        locale: String(form.dataset.locale || (isEnglish ? 'en' : 'es')),
+        locale: String(form.dataset.locale || locale),
         name: String(data.get('nombre') || ''),
         email: String(data.get('email') || ''),
         phone: String(data.get('telefono') || ''),
@@ -191,9 +194,11 @@
         }
         track('form_error', { reason: 'turnstile_missing' });
         if (status instanceof HTMLElement) {
-          status.textContent = isEnglish
-            ? 'Complete the security check before sending. If it does not load, retry it or contact us by email or WhatsApp.'
-            : 'Completa la comprobación de seguridad antes de enviar. Si no se carga, reinténtala o escríbenos por email o WhatsApp.';
+          status.textContent = isCatalan
+            ? 'Completa la comprovació de seguretat abans d’enviar. Si no es carrega, torna-ho a provar o contacta amb nosaltres per correu electrònic o WhatsApp.'
+            : isEnglish
+              ? 'Complete the security check before sending. If it does not load, retry it or contact us by email or WhatsApp.'
+              : 'Completa la comprobación de seguridad antes de enviar. Si no se carga, reinténtala o escríbenos por email o WhatsApp.';
           status.classList.add('is-error');
           status.hidden = false;
         }
@@ -209,11 +214,11 @@
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.ok) throw new Error(String(result.error || `http_${response.status}`));
         if (result.accepted === true && !result.reference) {
-          window.location.href = isEnglish ? '/en/contact/sent' : '/consulta-enviada';
+          window.location.href = isCatalan ? '/ca/consulta-rebuda' : isEnglish ? '/en/contact/sent' : '/consulta-enviada';
           return;
         }
         track('contact_success', { contact_area: payload.area });
-        const destination = new URL(isEnglish ? '/en/contact/sent' : '/consulta-enviada', window.location.origin);
+        const destination = new URL(isCatalan ? '/ca/consulta-rebuda' : isEnglish ? '/en/contact/sent' : '/consulta-enviada', window.location.origin);
         destination.searchParams.set('confirmation', result.confirmation === 'sent' ? 'sent' : 'pending');
         if (typeof result.reference === 'string' && /^LM-[0-9A-F]{8}$/.test(result.reference)) destination.searchParams.set('reference', result.reference);
         window.location.href = destination.toString();
@@ -226,45 +231,64 @@
         track('contact_error', { reason: error instanceof Error ? error.message : 'network' });
         if (status instanceof HTMLElement) {
           const code = error instanceof Error ? error.message : 'network';
-          const messages = isEnglish
+          const messages = isCatalan
             ? {
-                invalid_name: 'Enter your name so we can address your enquiry.',
-                invalid_email: 'Check the email address and try again.',
-                invalid_area: 'Select the area closest to your enquiry.',
-                invalid_message: 'Add a little more detail about what happened.',
-                consent_required: 'Please read and accept the privacy information before sending.',
-                origin_not_allowed: 'The form could not be verified. Reload the page and try again.',
-                invalid_body: 'The form data could not be read. Reload the page and try again.',
-                invalid_content_type: 'The form could not be processed. Reload the page and try again.',
-                payload_too_large: 'Your message is too long. Shorten it and try again.',
-                rate_limited: 'We have recently received several enquiries from this email address. If you need to continue, contact us by email or WhatsApp.',
-                turnstile_missing: 'Complete the security check before sending.',
-                turnstile_invalid: 'The security check could not be verified. Please complete it again and retry.',
-                turnstile_expired: 'The security check expired or was already used. Please complete it again and retry.',
-                turnstile_unavailable: 'The security check is unavailable right now. Your enquiry was not sent. Please contact us by email or WhatsApp.'
+                invalid_name: 'Escriu el teu nom perquè ens puguem adreçar a tu.',
+                invalid_email: 'Revisa l’adreça de correu electrònic i torna-ho a provar.',
+                invalid_area: 'Selecciona l’àrea que millor s’ajusti a la consulta.',
+                invalid_message: 'Afegeix una mica més d’informació sobre què ha passat.',
+                consent_required: 'Llegeix i accepta la informació de privacitat abans d’enviar.',
+                origin_not_allowed: 'No hem pogut verificar el formulari. Torna a carregar la pàgina i prova-ho de nou.',
+                invalid_body: 'No hem pogut llegir les dades del formulari. Torna a carregar la pàgina i prova-ho de nou.',
+                invalid_content_type: 'No hem pogut processar el formulari. Torna a carregar la pàgina i prova-ho de nou.',
+                payload_too_large: 'El missatge és massa llarg. Escurça’l i torna-ho a provar.',
+                rate_limited: 'Hem rebut diverses consultes recents amb aquesta adreça de correu electrònic. Si necessites continuar, contacta amb nosaltres per correu electrònic o WhatsApp.',
+                turnstile_missing: 'Completa la comprovació de seguretat abans d’enviar.',
+                turnstile_invalid: 'No hem pogut validar la comprovació de seguretat. Completa-la de nou i torna-ho a provar.',
+                turnstile_expired: 'La comprovació de seguretat ha caducat o ja s’ha utilitzat. Completa-la de nou i torna-ho a provar.',
+                turnstile_unavailable: 'La comprovació de seguretat no està disponible ara mateix. No s’ha enviat la consulta. Contacta amb nosaltres per correu electrònic o WhatsApp.'
               }
-            : {
-                invalid_name: 'Escribe tu nombre para que podamos dirigirnos a ti.',
-                invalid_email: 'Revisa la dirección de email e inténtalo de nuevo.',
-                invalid_area: 'Selecciona el área que mejor se ajuste a tu consulta.',
-                invalid_message: 'Añade algo más de información sobre lo ocurrido.',
-                consent_required: 'Lee y acepta la información de privacidad antes de enviar.',
-                origin_not_allowed: 'No hemos podido verificar el formulario. Recarga la página e inténtalo de nuevo.',
-                invalid_body: 'No se han podido leer los datos del formulario. Recarga la página e inténtalo de nuevo.',
-                invalid_content_type: 'No se ha podido procesar el formulario. Recarga la página e inténtalo de nuevo.',
-                payload_too_large: 'El mensaje es demasiado largo. Acórtalo e inténtalo de nuevo.',
-                rate_limited: 'Ya hemos recibido varias consultas recientes con esta dirección de email. Si necesitas continuar, escríbenos por email o WhatsApp.',
-                turnstile_missing: 'Completa la comprobación de seguridad antes de enviar.',
-                turnstile_invalid: 'No se ha podido validar la comprobación de seguridad. Complétala de nuevo e inténtalo otra vez.',
-                turnstile_expired: 'La comprobación de seguridad ha caducado o ya se utilizó. Complétala de nuevo e inténtalo otra vez.',
-                turnstile_unavailable: 'La comprobación de seguridad no está disponible ahora. No se ha enviado tu consulta. Escríbenos por email o WhatsApp.'
-              };
+            : isEnglish
+              ? {
+                  invalid_name: 'Enter your name so we can address your enquiry.',
+                  invalid_email: 'Check the email address and try again.',
+                  invalid_area: 'Select the area closest to your enquiry.',
+                  invalid_message: 'Add a little more detail about what happened.',
+                  consent_required: 'Please read and accept the privacy information before sending.',
+                  origin_not_allowed: 'The form could not be verified. Reload the page and try again.',
+                  invalid_body: 'The form data could not be read. Reload the page and try again.',
+                  invalid_content_type: 'The form could not be processed. Reload the page and try again.',
+                  payload_too_large: 'Your message is too long. Shorten it and try again.',
+                  rate_limited: 'We have recently received several enquiries from this email address. If you need to continue, contact us by email or WhatsApp.',
+                  turnstile_missing: 'Complete the security check before sending.',
+                  turnstile_invalid: 'The security check could not be verified. Please complete it again and retry.',
+                  turnstile_expired: 'The security check expired or was already used. Please complete it again and retry.',
+                  turnstile_unavailable: 'The security check is unavailable right now. Your enquiry was not sent. Please contact us by email or WhatsApp.'
+                }
+              : {
+                  invalid_name: 'Escribe tu nombre para que podamos dirigirnos a ti.',
+                  invalid_email: 'Revisa la dirección de email e inténtalo de nuevo.',
+                  invalid_area: 'Selecciona el área que mejor se ajuste a tu consulta.',
+                  invalid_message: 'Añade algo más de información sobre lo ocurrido.',
+                  consent_required: 'Lee y acepta la información de privacidad antes de enviar.',
+                  origin_not_allowed: 'No hemos podido verificar el formulario. Recarga la página e inténtalo de nuevo.',
+                  invalid_body: 'No se han podido leer los datos del formulario. Recarga la página e inténtalo de nuevo.',
+                  invalid_content_type: 'No se ha podido procesar el formulario. Recarga la página e inténtalo de nuevo.',
+                  payload_too_large: 'El mensaje es demasiado largo. Acórtalo e inténtalo de nuevo.',
+                  rate_limited: 'Ya hemos recibido varias consultas recientes con esta dirección de email. Si necesitas continuar, escríbenos por email o WhatsApp.',
+                  turnstile_missing: 'Completa la comprobación de seguridad antes de enviar.',
+                  turnstile_invalid: 'No se ha podido validar la comprobación de seguridad. Complétala de nuevo e inténtalo otra vez.',
+                  turnstile_expired: 'La comprobación de seguridad ha caducado o ya se utilizó. Complétala de nuevo e inténtalo otra vez.',
+                  turnstile_unavailable: 'La comprobación de seguridad no está disponible ahora. No se ha enviado tu consulta. Escríbenos por email o WhatsApp.'
+                };
           if (['turnstile_invalid', 'turnstile_expired'].includes(code) && typeof window.resetContactTurnstile === 'function') {
             window.resetContactTurnstile();
           }
-          status.textContent = messages[code] || (isEnglish
-            ? 'We could not send the enquiry right now. Please try again or contact us by email or WhatsApp.'
-            : 'No hemos podido enviar la consulta ahora mismo. Inténtalo de nuevo o escríbenos por email o WhatsApp.');
+          status.textContent = messages[code] || (isCatalan
+            ? 'Ara mateix no hem pogut enviar la consulta. Torna-ho a provar o contacta amb nosaltres per correu electrònic o WhatsApp.'
+            : isEnglish
+              ? 'We could not send the enquiry right now. Please try again or contact us by email or WhatsApp.'
+              : 'No hemos podido enviar la consulta ahora mismo. Inténtalo de nuevo o escríbenos por email o WhatsApp.');
           status.classList.add('is-error');
           status.hidden = false;
         }

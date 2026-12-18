@@ -1,0 +1,37 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import RetirementChecker from '../../../components/RetirementChecker.astro';
+---
+<Layout noindex={true} title="Simulador avançat de jubilació i pensions a Espanya" description="Analitza l’edat de jubilació, la jubilació anticipada, els períodes cotitzats i una estimació orientativa de la pensió amb regles jurídiques versionades.">
+  <section class="section"><div class="container prose">
+    <span class="eyebrow">Seguretat Social · Barcelona i tot Espanya</span>
+    <h1>Simulador avançat de jubilació i pensions</h1>
+    <p>Analitza una data i una modalitat de jubilació cada vegada amb un motor determinista basat en regles jurídiques identificades i revisables. Pots repetir el càlcul i desar cada informe per comparar escenaris. L’eina diferencia l’orientació sobre l’accés de l’estimació econòmica, que només es mostra quan les dades de cotització són suficients.</p>
+    <p>No substitueix el simulador oficial ni anticipa una resolució de l’INSS. T’ajuda a detectar quines dades necessites, quina modalitat convé estudiar i quines conseqüències pot tenir avançar o endarrerir la jubilació.</p>
+  </div></section>
+  <RetirementChecker lang="ca" />
+  <section class="section"><div class="container prose">
+    <h2>Què analitza el simulador</h2>
+    <ul>
+      <li>Edat ordinària de referència segons l’any del fet causant i el període cotitzat.</li>
+      <li>Requisits generals de jubilació ordinària, anticipada voluntària i involuntària, i demorada.</li>
+      <li>Mesos d’anticipació i coeficients reductors segons els mesos i els trams de cotització.</li>
+      <li>Percentatge de la base reguladora segons els mesos cotitzats.</li>
+      <li>Aplicació de la fórmula transitòria de base reguladora vigent en l’exercici, quan s’aporta l’historial mensual complet i els factors IPC necessaris.</li>
+      <li>Topall màxim de pensió i, per als exercicis configurats, una comprovació econòmica inicial del mínim de la jubilació anticipada voluntària.</li>
+    </ul>
+    <h2>Quines dades calen per estimar la quantia</h2>
+    <p>La base reguladora no s’obté de l’últim salari ni d’una mitjana senzilla. Calen les bases mensuals dels períodes legalment computables, la seva actualització per IPC quan correspongui i el tractament correcte de les llacunes. Les bases dels darrers 24 mesos es consideren nominalment; les anteriors s’han d’actualitzar d’acord amb la regla legal aplicable. La integració de llacunes depèn del règim i de les circumstàncies, de manera que l’eina no omple automàticament els mesos buits.</p>
+    <p>Aquesta versió només mostra una quantia matemàtica quan s’ha aportat el període complet i els factors d’actualització. No incorpora complements a mínims, el complement per reduir la bretxa de gènere ni tots els supòsits especials. Cal contrastar els resultats amb la vida laboral oficial, les bases i la documentació de l’expedient.</p>
+    <h2>Casos que requereixen estudi individual</h2>
+    <p>Autònoms, carreres mixtes, pluriactivitat, Classes Passives, cotitzacions en altres països, discapacitat, mutualisme, activitats amb coeficients reductors, particularitats del treball a temps parcial i situacions subjectes a legislació anterior necessiten regles específiques. El motor els identifica com a supòsits fora del seu àmbit validat i evita presentar una quantia incompleta com si fos una pensió completa.</p>
+    <h2>Fonts oficials</h2>
+    <ul>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener noreferrer">Llei general de la Seguretat Social, text consolidat</a>.</li>
+      <li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28472/177422" target="_blank" rel="noopener noreferrer">Seguretat Social: edat i requisits de jubilació</a>.</li>
+      <li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28475?changeLanguage=es" target="_blank" rel="noopener noreferrer">Seguretat Social: quantia i base reguladora</a>.</li>
+      <li><a href="https://www.boe.es/eli/es/rdl/2026/12/15/46" target="_blank" rel="noopener noreferrer">Reial decret llei 46/2026: límits màxims i quanties mínimes de 2027</a>.</li>
+    </ul>
+    <p><small>Motor de regles versió 2026-12-17.10. Informació general i estimació no vinculant. No constitueix assessorament jurídic individual, resolució administrativa ni garantia de reconeixement d’una prestació.</small></p>
+  </div></section>
+</Layout>

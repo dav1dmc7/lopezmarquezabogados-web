@@ -17,10 +17,14 @@ const secondaryIsExternal = secondaryHref?.startsWith('https://wa.me/') ?? false
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isEnglish = pathname.startsWith('/en');
 const isWorkersDev = Astro.url.hostname.endsWith('.workers.dev');
+const isStagingBuild = import.meta.env.PUBLIC_STAGING_BUILD === 'true';
 
 const parents: Record<string, { href: string; label: string }> = {
   '/laboral/incapacidad-temporal': { href: '/laboral', label: 'Derecho Laboral' },
   '/laboral/incapacidad-permanente': { href: '/laboral', label: 'Derecho Laboral' },
+  '/laboral/jubilacion-pensiones': { href: '/laboral', label: 'Derecho Laboral' },
+  '/laboral/jubilacion-anticipada': { href: '/laboral/jubilacion-pensiones', label: 'Jubilación y pensiones' },
+  '/laboral/reclamacion-pension': { href: '/laboral/jubilacion-pensiones', label: 'Jubilación y pensiones' },
   '/laboral/despidos': { href: '/laboral', label: 'Derecho Laboral' },
   '/laboral/indemnizacion-despido': { href: '/laboral', label: 'Derecho Laboral' },
   '/laboral/reclamacion-salarios': { href: '/laboral', label: 'Derecho Laboral' },
@@ -47,6 +51,9 @@ const parents: Record<string, { href: string; label: string }> = {
 const englishParents: Record<string, { href: string; label: string }> = {
   '/en/employment/temporary-sickness-leave': { href: '/en/employment', label: 'Employment' },
   '/en/employment/permanent-disability': { href: '/en/employment', label: 'Employment' },
+  '/en/employment/retirement-pensions': { href: '/en/employment', label: 'Employment' },
+  '/en/employment/early-retirement': { href: '/en/employment/retirement-pensions', label: 'Retirement and pensions' },
+  '/en/employment/pension-claims': { href: '/en/employment/retirement-pensions', label: 'Retirement and pensions' },
   '/en/employment-dismissal': { href: '/en/employment', label: 'Employment' },
   '/en/employment-severance': { href: '/en/employment', label: 'Employment' },
   '/en/employment-salary-claims': { href: '/en/employment', label: 'Employment' },
@@ -114,5 +121,5 @@ const breadcrumbSchema = {
     )}
     {note && <p class="hero-note-light">{note}</p>}
   </div>
-  {!isWorkersDev && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
+  {!isWorkersDev && !isStagingBuild && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 </section>

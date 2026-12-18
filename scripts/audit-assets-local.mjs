@@ -2,6 +2,7 @@ import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = new URL('../dist/', import.meta.url).pathname;
+const SOURCE_ROOT = new URL('../src/', import.meta.url).pathname;
 const MAX_SVG = 750_000;
 const MAX_RASTER = 1_500_000;
 const MAX_ANY = 2_000_000;
@@ -24,6 +25,20 @@ if (!existsSync(ROOT)) {
 walk(ROOT);
 const textFiles = files.filter((f) => /\.(html|css|svg)$/i.test(f));
 const textSources = new Map(textFiles.map((f) => [f, readFileSync(f, 'utf8')]));
+
+// Also inspect application source: some public assets are used in generated
+// emails or server-rendered responses and therefore do not appear in page HTML.
+const sourceFiles = [];
+function collectSourceFiles(dir) {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) collectSourceFiles(full);
+    else if (/\.(astro|[cm]?[jt]sx?|css|html)$/i.test(full)) sourceFiles.push(full);
+  }
+}
+collectSourceFiles(SOURCE_ROOT);
+const sourceTexts = new Map(sourceFiles.map((f) => [f, readFileSync(f, 'utf8')]));
 
 const assets = [];
 for (const file of files) {
@@ -50,7 +65,7 @@ function refVariants(rel) {
 
 function isReferenced(rel) {
   const needles = refVariants(rel);
-  for (const [file, source] of textSources.entries()) {
+  for (const [file, source] of [...textSources, ...sourceTexts]) {
     if (file === join(ROOT, rel)) continue;
     if (needles.some((n) => source.includes(n))) return true;
   }

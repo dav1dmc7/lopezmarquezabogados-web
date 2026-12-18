@@ -4,13 +4,15 @@ interface Props {
   title?: string;
   intro?: string;
   items?: string[];
+  privacyNote?: string;
 }
 
 const {
   eyebrow = 'Antes de contactar',
   title = 'Puedes empezar con muy poco.',
   intro = 'No necesitas preparar un informe jurídico. Estos datos suelen bastar para orientar la primera conversación.',
-  items = []
+  items = [],
+  privacyNote = 'No envíes documentación sensible por un canal que el despacho no haya indicado expresamente.'
 } = Astro.props;
 ---
 <section class="section section-paper preparation" data-reveal aria-labelledby="preparation-title">
@@ -24,7 +26,7 @@ const {
       <ul>
         {items.map((item) => <li>{item}</li>)}
       </ul>
-      <p class="small">No envíes documentación sensible por un canal que el despacho no haya indicado expresamente.</p>
+      <p class="small">{privacyNote}</p>
     </div>
   </div>
 </section>

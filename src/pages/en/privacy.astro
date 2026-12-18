@@ -3,25 +3,27 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { site } from '../../lib/site';
 ---
-<Layout title="Privacy Policy | López Márquez Abogados" description="Information about personal data processing and enquiries submitted through this website." noindex={true}>
-<PageHero eyebrow="Legal information" title="Privacy Policy" description="How data submitted through this website is handled and how to exercise your rights." />
+<Layout title="Privacy notice | López Márquez Abogados" description="Information about enquiries, analytics, providers and privacy rights." noindex={true}>
+<PageHero eyebrow="Legal information" title="Privacy notice" description="How enquiry information and technical navigation data are handled." />
 <section class="section"><div class="container prose">
-  <h2>1. Enquiries and contact</h2>
-  <p>The public contact channel is identified as <strong>{site.name}</strong>. For privacy-related communications, email <a href={site.emailHref}>{site.email}</a>.</p>
-  <h2>2. Data processed</h2>
-  <p>Depending on your enquiry, data may include your name, email address, phone number if provided, legal area, relevant date, message, source page and technical data required to protect the service. Do not send ID documents, passport details, bank information or medical information in the first contact.</p>
-  <h2>3. Purposes and legal bases</h2>
-  <p>Data is used to receive and answer enquiries, understand the issue and any urgency, assess whether it fits the services offered, manage a possible professional relationship and protect the form. The legal basis depends on the processing concerned and may include consent provided when submitting the form and pre-contractual steps requested by the data subject.</p>
-  <h2>4. Recipients</h2>
-  <p>Access is limited to those who need to handle the enquiry and to providers supplying hosting, web infrastructure, storage, security and communications delivery. Those providers must process data according to the functions and safeguards applicable to each service.</p>
-  <h2>5. International transfers</h2>
-  <p>Technology providers may operate in different countries. Where processing involves an international transfer, the mechanisms and safeguards required by applicable data-protection law must apply to that transfer.</p>
-  <h2>6. Retention</h2>
-  <p>Data is retained for as long as needed to handle the enquiry and any requested follow-up. It is then deleted or removed from ordinary use when no longer necessary, without prejudice to periods required for legal obligations or potential claims.</p>
+  <p><strong>Review note:</strong> before this notice is published as the definitive version, the exact legal identity of the controller, professional/registry details and current contractual information about providers and transfers must be inserted and verified. This page remains excluded from search indexing while that check is outstanding.</p>
+  <h2>1. Enquiries sent to the firm</h2>
+  <p>The form lets visitors provide an initial account of their situation. Depending on what they choose to submit, the firm processes name, email address, optional telephone number, practice area, relevant date and enquiry text. The system also stores the receipt date, language, source path and technical notification-delivery status. Do not include identity documents, passport numbers, bank details, medical documents or other sensitive information in the initial enquiry.</p>
+  <h2>2. Purposes and legal bases</h2>
+  <p>Contact information is used to receive and respond to enquiries, consider their possible fit and urgency, carry out the professional checks required before accepting instructions, and manage a pre-contractual or professional relationship where applicable. The legal basis must be determined for each purpose and may include pre-contractual steps requested by the individual, consent where applicable, and compliance with legal or professional duties.</p>
+  <h2>3. Optional analytics and consent</h2>
+  <p>First-party analytics runs only after the visitor expressly accepts optional analytics. If the visitor rejects it or makes no choice, the first-party system creates no identifiers and sends no events. The choice is stored in a preference cookie named <code>lm_consent</code> for up to 180 days. It can be changed through the “Cookie preferences” link in the footer.</p>
+  <p>When consent is granted, the site uses a random visitor identifier for up to 90 days and a session identifier renewed after 30 minutes of inactivity. First-party events are retained for up to 90 days and then automatically deleted. Events cover pages, topic category, language, contact actions, reading depth and tool usage. Names, emails, phone numbers, form messages, form field values, IP addresses, user agents, query strings and full referrer URLs are not recorded in the first-party analytics table.</p>
+  <h2>4. Technology providers</h2>
+  <p>Website infrastructure and enquiry storage use Cloudflare services. The staging database was created with European Union jurisdiction and contains no real client data. Email notifications are sent through Resend. Cloudflare Turnstile is used to verify that form submissions are not automated. Before publication, the applicable contracts, actual processing locations, subprocessors, transfer mechanisms and safeguards must be checked for each service.</p>
+  <h2>5. Enquiry retention</h2>
+  <p>The 90-day retention rule applies to analytics events only. It does not apply to enquiry or matter records. Enquiries and professional files must be kept for as long as necessary depending on their status, applicable legal and professional duties and potential liability periods. Automatic deletion of enquiry records has not been enabled. The specific maximum period for unaccepted enquiries must be approved by the controller before production use of the deletion control.</p>
+  <p>The internal dashboard allows an enquiry to be marked as not accepted, referred or spam and, only after closure and explicit confirmation of its reference, deleted manually. Client records cannot be deleted through that control. Any deletion remains subject to the firm’s records-retention policy.</p>
+  <h2>6. Recipients and access</h2>
+  <p>Enquiries should only be accessible to authorised people who manage them and to providers required to deliver the service. The capture dashboard is protected by Cloudflare Access and restricted to one authorised identity. Personal enquiry information is not sent to analytics.</p>
   <h2>7. Your rights</h2>
-  <p>You may request access, rectification, erasure, restriction, objection and portability where applicable, and withdraw consent where processing is based on it. Email <a href={site.emailHref}>{site.email}</a> and state which right you wish to exercise.</p>
-  <p>You may also complain to the <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Spanish Data Protection Agency</a>.</p>
-  <h2>8. Security and sensitive data</h2>
-  <p>The website applies technical and organisational measures proportionate to handling enquiries. The initial form does not require documents or special categories of data. If documents need to be reviewed, an appropriate channel will be indicated.</p>
+  <p>You may request access, rectification, erasure, restriction, objection and portability where applicable, and withdraw consent where processing relies on it. Contact <a href={site.emailHref}>{site.email}</a>. You may also lodge a complaint with the <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Spanish Data Protection Agency</a>.</p>
+  <h2>8. Security and contact</h2>
+  <p>The website applies origin checks, request-size limits, anti-automation protection, server-side validation, HTTPS and restricted access to the dashboard. The public contact email is <a href={site.emailHref}>{site.email}</a>. Submitting a form does not itself create a professional engagement or suspend legal deadlines.</p>
 </div></section>
 </Layout>

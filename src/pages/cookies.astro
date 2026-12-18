@@ -2,19 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
-<Layout title="Política de cookies | López Márquez Abogados" description="Información sobre cookies, almacenamiento y medición técnica en esta web." noindex={true}>
-<PageHero eyebrow="Información legal" title="Política de cookies" description="Tecnologías que pueden intervenir al utilizar este sitio web." />
+<Layout title="Política de cookies | López Márquez Abogados" description="Información sobre cookies y preferencias de analítica." noindex={true}>
+<PageHero eyebrow="Información legal" title="Política de cookies" description="Qué tecnologías se utilizan y cómo puedes decidir sobre la analítica opcional." />
 <section class="section"><div class="container prose">
-  <h2>1. Cookies publicitarias</h2>
-  <p>Este sitio no utiliza mecanismos de elaboración de perfiles para mostrar publicidad personalizada. Las calculadoras y herramientas de orientación se ejecutan en el navegador para ofrecer sus resultados.</p>
-  <h2>2. Medición técnica</h2>
-  <p>Cloudflare ofrece una herramienta de medición de rendimiento web que, según su documentación, utiliza métricas agregadas de carga y no requiere cookies ni almacenamiento local. Si está habilitada para este dominio, su finalidad es medir el rendimiento técnico, no crear perfiles publicitarios.</p>
-  <p>El código del sitio no incorpora etiquetas publicitarias de Google Analytics, Google Tag Manager, Meta Pixel o Microsoft Clarity. La configuración técnica que se aplique al entregar la página también puede influir en las solicitudes observadas por el navegador.</p>
-  <h2>3. Almacenamiento necesario</h2>
-  <p>La plataforma de alojamiento puede procesar datos técnicos necesarios para entregar, proteger y mantener el servicio. Las tecnologías que no sean necesarias para una función solicitada deben gestionarse conforme al consentimiento y a la normativa aplicables antes de activarse.</p>
-  <h2>4. Cambios en esta política</h2>
-  <p>Si se incorpora una herramienta que utilice cookies o tecnologías equivalentes, esta política debe actualizarse antes de su activación y debe mostrarse el mecanismo de elección que corresponda.</p>
-  <h2>5. Contacto</h2>
-  <p>Para cuestiones sobre privacidad, escribe a <a href="mailto:lopezmarquezabogados@gmail.com">lopezmarquezabogados@gmail.com</a>.</p>
+  <h2>1. Preferencias</h2>
+  <p>La web utiliza una cookie propia denominada <code>lm_consent</code> para recordar durante un máximo de 180 días si has aceptado o rechazado la analítica opcional. Es necesaria para respetar tu elección y no se utiliza para publicidad.</p>
+  <h2>2. Analítica propia opcional</h2>
+  <p>Solo si aceptas expresamente, la web crea un identificador aleatorio de visitante con una duración máxima de 90 días y un identificador de sesión que se renueva tras 30 minutos de inactividad. Los eventos se conservan hasta 90 días y después se eliminan automáticamente. No se almacenan nombres, emails, teléfonos, direcciones IP, agentes de usuario, mensajes ni campos de formularios en la tabla de analítica.</p>
+  <h2>3. Analítica técnica de Cloudflare</h2>
+  <p>La web incorpora Cloudflare Web Analytics para métricas técnicas agregadas de visitas y rendimiento. Cloudflare indica que este servicio no utiliza cookies de seguimiento ni recoge datos personales identificables para sus métricas. La información del proveedor y su configuración deben seguir revisándose en la política de privacidad.</p>
+  <h2>4. Cómo cambiar tu elección</h2>
+  <p>Puedes abrir de nuevo el panel mediante el enlace «Preferencias de cookies» al pie de cualquier página. Aceptar y rechazar la analítica opcional se presentan como opciones equivalentes. Las funciones esenciales de la web y el formulario de contacto siguen disponibles aunque rechaces la analítica.</p>
 </div></section>
 </Layout>

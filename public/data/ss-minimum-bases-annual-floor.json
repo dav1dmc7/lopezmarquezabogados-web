@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "source": "Seguridad Social / MCVL",
+    "precision": "annual-lowest-minimum-floor",
+    "firstYear": 1994,
+    "lastYear": 2026,
+    "effectiveThrough": "2026-12-17",
+    "mcvlGuideVersion": "September 2025",
+    "description": "The September 2025 MCVL Guide table lists, for the General Regime, the lowest monthly minimum common-contingency base and the highest maximum in force each year from 1994 through 2026. The guide expressly presents these figures as orientative: the applicable minimum depends on the contribution group and working time. The engine uses the minimum column only as an annual lower-bound floor for a provisional scenario; it is not the exact monthly, group, working-time or personal integration base.",
+    "sources": [
+      "https://www.seg-social.es/wps/wcm/connect/wss/320b09c6-dc33-42be-b532-08880e618742/MCVLGuia20180725.pdf?MOD=AJPERES",
+      "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/10721/10957/9932/4327?changeLanguage=es"
+    ]
+  },
+  "annualMinimumFloors": {
+    "1994": 424.8,
+    "1995": 439.58,
+    "1996": 454.91,
+    "1997": 467.17,
+    "1998": 477.08,
+    "1999": 485.74,
+    "2000": 495.65,
+    "2001": 505.75,
+    "2002": 516.0,
+    "2003": 526.5,
+    "2004": 537.3,
+    "2005": 598.5,
+    "2006": 631.2,
+    "2007": 665.7,
+    "2008": 699.9,
+    "2009": 728.1,
+    "2010": 738.9,
+    "2011": 748.2,
+    "2012": 748.2,
+    "2013": 753.0,
+    "2014": 753.0,
+    "2015": 756.6,
+    "2016": 764.4,
+    "2017": 825.6,
+    "2018": 858.6,
+    "2019": 1050.0,
+    "2020": 1108.5,
+    "2021": 1125.9,
+    "2022": 1166.7,
+    "2023": 1260.0,
+    "2024": 1323.0,
+    "2025": 1381.2,
+    "2026": 1424.4
+  }
+}

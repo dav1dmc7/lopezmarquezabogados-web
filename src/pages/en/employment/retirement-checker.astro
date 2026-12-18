@@ -1,0 +1,37 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import RetirementChecker from '../../../components/RetirementChecker.astro';
+---
+<Layout title="Advanced Spanish retirement and pension calculator" description="Explore Spanish ordinary and early retirement eligibility, contribution periods and an indicative pension calculation using versioned legal rules.">
+  <section class="section"><div class="container prose">
+    <span class="eyebrow">Spanish Social Security · Barcelona and Spain</span>
+    <h1>Advanced Spanish retirement and pension calculator</h1>
+    <p>Explore one retirement date and route per calculation using a deterministic engine with identified, reviewable legal rules. You can run the calculation again and save each report to compare scenarios. The tool distinguishes preliminary eligibility guidance from an economic estimate, which is shown only when the contribution data is sufficiently complete.</p>
+    <p>It does not replace the official Social Security simulator or predict an INSS decision. It helps identify the information required, the routes worth reviewing and the consequences of retiring earlier or later.</p>
+  </div></section>
+  <RetirementChecker lang="en" />
+  <section class="section"><div class="container prose">
+    <h2>What the calculator examines</h2>
+    <ul>
+      <li>Reference ordinary retirement age by the year of the retirement event and the contribution period.</li>
+      <li>General requirements for ordinary, voluntary early, involuntary early and deferred retirement.</li>
+      <li>Months of early retirement and the applicable reduction table by contribution band.</li>
+      <li>The pension percentage by credited contribution months.</li>
+      <li>Application of the transitional regulatory-base formula in force for the relevant year, where a complete monthly record and the required CPI factors are provided.</li>
+      <li>The maximum pension cap and, for configured years, a preliminary economic check for voluntary early retirement.</li>
+    </ul>
+    <h2>Information required for an amount estimate</h2>
+    <p>The regulatory base is not calculated from the latest salary or a simple average. It requires monthly contribution bases for the statutory period, CPI updating where required and the correct treatment of contribution gaps. The final 24 months are treated nominally; earlier bases must be updated under the applicable statutory rule. Contribution-gap integration depends on the regime and individual circumstances, so the tool does not automatically fill missing months.</p>
+    <p>This version displays a mathematical amount only when the complete statutory period and update factors are supplied. It does not include minimum-pension supplements, the gender-gap supplement or every special case. Results must be checked against the official employment record, contribution-base report and supporting documents.</p>
+    <h2>Cases requiring individual review</h2>
+    <p>Self-employed periods, mixed careers, multiple regimes, Civil Service pensions, international contributions, disability, mutualist status, reduced-age occupations, part-time complexities and pre-2013 cases require specific rules. The engine identifies these cases as outside its validated scope and does not present an incomplete amount as a complete pension estimate.</p>
+    <h2>Official sources</h2>
+    <ul>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener noreferrer">Spanish General Social Security Act</a>.</li>
+      <li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28472/177422" target="_blank" rel="noopener noreferrer">Spanish Social Security: retirement age and requirements</a>.</li>
+      <li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28475?changeLanguage=es" target="_blank" rel="noopener noreferrer">Spanish Social Security: pension amount and regulatory base</a>.</li>
+      <li><a href="https://www.boe.es/eli/es/rdl/2026/12/15/46" target="_blank" rel="noopener noreferrer">Royal Decree-law 46/2026: 2027 pension caps and minimums</a>.</li>
+    </ul>
+    <p><small>Rules engine version 2026-12-17.10. General information and non-binding estimate only. This is not individual legal advice, an administrative decision or a guarantee of entitlement.</small></p>
+  </div></section>
+</Layout>

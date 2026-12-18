@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "operatorAndProfessionalDisclosureReviewed": false,
+  "privacyAndProcessingReviewed": false,
+  "serviceScopeConfirmed": false,
+  "legalSpanishAndEnglishReviewed": false,
+  "catalanTranslationReviewed": false,
+  "catalanLegalReviewed": false,
+  "contactStagingEndToEndVerified": false,
+  "reviewerRole": null,
+  "reviewedAt": null,
+  "approvedSourceRoutes": [],
+  "evidence": {
+    "operatorAndProfessionalDisclosureReviewed": null,
+    "privacyAndProcessingReviewed": null,
+    "serviceScopeConfirmed": null,
+    "legalSpanishAndEnglishReviewed": null,
+    "catalanTranslationReviewed": null,
+    "catalanLegalReviewed": null,
+    "contactStagingEndToEndVerified": null
+  }
+}

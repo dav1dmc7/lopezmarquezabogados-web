@@ -1,0 +1,15 @@
+---
+import CatalanPage from '../../components/CatalanPage.astro';
+import catalanPages from '../../data/catalanPages.json';
+
+export function getStaticPaths() {
+  return catalanPages
+    .filter((page) => page.path !== '/ca/')
+    .map((page) => ({
+      params: { slug: page.path.replace(/^\/ca\//, '') },
+      props: { page }
+    }));
+}
+const { page } = Astro.props;
+---
+<CatalanPage page={page} />

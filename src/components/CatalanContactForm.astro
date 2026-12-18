@@ -1,0 +1,47 @@
+---
+import ContactTurnstile from './ContactTurnstile.astro';
+import { site } from '../lib/site';
+---
+<section class="section lm-contact-section">
+  <div class="container contact-grid lm-contact-ux catalan-contact-grid">
+    <div class="contact-card lm-form-card">
+      <span class="eyebrow">Consulta en línia</span>
+      <h2>Explica’ns el que és essencial</h2>
+      <div class="privacy-first-layer" aria-labelledby="ca-privacy-layer-title">
+        <h3 id="ca-privacy-layer-title">Privacitat i dades</h3>
+        <p id="ca-consulta-privacy">Farem servir el nom, el correu electrònic, l’àrea i el missatge per gestionar la consulta. El telèfon i la data són opcionals. No enviïs documents ni dades d’identitat, salut o bancàries.</p>
+        <p class="small">Llegeix la <a href="/ca/privacitat">política de privacitat</a> abans d’enviar la consulta.</p>
+      </div>
+      <div id="consulta-status" class="form-status" role="alert" aria-live="assertive" hidden></div>
+      <form id="consulta-form" data-endpoint="/api/contact" data-locale="ca" aria-describedby="ca-consulta-privacy" method="post" action="/api/contact" autocomplete="on">
+        <input type="hidden" name="locale" value="ca" />
+        <input type="hidden" name="sourcePath" value="/ca/contacte" />
+        <div class="form-grid">
+          <div class="field"><label for="nombre">Nom</label><input id="nombre" name="nombre" autocomplete="name" maxlength="120" required placeholder="El teu nom" /></div>
+          <div class="field"><label for="email">Correu electrònic</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="El teu correu electrònic" /></div>
+          <div class="field field-phone"><label for="telefono">Telèfon (opcional)</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="El teu telèfon (opcional)" /></div>
+          <div class="field"><label for="area">Àrea</label><select id="area" name="area" required><option value="">Selecciona una àrea</option><option value="Laboral">Dret laboral</option><option value="Extranjería">Estrangeria</option><option value="Empresas">Empreses</option><option value="Otras áreas">Altres àrees</option></select></div>
+          <div class="field full"><label for="fecha">Data rellevant <span class="small">(opcional, però recomanable)</span></label><input id="fecha" name="fecha" maxlength="40" placeholder="Per exemple, DD/MM/AAAA" /></div>
+          <div class="field full"><label for="mensaje">Què ha passat i què necessites resoldre?</label><textarea id="mensaje" name="mensaje" minlength="20" maxlength="4000" required placeholder="Explica’ns els fets principals, per ordre i amb les teves paraules."></textarea></div>
+          <div class="field full"><p class="callout urgent-deadline-note"><strong>Tens un termini proper?</strong> Truca’ns per valorar la urgència. Enviar el formulari no suspèn ni interromp, per si mateix, cap termini legal.</p></div>
+          <div class="field full honeypot-field" aria-hidden="true"><label for="website">Lloc web</label><input id="website" name="website" class="honeypot" tabindex="-1" autocomplete="off" /></div>
+          <div class="field full"><label class="checkbox"><input id="privacy" name="privacy" type="checkbox" required /><span>He llegit la <a href="/ca/privacitat">política de privacitat</a> i accepto el tractament necessari per respondre la meva consulta.</span></label></div>
+          <ContactTurnstile locale="ca" />
+          <div class="field full lm-submit-row"><button class="btn btn-dark" type="submit">Enviar la consulta</button><p class="small">El formulari s’envia directament des del web. No s’obre l’aplicació de correu.</p></div>
+        </div>
+      </form>
+    </div>
+    <aside class="lm-contact-sidebar">
+      <div class="contact-card contact-whatsapp-card"><span class="eyebrow">WhatsApp</span><h3>Prefereixes escriure?</h3><p>Pots iniciar la consulta per missatge, sense necessitat de trucar.</p><a class="btn btn-dark" href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">Escriure per WhatsApp →</a></div>
+      <div class="contact-card contact-email-card"><span class="eyebrow">Correu directe</span><h3>{site.email}</h3><p>El formulari és la via recomanada. També pots escriure directament al despatx.</p><a class="link-arrow" href={site.emailHref} data-track="email_click">Enviar un correu →</a></div>
+      <div class="contact-card contact-phone-card"><span class="eyebrow">També pots</span><h3>{site.phone}</h3><a href={site.phoneHref} data-track="phone_click">Trucar al despatx →</a><p class="small">Per al primer contacte. No enviïs documents sensibles per WhatsApp si no t’indiquem expressament el canal adequat.</p></div>
+      <div class="contact-card contact-process"><span class="eyebrow">Què passa després?</span><h3>Primer valorem la consulta i el pas següent.</h3><ol>
+        <li><strong>Llegim la informació inicial.</strong> Situació, àrea i dates que poden ser rellevants.</li>
+        <li><strong>Valorem l’encaix i la urgència.</strong> Comprovem quins aspectes poden necessitar una revisió concreta.</li>
+        <li><strong>T’expliquem el pas següent.</strong> Si cal, t’indiquem quina documentació pot ser útil.</li>
+        <li><strong>Acordem l’abast.</strong> Si decideixes avançar, expliquem la feina proposada i els honoraris abans de començar.</li>
+      </ol></div>
+      <div class="contact-card contact-address-card"><span class="eyebrow">Barcelona</span><h3>{site.address.street}</h3><p>{site.address.postalCode} {site.address.locality}</p><a class="link-arrow" href={site.maps} target="_blank" rel="noopener noreferrer" data-track="maps_click">Obrir Google Maps →</a></div>
+    </aside>
+  </div>
+</section>
