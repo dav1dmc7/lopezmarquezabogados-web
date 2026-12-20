@@ -1224,3 +1224,48 @@ a.card:focus-visible, a.business-panel:focus-visible, a.resource:focus-visible {
   .site-header .language-switch { margin: 6px 0 2px; }
   .site-header .nav-cta { margin-left: 0; }
 }
+
+/* A consistent, quiet interaction language across service, resource and tool pages. */
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+:where(.btn, .nav-cta, .card, .resource, .business-panel, .contact-card, .faq details, .lm-tool-card) {
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+:where(a.card, a.resource, a.business-panel):hover {
+  border-color: color-mix(in srgb, var(--gold) 58%, var(--line));
+  box-shadow: 0 16px 38px rgba(21, 38, 31, .09);
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+
+:where(.btn, .nav-cta):hover {
+  box-shadow: 0 8px 22px rgba(21, 38, 31, .12);
+  text-decoration: none;
+}
+
+:where(.field input, .field textarea, .field select):focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(182, 140, 82, .18);
+  outline: none;
+}
+
+.page-hero {
+  background-image: radial-gradient(ellipse at 92% 8%, rgba(182, 140, 82, .08), transparent 34%);
+}
+
+.hero-home .hero-panel-premium,
+.retirement-home-panel {
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .13);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  :where(a, button, input, textarea, select, summary, .card, .resource, .business-panel, .contact-card, .faq details, .lm-tool-card) {
+    transition-duration: .01ms !important;
+  }
+  :where(a.card, a.resource, a.business-panel):hover { transform: none; }
+}
