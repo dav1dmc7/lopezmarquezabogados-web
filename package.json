@@ -36,14 +36,12 @@
     "cleanup:staging-smoke": "node scripts/cleanup-failed-staging-smoke.mjs",
     "test:indemnizacion": "node --test scripts/test-indemnizacion-calculator.mjs"
   },
-  "dependencies": {
-    "astro": "7.4.13"
-  },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
-    "@types/node": "^26.6.4",
+    "@types/node": "26.6.12",
+    "astro": "7.4.13",
     "typescript": "6.0.3",
-    "wrangler": "4.171.0"
+    "wrangler": "4.176.0"
   },
   "engines": {
     "node": ">=22.23.4"

@@ -71,9 +71,10 @@ console.log(`first-party event bridge: ${hasTrack ? 'present' : 'missing'}`);
 console.log(`event names detected: ${eventNames.length ? eventNames.join(', ') : 'none'}`);
 console.log(`privacy flow: ${errors.some((e) => /Sensitive|DOM \.value|outbound|Network|beacon|storage|FormData|form control/i.test(e)) ? 'FAILED' : 'PASS'}`);
 console.log('external dashboard activation: MANUAL');
-console.log('  - Cloudflare Web Analytics: enable the hostname in Web Analytics; proxied hostnames support automatic beacon injection.');
+console.log('  - Cloudflare Web Analytics: separate from the consent-gated first-party events checked here.');
 console.log('  - Cloudflare Zaraz: intentionally unused; first-party events stay in the consent-gated D1 dashboard.');
-console.log('  - Google Search Console: verify the domain property and submit https://lopezmarquezabogados.com/sitemap.xml.');
+console.log('  - Google Search Console: domain property and sitemap are connected; this source audit does not change remote property settings.');
+console.log('  - GA4, CrUX and Bing reporting require separate account/API access and are not enabled in this project.');
 
 for (const n of notes) console.log(`INFO: ${n}`);
 for (const e of errors) console.log(`ERROR: ${e}`);

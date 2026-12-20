@@ -69,7 +69,7 @@ for (const file of sourceFiles) {
 
   for (const match of source.matchAll(/href="(\/[^"#?]*)/g)) {
     const href = match[1].replace(/\/$/, '') || '/';
-    if (href === '/sitemap.xml' || href.startsWith('/assets') || ['/favicon.png','/og-image.svg','/og-image.png','/robots.txt'].includes(href)) continue;
+    if (href === '/sitemap.xml' || href.startsWith('/assets') || ['/favicon.png','/og-image.png','/robots.txt'].includes(href)) continue;
     if (!knownRoutes.has(href)) errors.push(`${rel}: broken internal href ${href}`);
   }
 }
