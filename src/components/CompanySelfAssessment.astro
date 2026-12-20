@@ -1,6 +1,4 @@
 ---
-import { site } from '../lib/site';
-const emailHref = site.emailHref;
 const isEnglish = Astro.url.pathname.startsWith('/en');
 const isCatalan = Astro.url.pathname.startsWith('/ca');
 const locale = isCatalan ? 'ca' : isEnglish ? 'en' : 'es';
@@ -14,7 +12,7 @@ const locale = isCatalan ? 'ca' : isEnglish ? 'en' : 'es';
       <p class="small">{isCatalan ? 'Respon unes preguntes sobre com es prenen les decisions laborals a la teva empresa. La dimensió de la plantilla aporta context, però no és un llindar legal; el resultat assenyala on pot ser útil fer una revisió.' : isEnglish ? 'Answer a few questions about how employment decisions are handled. Workforce size adds context but is not a legal threshold; the result highlights where review may be useful.' : 'Responde unas preguntas sobre cómo se toman las decisiones laborales en tu empresa. El tamaño de la plantilla aporta contexto, pero no es un umbral legal; el resultado señala dónde puede ser útil revisar.'}</p>
     </div>
     <div class="lm-tool-card">
-      <form id="empresa-autodiagnostico" data-email={site.email} data-mailto={emailHref} data-locale={isCatalan ? 'ca' : isEnglish ? 'en' : 'es'}>
+      <form id="empresa-autodiagnostico" data-locale={isCatalan ? 'ca' : isEnglish ? 'en' : 'es'}>
         <fieldset>
           <legend>{isCatalan ? '1. Quantes persones treballen a l’empresa?' : isEnglish ? '1. How many people work in the company?' : '1. ¿Cuántas personas trabajan en la empresa?'}</legend>
           <label><input type="radio" name="plantilla" value="1-5" required /> 1–5</label>

@@ -11,7 +11,7 @@
 
 ## Eventos
 
-`page_view`, `contact_click`, `cta_click`, `form_start`, `form_submit_attempt`, `form_error`, `contact_success`, `scroll_depth`, `calculator_complete`, `calculator_error`, `immigration_triage_start`, `immigration_triage_complete`, `immigration_triage_email_click`, `company_assessment_email_click`, `engagement`.
+`page_view`, `contact_click`, `cta_click`, `form_start`, `form_submit_attempt`, `form_error`, `contact_success`, `scroll_depth`, `calculator_complete`, `calculator_error`, `immigration_triage_start`, `immigration_triage_complete`, `immigration_triage_email_click`, `company_assessment_continue`, `engagement`.
 
 ## Embudo comercial
 

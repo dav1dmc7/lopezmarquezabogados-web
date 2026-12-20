@@ -131,5 +131,58 @@ const copy = {
 .retirement-sources{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted)}.retirement-sources h3{font-size:1rem;color:var(--ink);margin:14px 0 5px}.retirement-sources p{margin:0 0 10px}.retirement-sources a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.retirement-fields,.retirement-facts,.rc-pension{grid-template-columns:1fr}.retirement-field-wide{grid-column:auto}.retirement-facts div+div{border-left:0;border-top:1px solid var(--line)}.retirement-check{flex-wrap:wrap}.retirement-check select{margin-left:26px;max-width:none}}
 @media print{body *{visibility:hidden!important}.retirement-result,.retirement-result *{visibility:visible!important}.retirement-result{position:absolute;inset:0;width:100%;border:0}.rc-report-actions{display:none!important}.retirement-tool{padding:0!important}.retirement-shell{box-shadow:none;border:0}}
+
+.retirement-tool { background: var(--paper); }
+.retirement-shell {
+  border-color: rgba(182,140,82,.38);
+  background: linear-gradient(155deg, #fff 0%, #fffdf8 100%);
+  box-shadow: 0 20px 54px rgba(21,38,31,.085);
+}
+.retirement-intro h2 { max-width: 21ch; font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.04; }
+.retirement-intro p { max-width: 72ch; line-height: 1.7; }
+.rc-panel {
+  background: rgba(247,243,235,.32);
+  border-color: rgba(21,38,31,.13);
+  padding: clamp(17px, 2.5vw, 26px);
+}
+.rc-panel legend { line-height: 1.4; }
+.retirement-field { min-width: 0; }
+.retirement-field label { line-height: 1.4; }
+.retirement-field input, .retirement-field select, .retirement-check select {
+  border-color: #cfc7ba;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(21,38,31,.025);
+}
+.retirement-field input:focus-visible, .retirement-field select:focus-visible,
+.retirement-check select:focus-visible { outline: 3px solid rgba(135,98,47,.28); border-color: #805a28; }
+.retirement-checks { gap: 9px; }
+.retirement-check {
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid rgba(21,38,31,.11);
+  border-radius: 11px;
+  background: #fff;
+}
+.retirement-check:focus-within { outline: 2px solid #805a28; outline-offset: 2px; }
+.retirement-check input { width: 18px; height: 18px; }
+.rc-file-actions .btn, .rc-form-actions .btn, .rc-report-actions .btn { min-height: 50px; }
+.retirement-error { border-radius: 0 10px 10px 0; }
+.retirement-result { scroll-margin-top: 110px; }
+.rc-status { background: #fff; }
+.retirement-facts, .rc-pension > div { background: #fff; }
+.retirement-caveat { border: 1px solid rgba(182,140,82,.32); line-height: 1.6; }
+@media (max-width: 700px) {
+  .retirement-tool { padding-block: 48px; }
+  .retirement-shell { padding: 18px 14px; border-radius: 18px; }
+  .retirement-intro { margin-bottom: 20px; }
+  .retirement-intro h2 { font-size: clamp(1.85rem, 8vw, 2.45rem); }
+  .rc-panel { padding: 15px 12px; border-radius: 14px; }
+  .retirement-fields { gap: 14px; }
+  .retirement-check select { width: 100%; }
+  .rc-file-actions, .rc-form-actions, .rc-report-actions { display: grid; grid-template-columns: 1fr; }
+  .rc-file-actions .btn, .rc-form-actions .btn, .rc-report-actions .btn { width: 100%; }
+  .retirement-sources { overflow-wrap: anywhere; }
+}
+
 </style>
 <script type="module" src="/retirement-checker.js"></script>

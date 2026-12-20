@@ -1,5 +1,5 @@
 # Brand reference assets
 
-These original PNG lockups are retained as source references. They are not used by the site templates and stay outside `public/`, so they are not copied to the production build.
+These original PNG lockups are retained as source references. The approved horizontal company logo is optimized to WebP for the site, and the crest is used for the favicon.
 
-The active header and footer logo is the lightweight vector asset at `public/brand/logo.svg`.
+The active header and footer logo is `public/brand/logo.webp`. The browser and home-screen icon is `public/favicon.png`.

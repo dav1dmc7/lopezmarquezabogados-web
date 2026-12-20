@@ -10,7 +10,8 @@ const REQUIRED_MIGRATIONS = [
   '0002_add_source_path.sql',
   '0003_add_email_delivery_status.sql',
   '0004_analytics_and_pipeline.sql',
-  '0005_allow_catalan_analytics_locale.sql'
+  '0005_allow_catalan_analytics_locale.sql',
+  '0006_add_first_touch_path.sql'
 ];
 
 function stop(message, code = 1) {
@@ -29,7 +30,7 @@ try {
   console.log(`Base de datos de destino: ${DATABASE}`);
   console.log('Solo se aplicarán las migraciones a la base de datos de PRUEBAS, nunca a producción.');
   console.log(`Migraciones previstas: ${REQUIRED_MIGRATIONS.join(', ')}`);
-  console.log('La ejecución se detendrá si no puede verificar las cinco migraciones.');
+  console.log('La ejecución se detendrá si no puede verificar las seis migraciones.');
   confirmation = (await rl.question(`\nPara continuar, escribe exactamente ${REQUIRED_CONFIRMATION}: `)).trim();
 } finally {
   rl.close();
@@ -75,7 +76,7 @@ runInherit('Aplicar migraciones exclusivamente en D1 de staging', [
 ]);
 
 const verificationSql = `SELECT COUNT(DISTINCT name) AS verified FROM d1_migrations WHERE name IN (${REQUIRED_MIGRATIONS.map((name) => `'${name}'`).join(', ')})`;
-const verificationOutput = runCapture('Verificar que las cinco migraciones figuran como aplicadas', [
+const verificationOutput = runCapture('Verificar que las seis migraciones figuran como aplicadas', [
   'wrangler', 'd1', 'execute', DATABASE,
   '--remote', '--config', CONFIG,
   '--command', verificationSql,

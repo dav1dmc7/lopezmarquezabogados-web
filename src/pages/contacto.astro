@@ -9,11 +9,11 @@ import { site } from '../lib/site';
 <section class="section lm-contact-section"><div class="container contact-grid lm-contact-ux"><div class="contact-card lm-form-card"><span class="eyebrow">Consulta online</span><h2>Explícanos lo esencial</h2>
 <div class="privacy-first-layer" aria-labelledby="privacy-layer-title">
   <h3 id="privacy-layer-title">Privacidad y datos</h3>
-  <p id="consulta-privacidad">Usamos nombre, email, área y mensaje para gestionar la consulta. El teléfono y la fecha son opcionales. No envíes documentos ni datos de identidad, salud o banca.</p>
+  <p id="consulta-privacidad">Usamos nombre, email, área y mensaje para gestionar la consulta. El teléfono y la fecha son opcionales. Si has aceptado la analítica opcional, también podemos recordar la primera página interna visitada durante esta sesión. Al enviar el formulario podemos conservar, cuando el navegador lo facilita, la última página interna desde la que accediste al contacto. No envíes documentos ni datos de identidad, salud o banca.</p>
   <p class="small">Lee la <a href="/privacidad">Política de privacidad</a> antes de enviar la consulta.</p>
 </div><div id="consulta-status" class="form-status" role="alert" aria-live="assertive" hidden></div>
 <form id="consulta-form" data-endpoint="/api/contact" data-locale="es" aria-describedby="consulta-privacidad" method="post" action="/api/contact" autocomplete="on">
-<input type="hidden" name="locale" value="es" /><input type="hidden" name="sourcePath" value="/contacto" />
+<input type="hidden" name="locale" value="es" /><input type="hidden" name="firstTouchPath" value="" /><input type="hidden" name="sourcePath" value="/contacto" />
 <div class="form-grid">
 <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="120" required placeholder="Tu nombre" /></div>
 <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Tu email" /></div>

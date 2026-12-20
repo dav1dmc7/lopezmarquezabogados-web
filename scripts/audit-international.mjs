@@ -9,6 +9,7 @@ const site = read('src/lib/site.ts');
 const layout = read('src/layouts/Layout.astro');
 const calc = read('src/components/IndemnizacionCalculator.astro');
 const calcJs = read('public/indemnizacion-calculator.js');
+const calcRules = read('public/indemnizacion-calculation.mjs');
 const triage = read('src/components/ExtranjeriaTriage.astro');
 const triageJs = read('public/extranjeria-triage.js');
 const company = read('src/components/CompanySelfAssessment.astro');
@@ -53,7 +54,7 @@ const caPaths = catalanPages.map((page) => page.path);
 const caSourcePaths = catalanPages.map((page) => page.sourcePath);
 const caSet = new Set(caPaths);
 const sourceSet = new Set(caSourcePaths);
-if (catalanPages.length !== 43) errors.push(`Catalan content manifest must contain 43 pages; found ${catalanPages.length}.`);
+if (catalanPages.length !== 44) errors.push(`Catalan content manifest must contain 44 pages; found ${catalanPages.length}.`);
 if (caSet.size !== catalanPages.length) errors.push('Catalan content manifest contains duplicate paths.');
 if (sourceSet.size !== catalanPages.length) errors.push('Catalan content manifest contains duplicate sourcePath values.');
 if (Object.keys(pathMap).length !== catalanPages.length) errors.push(`Catalan path map has ${Object.keys(pathMap).length} entries; expected ${catalanPages.length}.`);
@@ -117,9 +118,9 @@ if (!email.includes("locale === 'ca'") || !email.includes("'ca'")) errors.push('
 if (!analytics.includes("document.documentElement.lang === 'ca'")) errors.push('First-party analytics does not derive the Catalan locale from the document language.');
 if (!worker.includes("path === '/ca/contacte'") || !worker.includes("path === '/ca/dret-laboral'")) errors.push('Worker analytics page categories do not classify Catalan routes.');
 
-if (!calcJs.includes('const capAmount = daily * 360')) errors.push('calculator: objective cap not based on 360 daily salary units');
-if (!calcJs.includes('const capAmount = daily * 720')) errors.push('calculator: unfair cap not based on 720 daily salary units');
-if (!calcJs.includes('daily * 1260')) errors.push('calculator: legacy cap not based on 1,260 daily salary units');
+if (!calcRules.includes('capDays: 360') && !calcRules.includes('capDays = 360') && !calcRules.includes('daily * 360')) errors.push('calculator: objective cap not based on 360 daily salary units');
+if (!calcRules.includes('capDays: 720') && !calcRules.includes('capDays = 720') && !calcRules.includes('daily * 720')) errors.push('calculator: unfair cap not based on 720 daily salary units');
+if (!calcRules.includes('1260')) errors.push('calculator: legacy cap not based on 1,260 daily salary units');
 
 for (const required of [
   'src/pages/en/index.astro', 'src/pages/en/employment/index.astro', 'src/pages/en/immigration/index.astro',

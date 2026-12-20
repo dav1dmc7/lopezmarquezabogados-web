@@ -10,9 +10,10 @@
   const setConsent = (value) => {
     document.cookie = `${CONSENT_COOKIE}=${value}; Max-Age=${CONSENT_DAYS * 86400}; Path=/; SameSite=Lax; Secure`;
     window.__LM_ANALYTICS_CONSENT__ = value === 'analytics';
+    window.dispatchEvent(new CustomEvent('lm:analytics-consent-change', { detail: { accepted: value === 'analytics' } }));
     if (value !== 'analytics') {
       try { localStorage.removeItem('lm_visitor'); } catch { /* Storage may be unavailable. */ }
-      try { sessionStorage.removeItem('lm_visitor_session'); sessionStorage.removeItem('lm_session'); } catch { /* Storage may be unavailable. */ }
+      try { sessionStorage.removeItem('lm_visitor_session'); sessionStorage.removeItem('lm_session'); sessionStorage.removeItem('lma_first_touch_v1'); } catch { /* Storage may be unavailable. */ }
       visitorId = '';
       sessionId = '';
     }
@@ -71,7 +72,7 @@
   };
   const send = (name, extra = {}) => {
     if (!hasConsent() || path().startsWith('/gestion-captacion')) return;
-    const allowed = new Set(['page_view','contact_click','cta_click','form_start','form_submit_attempt','form_error','contact_success','scroll_depth','calculator_complete','calculator_error','immigration_triage_start','immigration_triage_complete','immigration_triage_email_click','company_assessment_email_click','engagement']);
+    const allowed = new Set(['page_view','contact_click','cta_click','form_start','form_submit_attempt','form_error','contact_success','scroll_depth','calculator_complete','calculator_error','immigration_triage_start','immigration_triage_complete','immigration_triage_email_click','company_assessment_continue','engagement']);
     if (!allowed.has(name)) return;
     const payload = {
       ...getIds(), event_name: name, locale: document.documentElement.lang === 'ca' ? 'ca' : document.documentElement.lang === 'en' ? 'en' : 'es',
@@ -134,7 +135,7 @@
       else if (name === 'immigration_triage_start') send('immigration_triage_start', { tool_name: 'immigration_triage' });
       else if (name === 'immigration_triage_complete') send('immigration_triage_complete', { tool_name: 'immigration_triage' });
       else if (name === 'immigration_triage_email_click') send('immigration_triage_email_click', { tool_name: 'immigration_triage' });
-      else if (name === 'company_assessment_email_click') send('company_assessment_email_click', { tool_name: 'company_assessment' });
+      else if (name === 'company_assessment_continue') send('company_assessment_continue', { tool_name: 'company_assessment' });
     });
     window.setInterval(() => {
       if (document.visibilityState === 'visible' && Date.now() - lastActivity < 60_000 && Date.now() - startedAt >= 30_000) {

@@ -25,7 +25,9 @@ if (layout.includes('class="floating-wa"') || layout.includes('class="floating-c
 if (home.includes('Escribir por WhatsApp')) errors.push('index.astro: WhatsApp still used as primary home CTA');
 if (contact.includes('Continuar por WhatsApp')) errors.push('contacto.astro: WhatsApp still used as primary form action');
 if (/firma pequeñ?a|nueva web/i.test(home + '\n' + about)) errors.push('positioning: unwanted small-firm/new-website language remains');
-if (!read('public/company-self-assessment.js').includes('company_assessment_email_click')) errors.push('company-self-assessment.js: analytics hook missing');
+if (!read('public/company-self-assessment.js').includes('company_assessment_continue')) errors.push('company-self-assessment.js: continuation analytics hook missing');
+if (!read('public/company-self-assessment.js').includes('sessionStorage.setItem')) errors.push('company-self-assessment.js: assessment handoff to contact form missing');
+if (read('public/company-self-assessment.js').includes('mailto:')) errors.push('company-self-assessment.js: mailto must not be the primary assessment conversion path');
 if (!read('public/extranjeria-triage.js').includes('immigration_triage_email_click')) errors.push('extranjeria-triage.js: analytics hook missing');
 
 console.log(`Lead tools/contact checks: ${errors.length ? 'ERROR' : 'OK'}`);

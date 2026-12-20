@@ -106,7 +106,7 @@ const ANALYTICS_EVENT_NAMES = new Set([
   'page_view', 'contact_click', 'cta_click', 'form_start', 'form_submit_attempt',
   'form_error', 'contact_success', 'scroll_depth', 'calculator_complete',
   'calculator_error', 'immigration_triage_start', 'immigration_triage_complete',
-  'immigration_triage_email_click', 'company_assessment_email_click', 'engagement'
+  'immigration_triage_email_click', 'company_assessment_continue', 'engagement'
 ]);
 const PIPELINE_STAGES = new Set(['new', 'under_review', 'qualified', 'proposal_sent', 'client', 'not_accepted', 'referred', 'spam']);
 const ACCESS_JWKS_CACHE = new Map<string, { expiresAt: number; keys: JsonWebKey[] }>();
@@ -302,7 +302,7 @@ async function getDashboardData(url: URL, env: Env): Promise<Response> {
       WHERE datetime(c.created_at) >= datetime('now', ?) GROUP BY c.locale, c.area ORDER BY total DESC`).bind(modifier).all(),
     db.prepare(`SELECT COUNT(*) AS total FROM consultations WHERE datetime(created_at) >= datetime('now', ?)`).bind(modifier).first<Record<string, number>>(),
     db.prepare(`SELECT c.id, c.created_at, c.locale, c.area, c.name, c.email, c.phone, c.relevant_date, c.message,
-      c.status AS delivery_status, c.internal_notification_status, c.customer_confirmation_status,
+      c.source_path, c.first_touch_path, c.status AS delivery_status, c.internal_notification_status, c.customer_confirmation_status,
       COALESCE(p.stage, 'new') AS stage FROM consultations c LEFT JOIN consultation_pipeline p ON p.consultation_id=c.id
       ORDER BY c.created_at DESC LIMIT 25`).all(),
     db.prepare(`WITH ranked AS (
@@ -517,7 +517,7 @@ export default {
           locale: fields.get('locale'), name: fields.get('nombre'), email: fields.get('email'),
           phone: fields.get('telefono'), area: fields.get('area'), relevantDate: fields.get('fecha'),
           message: fields.get('mensaje'), privacy: fields.get('privacy'), website: fields.get('website'),
-          sourcePath: fields.get('sourcePath'), turnstileToken: fields.get('cf-turnstile-response')
+          sourcePath: fields.get('sourcePath'), firstTouchPath: fields.get('firstTouchPath'), turnstileToken: fields.get('cf-turnstile-response')
         };
       } else {
         return json({ ok: false, error: 'invalid_content_type' }, 415);
@@ -541,9 +541,14 @@ export default {
       const relevantDate = clean(input.relevantDate, 40);
       const message = clean(input.message, 4000);
       const sourceCandidate = clean(input.sourcePath, 200);
+      const contactFallbackPath = locale === 'ca' ? '/ca/contacte' : locale === 'en' ? '/en/contact' : '/contacto';
       const sourcePath = /^\/(?!\/)[A-Za-z0-9/_-]{0,199}$/.test(sourceCandidate)
         ? sourceCandidate
-        : (locale === 'ca' ? '/ca/contacte' : locale === 'en' ? '/en/contact' : '/contacto');
+        : contactFallbackPath;
+      const firstTouchCandidate = clean(input.firstTouchPath, 200);
+      const firstTouchPath = /^\/(?!\/)[A-Za-z0-9/_-]{0,199}$/.test(firstTouchCandidate)
+        ? firstTouchCandidate
+        : '';
       const consent = input.consent === true || input.privacy === 'on';
       const allowed = locale === 'en' ? AREAS_EN : AREAS_ES;
 
@@ -583,9 +588,9 @@ export default {
       const now = new Date().toISOString();
       await env.lopezmarquez_consultas
         .prepare(`INSERT INTO consultations
-          (id, created_at, locale, area, name, email, phone, relevant_date, message, consent_at, status, source, source_path)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 'website', ?)`)
-        .bind(id, now, locale, area, name, email, phone, relevantDate, message, now, sourcePath)
+          (id, created_at, locale, area, name, email, phone, relevant_date, message, consent_at, status, source, source_path, first_touch_path)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 'website', ?, ?)`)
+        .bind(id, now, locale, area, name, email, phone, relevantDate, message, now, sourcePath, firstTouchPath)
         .run();
 
       try {
@@ -597,7 +602,7 @@ export default {
         console.error('Could not initialise consultation pipeline.');
       }
 
-      const emailData: ContactEmailData = { id, reference, locale, name, email, phone, area, relevantDate, message, sourcePath };
+      const emailData: ContactEmailData = { id, reference, locale, name, email, phone, area, relevantDate, message, sourcePath, firstTouchPath };
       const internalMessage = buildInternalContactEmail(emailData);
       const customerMessage = buildCustomerContactEmail(emailData);
       const delivery = stagingMode

@@ -40,7 +40,7 @@ const spanishRoutes = new Set(spanishPages.map((path) => {
   const route = `/${relativePath}`.replace(/\/index$/, '');
   return route === '/index' || route === '' ? '/' : route;
 }));
-const catalanEnabled = process.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true';
+const catalanEnabled = process.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true' || /PUBLIC_CATALAN_RELEASE_ENABLED=true/.test(packageSource.scripts?.build ?? '');
 const requiredApprovals = [
   ['operatorAndProfessionalDisclosureReviewed', 'public operator identity and professional disclosures, plus the client identification process'],
   ['privacyAndProcessingReviewed', 'privacy notice, providers, transfers and retention'],

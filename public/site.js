@@ -183,7 +183,8 @@
         consent: data.get('privacy') === 'on',
         turnstileToken: String(data.get('cf-turnstile-response') || ''),
         website: String(data.get('website') || ''),
-        sourcePath: String(data.get('sourcePath') || window.location.pathname)
+        sourcePath: String(data.get('sourcePath') || window.location.pathname),
+        firstTouchPath: String(data.get('firstTouchPath') || '')
       };
 
       if (form.querySelector('#contact-turnstile') && !payload.turnstileToken) {

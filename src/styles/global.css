@@ -936,3 +936,242 @@ body { font-size: 17px; }
 .retirement-home-points strong { color:#fff; font-size:.98rem; }
 .retirement-home-points small { color:rgba(255,255,255,.62); font-size:.82rem; }
 @media (max-width:760px) { .retirement-home-panel { grid-template-columns:1fr; gap:28px; padding:26px 22px; } .retirement-home-actions { align-items:flex-start; flex-direction:column; } }
+
+
+/* LM VISUAL CONVERSION PASS — 2026-12-20
+   Refines hierarchy, touch targets and responsive layouts without changing business logic. */
+:root {
+  --lm-card-shadow: 0 12px 34px rgba(21, 38, 31, .055);
+  --lm-card-shadow-hover: 0 20px 46px rgba(21, 38, 31, .105);
+  --lm-focus: #805a28;
+}
+
+html { scroll-padding-top: 104px; }
+body { overflow-x: clip; }
+
+/* Homepage: stronger editorial hierarchy and a clearer route selector. */
+.hero-home {
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(182,140,82,.17), transparent 36%),
+    linear-gradient(135deg, #102019 0%, #172b23 53%, #20372d 100%);
+}
+.hero-home .hero-inner {
+  grid-template-columns: minmax(0, 1.06fr) minmax(340px, .94fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
+  padding-top: clamp(76px, 8vw, 112px);
+  padding-bottom: clamp(64px, 7vw, 92px);
+}
+.hero-home .hero-copy { max-width: 720px; }
+.hero-home .hero-copy h1 {
+  max-width: 14ch;
+  font-size: clamp(3.1rem, 5.7vw, 5.65rem);
+  line-height: .99;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.hero-home .hero-copy h1 span {
+  margin-top: .13em;
+  color: #e8dcc8;
+}
+.hero-home .hero-copy .lead {
+  max-width: 640px;
+  line-height: 1.58;
+  font-size: clamp(1.02rem, 1.45vw, 1.2rem);
+}
+.hero-home .hero-actions { gap: 12px; margin-top: 26px; }
+.hero-home .hero-actions .btn { min-height: 52px; padding-inline: 21px; }
+.hero-home .hero-panel-premium {
+  border-color: rgba(232,220,200,.22);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
+  box-shadow: 0 24px 70px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+}
+.hero-home .hero-panel-premium > .card-kicker {
+  display: block;
+  padding: 22px 24px 17px;
+  color: #dfc59c;
+  letter-spacing: .14em;
+}
+.hero-home .route-list a {
+  min-height: 92px;
+  padding: 18px 24px;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 13px;
+}
+.hero-home .route-list a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  background: rgba(255,255,255,.07);
+}
+.hero-home .route-list strong {
+  font-size: clamp(1.12rem, 1.65vw, 1.35rem);
+  line-height: 1.2;
+}
+.hero-home .route-list small { line-height: 1.45; }
+.proof-line {
+  padding-block: 18px 24px;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+/* Practice pages: cards behave as calm, obvious navigation surfaces. */
+.cards { gap: clamp(12px, 1.6vw, 19px); }
+.card, .business-panel, .resource {
+  box-shadow: var(--lm-card-shadow);
+  border-color: rgba(21,38,31,.13);
+}
+.card {
+  min-height: 258px;
+  padding: clamp(22px, 2.3vw, 30px);
+  background: linear-gradient(150deg, rgba(255,255,255,.82), rgba(255,253,248,.58));
+}
+.card h3 { line-height: 1.12; }
+.card p { line-height: 1.62; }
+a.card:hover, a.business-panel:hover, a.resource:hover {
+  transform: translateY(-4px);
+  border-color: rgba(182,140,82,.55);
+  box-shadow: var(--lm-card-shadow-hover);
+  text-decoration: none;
+}
+a.card:focus-visible, a.business-panel:focus-visible, a.resource:focus-visible {
+  outline: 3px solid var(--lm-focus);
+  outline-offset: 3px;
+  text-decoration: none;
+}
+.card-featured {
+  background: linear-gradient(145deg, #f1e7d6 0%, #fffdf8 76%);
+  border-color: rgba(182,140,82,.45);
+}
+.section-head { gap: clamp(24px, 4vw, 54px); }
+.section-head h2 { max-width: 18ch; }
+.section-head > p { line-height: 1.7; }
+.page-hero {
+  background:
+    radial-gradient(circle at 92% 18%, rgba(182,140,82,.095), transparent 24%),
+    linear-gradient(180deg, #fffdf8 0%, #f7f3eb 100%);
+}
+.page-hero .breadcrumbs { gap: 10px; }
+.page-hero .eyebrow { margin-bottom: 14px; }
+.page-hero h1 {
+  max-width: 18ch;
+  margin-bottom: 18px;
+  font-size: clamp(2.65rem, 5.25vw, 4.65rem);
+  line-height: 1.02;
+}
+.page-hero > .container > p:not(.hero-note-light) {
+  max-width: 760px;
+  line-height: 1.7;
+}
+.page-hero-actions { gap: 12px; margin-top: 24px; }
+.page-hero-actions .btn { min-height: 50px; padding-inline: 20px; }
+
+/* Business diagnostic: each answer is an easy-to-tap choice, not a tiny radio row. */
+.lm-tool-card {
+  padding: clamp(20px, 3vw, 32px);
+  border-color: rgba(182,140,82,.35);
+  box-shadow: 0 16px 42px rgba(21,38,31,.075);
+  min-width: 0;
+}
+.lm-tool-card fieldset {
+  padding: 0 0 17px;
+  border-bottom: 1px solid rgba(21,38,31,.10);
+}
+.lm-tool-card fieldset:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.lm-tool-card legend {
+  max-width: 58ch;
+  margin-bottom: 10px;
+  font-size: .98rem;
+  line-height: 1.45;
+}
+.lm-tool-card label {
+  align-items: center;
+  min-height: 45px;
+  padding: 10px 12px;
+  border: 1px solid rgba(21,38,31,.12);
+  border-radius: 11px;
+  background: rgba(247,243,235,.48);
+  line-height: 1.45;
+  transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.lm-tool-card label:hover { border-color: rgba(182,140,82,.55); background: #fffdf8; }
+.lm-tool-card label:has(input:checked) {
+  border-color: rgba(135,98,47,.65);
+  background: rgba(232,220,200,.34);
+  box-shadow: inset 0 0 0 1px rgba(135,98,47,.12);
+  color: var(--ink);
+}
+.lm-tool-card label:focus-within { outline: 2px solid var(--lm-focus); outline-offset: 2px; }
+.lm-tool-card input[type="radio"] { width: 18px; height: 18px; flex: 0 0 18px; }
+.lm-tool-card > form > button { min-height: 52px; padding-inline: 22px; }
+.lm-tool-result {
+  border-color: rgba(182,140,82,.48);
+  background: linear-gradient(145deg, rgba(232,220,200,.42), rgba(255,253,248,.9));
+}
+
+/* Tablet: keep useful two-column browsing rather than stacking every card early. */
+@media (min-width: 761px) and (max-width: 1050px) {
+  .cards, .resource-grid, .business-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-home .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr); }
+  .hero-home .hero-copy h1 { font-size: clamp(3rem, 5.2vw, 4.4rem); }
+}
+
+/* Mobile: reduce scroll friction and keep primary actions comfortably tappable. */
+@media (max-width: 760px) {
+  .hero-home .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 52px;
+    padding-bottom: 34px;
+  }
+  .hero-home .hero-copy h1 {
+    max-width: 13ch;
+    font-size: clamp(2.55rem, 10.2vw, 3.55rem);
+    line-height: 1.02;
+  }
+  .hero-home .hero-copy .lead { font-size: 1rem; }
+  .hero-home .hero-actions { display: grid; grid-template-columns: 1fr; }
+  .hero-home .hero-actions .btn { width: 100%; }
+  .hero-home .hero-panel-premium { border-radius: 18px; }
+  .hero-home .hero-panel-premium > .card-kicker { padding: 18px 18px 13px; }
+  .hero-home .route-list a { min-height: 80px; padding: 15px 18px; }
+  .proof-line { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding-block: 14px 18px; }
+  .proof-line span { padding: 9px 10px !important; border-left: 0 !important; }
+  .proof-line span:nth-child(even) { border-left: 1px solid rgba(255,255,255,.14) !important; }
+  .proof-line span:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.10); }
+  .section { padding-block: 58px; }
+  .section-head { gap: 14px; margin-bottom: 26px; }
+  .section-head h2 { max-width: 22ch; }
+  .cards, .resource-grid, .business-grid { grid-template-columns: minmax(0, 1fr); }
+  .card { min-height: 0; padding: 23px 21px; gap: 24px; }
+  .page-hero { padding: 48px 0 38px; }
+  .page-hero h1 { max-width: 18ch; font-size: clamp(2.3rem, 9.2vw, 3.2rem); }
+  .page-hero-actions { display: grid; grid-template-columns: 1fr; }
+  .page-hero-actions .btn { width: 100%; }
+  .cta { padding: 27px 22px; border-radius: 20px; gap: 20px; }
+  .retirement-home-panel { padding: 26px 21px; border-radius: 20px; }
+  .retirement-home-actions { display: grid; grid-template-columns: 1fr; }
+  .retirement-home-actions .btn { width: 100%; }
+  .lm-tool-card { padding: 18px 15px; border-radius: 16px; }
+  .lm-tool-card label { min-height: 48px; padding: 11px 12px; }
+  .lm-tool-result { padding: 18px 15px; }
+}
+
+@media (max-width: 380px) {
+  .hero-home .hero-copy h1 { font-size: 2.35rem; }
+  .hero-home .route-list strong { font-size: 1.08rem; }
+  .hero-home .route-list small { font-size: .76rem; }
+  .hero-home .route-list a { grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; }
+  .proof-line { font-size: 9px; letter-spacing: .1em; }
+}
+
+@media (hover: none) {
+  .hero-panel-premium:hover, a.card:hover, a.business-panel:hover, a.resource:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-home .hero-copy h1 span,
+  .hero-home .route-list a,
+  .lm-tool-card label { transition: none !important; }
+}

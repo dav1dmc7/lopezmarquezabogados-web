@@ -9,12 +9,13 @@ import { site } from '../lib/site';
       <h2>Explica’ns el que és essencial</h2>
       <div class="privacy-first-layer" aria-labelledby="ca-privacy-layer-title">
         <h3 id="ca-privacy-layer-title">Privacitat i dades</h3>
-        <p id="ca-consulta-privacy">Farem servir el nom, el correu electrònic, l’àrea i el missatge per gestionar la consulta. El telèfon i la data són opcionals. No enviïs documents ni dades d’identitat, salut o bancàries.</p>
+        <p id="ca-consulta-privacy">Farem servir el nom, el correu electrònic, l’àrea i el missatge per gestionar la consulta. El telèfon i la data són opcionals. Si has acceptat l’analítica opcional, també podem recordar la primera pàgina interna visitada durant aquesta sessió. En enviar el formulari podem conservar, quan el navegador ho facilita, l’última pàgina interna des de la qual has accedit al contacte. No enviïs documents ni dades d’identitat, salut o bancàries.</p>
         <p class="small">Llegeix la <a href="/ca/privacitat">política de privacitat</a> abans d’enviar la consulta.</p>
       </div>
       <div id="consulta-status" class="form-status" role="alert" aria-live="assertive" hidden></div>
       <form id="consulta-form" data-endpoint="/api/contact" data-locale="ca" aria-describedby="ca-consulta-privacy" method="post" action="/api/contact" autocomplete="on">
         <input type="hidden" name="locale" value="ca" />
+        <input type="hidden" name="firstTouchPath" value="" />
         <input type="hidden" name="sourcePath" value="/ca/contacte" />
         <div class="form-grid">
           <div class="field"><label for="nombre">Nom</label><input id="nombre" name="nombre" autocomplete="name" maxlength="120" required placeholder="El teu nom" /></div>

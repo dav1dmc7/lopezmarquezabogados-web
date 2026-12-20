@@ -20,9 +20,10 @@ if (!process.cwd().endsWith('lopezmarquezabogados-web') || !process.env.STAGING_
 
 const stamp = Date.now();
 const cases = [
-  { locale: 'es', name: 'Prueba automatizada ES', area: 'Laboral', sourcePath: '/contacto', refererPath: '/contacto' },
-  { locale: 'en', name: 'Automated staging test EN', area: 'Employment', sourcePath: '/en/contact', refererPath: '/en/contact' },
-  { locale: 'ca', name: 'Prova automatitzada CA', area: 'Laboral', sourcePath: '/ca/contacte', refererPath: '/ca/contacte' }
+  { locale: 'es', name: 'Prueba automatizada ES', area: 'Laboral', sourcePath: '/laboral/indemnizacion-despido', firstTouchPath: '/laboral', refererPath: '/contacto' },
+  { locale: 'en', name: 'Automated staging test EN', area: 'Employment', sourcePath: '/en/business/employment-advice', firstTouchPath: '/en/business', refererPath: '/en/contact' },
+  // Empty firstTouchPath models a visitor who has not accepted optional analytics.
+  { locale: 'ca', name: 'Prova automatitzada CA', area: 'Laboral', sourcePath: '/ca/contacte', firstTouchPath: '', refererPath: '/ca/contacte' }
 ];
 const created = [];
 const analyticsVisitorId = crypto.randomUUID();
@@ -45,7 +46,11 @@ function runWranglerJson(args, label) {
   try {
     data = JSON.parse(stdout);
   } catch {
-    throw new Error(`${label}: Wrangler no devolvió JSON válido.`);
+    const jsonStart = stdout.indexOf('[');
+    const jsonEnd = stdout.lastIndexOf(']');
+    if (jsonStart < 0 || jsonEnd <= jsonStart) throw new Error(`${label}: Wrangler no devolvió JSON válido.`);
+    try { data = JSON.parse(stdout.slice(jsonStart, jsonEnd + 1)); }
+    catch { throw new Error(`${label}: Wrangler no devolvió JSON válido.`); }
   }
   const entries = Array.isArray(data) ? data : [data];
   if (entries.some((entry) => entry && entry.success === false)) {
@@ -84,7 +89,8 @@ for (const testCase of cases) {
     consent: true,
     turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
     website: '',
-    sourcePath: testCase.sourcePath
+    sourcePath: testCase.sourcePath,
+    firstTouchPath: testCase.firstTouchPath
   };
 
   try {
@@ -102,7 +108,7 @@ for (const testCase of cases) {
     if (!response.ok || result.ok !== true || result.notification !== 'pending' || result.confirmation !== 'pending' || !/^LM-[0-9A-F]{8}$/.test(String(result.reference ?? ''))) {
       throw new Error(`HTTP ${response.status}; error=${String(result.error || 'unexpected_response')}`);
     }
-    created.push({ reference: String(result.reference), email, locale: testCase.locale });
+    created.push({ reference: String(result.reference), email, locale: testCase.locale, sourcePath: testCase.sourcePath, firstTouchPath: testCase.firstTouchPath });
     console.log(`Contact staging ${testCase.locale.toUpperCase()}: OK (${result.reference}).`);
   } catch (error) {
     failed = true;
@@ -166,8 +172,8 @@ if (created.length || analyticsCreated) {
       const selected = runWranglerJson([
         'd1', 'execute', 'lopezmarquez-consultas-staging', '--remote',
         '--config', 'wrangler.staging.jsonc', '--command',
-        `SELECT id, email FROM consultations WHERE ${where};`, '--json'
-      ], 'Pre-cleanup identity check');
+        `SELECT id, email, source_path, first_touch_path FROM consultations WHERE ${where};`, '--json'
+      ], 'Pre-cleanup identity and attribution check');
       matchingRows = getRows(selected);
       if (matchingRows.length !== created.length) {
         throw new Error(`Pre-cleanup check found ${matchingRows.length} matching consultation(s), expected ${created.length}; no rows were deleted.`);
@@ -176,6 +182,13 @@ if (created.length || analyticsCreated) {
       if (idsToCheck.some((id) => !/^[A-Za-z0-9_-]{1,128}$/.test(id)) || matchingRows.some((row) => !expectedEmails.has(String(row.email)))) {
         throw new Error('Pre-cleanup check returned an unexpected ID or email; no rows were deleted.');
       }
+      for (const row of matchingRows) {
+        const expected = created.find((item) => item.email === String(row.email));
+        if (!expected || String(row.source_path ?? '') !== expected.sourcePath || String(row.first_touch_path ?? '') !== expected.firstTouchPath) {
+          throw new Error(`Attribution mismatch for ${String(row.email)}: expected source=${expected?.sourcePath ?? 'unknown'}, firstTouch=${expected?.firstTouchPath ?? 'unknown'}; found source=${String(row.source_path ?? '')}, firstTouch=${String(row.first_touch_path ?? '')}. No rows were deleted.`);
+        }
+      }
+      console.log('Contact attribution staging: PASS (first touch and immediate source path stored; blank first touch accepted without analytics consent).');
     }
     const ids = matchingRows.map((row) => String(row.id ?? ''));
     if (ids.some((id) => !/^[A-Za-z0-9_-]{1,128}$/.test(id)) || matchingRows.some((row) => !expectedEmails.has(String(row.email)))) {

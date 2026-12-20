@@ -9,9 +9,11 @@ import PageHero from '../components/PageHero.astro';
   <p>La web utiliza una cookie propia denominada <code>lm_consent</code> para recordar durante un máximo de 180 días si has aceptado o rechazado la analítica opcional. Es necesaria para respetar tu elección y no se utiliza para publicidad.</p>
   <h2>2. Analítica propia opcional</h2>
   <p>Solo si aceptas expresamente, la web crea un identificador aleatorio de visitante con una duración máxima de 90 días y un identificador de sesión que se renueva tras 30 minutos de inactividad. Los eventos se conservan hasta 90 días y después se eliminan automáticamente. No se almacenan nombres, emails, teléfonos, direcciones IP, agentes de usuario, mensajes ni campos de formularios en la tabla de analítica.</p>
-  <h2>3. Analítica técnica de Cloudflare</h2>
+  <h2>3. Almacenamiento de sesión para el formulario</h2>
+  <p>Solo después de aceptar la analítica opcional, la web usa <code>sessionStorage</code> para recordar la primera ruta interna visitada durante la sesión. Por separado, si completas la autoevaluación de Empresas y pulsas expresamente «Continuar al formulario», la web puede usar el mismo almacenamiento temporal para trasladar tus respuestas categóricas al formulario; esta transferencia solicitada por ti no activa la analítica ni se utiliza para seguimiento. No es una cookie ni se usa para publicidad. Los datos permanecen en la pestaña durante la sesión; el resumen de la autoevaluación se elimina después de incorporarse al formulario o cuando caduca la ventana de transferencia de 30 minutos. Puedes utilizar el formulario aunque el almacenamiento de sesión esté deshabilitado.</p>
+  <h2>4. Analítica técnica de Cloudflare</h2>
   <p>La web incorpora Cloudflare Web Analytics para métricas técnicas agregadas de visitas y rendimiento. Cloudflare indica que este servicio no utiliza cookies de seguimiento ni recoge datos personales identificables para sus métricas. La información del proveedor y su configuración deben seguir revisándose en la política de privacidad.</p>
-  <h2>4. Cómo cambiar tu elección</h2>
+  <h2>5. Cómo cambiar tu elección</h2>
   <p>Puedes abrir de nuevo el panel mediante el enlace «Preferencias de cookies» al pie de cualquier página. Aceptar y rechazar la analítica opcional se presentan como opciones equivalentes. Las funciones esenciales de la web y el formulario de contacto siguen disponibles aunque rechaces la analítica.</p>
 </div></section>
 </Layout>

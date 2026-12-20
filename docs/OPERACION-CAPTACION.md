@@ -2,7 +2,7 @@
 
 ## Alcance de esta entrega
 
-Esta fase publica únicamente los idiomas español e inglés. La versión catalana permanece aplazada y sus borradores internos no se incorporan al sitemap ni a las rutas públicas.
+El catalán tiene aprobación de publicación registrada para las 44 rutas incluidas en el manifiesto. Las rutas adicionales o herramientas marcadas noindex no deben considerarse automáticamente aprobadas por esa cifra; se mantienen según su estado individual. Español e inglés conservan sus rutas y aprobaciones registradas.
 
 La medición propia solo empieza después de que la persona acepte la analítica opcional. Rechazarla no afecta a la navegación, al formulario ni a las herramientas jurídicas.
 
@@ -46,9 +46,9 @@ La sesión de Cloudflare Access dura 24 horas. Si el panel devuelve acceso restr
 
 ## D1 y despliegue de staging
 
-La base de staging es `lopezmarquez-consultas-staging`, con jurisdicción UE y sin datos reales. La migración `0004_analytics_and_pipeline.sql` crea las tablas de analítica y pipeline y da de alta las consultas existentes como `new` cuando se ejecute en producción. La migración `0005_allow_catalan_analytics_locale.sql` amplía el esquema de analítica para aceptar `es`, `en` y `ca`, conservando los eventos ya guardados y recreando sus cinco índices. Debe aplicarse primero en staging. No ejecutar en producción hasta comprobar el estado de la migración 0004 y autorizar expresamente la actualización del esquema.
+La base de staging es `lopezmarquez-consultas-staging`, con jurisdicción UE y sin datos reales. La migración `0004_analytics_and_pipeline.sql` crea las tablas de analítica y pipeline y da de alta las consultas existentes como `new` cuando se ejecute en producción. La migración `0005_allow_catalan_analytics_locale.sql` amplía el esquema de analítica para aceptar `es`, `en` y `ca`, conservando los eventos ya guardados y recreando sus cinco índices. La migración `0006_add_first_touch_path.sql` añade `first_touch_path` a las consultas para separar la primera página interna de la página inmediatamente anterior al contacto. Ambas deben aplicarse primero en staging. No ejecutar en producción hasta comprobar el estado de la migración 0004 y autorizar expresamente la actualización del esquema.
 
-En staging, `STAGING_MODE=true` suprime todos los emails y Turnstile usa las claves oficiales de prueba. El smoke test genera identidades de prueba `@example.invalid`, valida los tres formularios y escribe un evento analítico catalán con consentimiento; después elimina las consultas sintéticas, su pipeline/historial y el evento de analítica. No debe apuntarse nunca al Worker de producción.
+En staging, `STAGING_MODE=true` suprime todos los emails y Turnstile usa las claves oficiales de prueba. El smoke test genera identidades de prueba `@example.invalid`, valida los tres formularios, comprueba la persistencia de `source_path` y `first_touch_path` (incluido un caso sin consentimiento analítico) y escribe un evento analítico catalán con consentimiento; después elimina las consultas sintéticas, su pipeline/historial y el evento de analítica. En staging, `STAGING_MODE=true` mantiene la entrega de correo suprimida. No debe apuntarse nunca al Worker de producción.
 
 ```bash
 # Node exacto indicado por .nvmrc
@@ -57,8 +57,6 @@ nvm use 22.23.4
 
 npm ci
 npm run verify
-npm run db:migrate:staging
-npm run build:staging
 npm run deploy:staging
 ```
 
@@ -92,3 +90,12 @@ Pega la clave secreta en el prompt privado de Terminal. El Worker tiene `TURNSTI
 La auditoría seguirá bloqueando el despliegue hasta documentar y aprobar: identidad y datos profesionales públicos del operador y proceso de identificación de cliente; responsable, proveedores, transferencias y conservación; alcance real de servicios; revisión jurídica del contenido español e inglés; prueba de formulario completa en staging; rol del revisor y fecha. No se deben marcar estos campos como aprobados sin evidencia real.
 
 La producción permanece en `main`. No existe una rama Git remota llamada `production`; “Production” es el entorno de Cloudflare, no un nombre de rama.
+
+
+## Atribución de primera y última página (formularios)
+
+El formulario de contacto puede conservar dos rutas internas para ayudar a comprender el origen comercial de la consulta: `first_touch_path` (primera página interna visitada desde que se aceptó la analítica opcional durante la sesión, con una ventana de 30 minutos de inactividad) y `source_path` (página interna desde la que se accedió inmediatamente al formulario, cuando el navegador aporta ese referente). Si no se acepta la analítica opcional, `first_touch_path` queda vacío; `source_path` puede recoger únicamente el referente interno inmediato cuando se envía el formulario. Ambas se limitan a rutas internas; no se guardan parámetros de URL, fragmentos, nombres de usuario, consultas ni referentes externos.
+
+La información se guarda junto al registro de consulta en D1 y solo se muestra en el panel privado protegido por Cloudflare Access y en el aviso interno de nueva consulta. No se envía al sistema de analítica opcional. Si el almacenamiento de sesión o el referente no están disponibles, el formulario sigue funcionando y el campo no disponible queda vacío o conserva únicamente su valor alternativo para la última ruta. La autoevaluación de Empresas transfiere sus respuestas categóricas solo cuando la persona pulsa continuar; el resumen aparece en el campo de mensaje para que pueda revisarlo y editarlo antes de enviar el formulario. La transferencia caduca a los 30 minutos y se elimina después de precargar el formulario.
+
+Antes de activar esta recogida en producción, el responsable del tratamiento debe revisar y aprobar su información de privacidad, la base jurídica, la finalidad de atribución y los plazos aplicables.

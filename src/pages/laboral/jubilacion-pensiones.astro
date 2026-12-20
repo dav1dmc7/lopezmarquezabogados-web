@@ -2,11 +2,23 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
-import RetirementChecker from '../../components/RetirementChecker.astro';
 ---
 <Layout title="Jubilación y pensiones en Barcelona | López Márquez" description="Asesoramiento sobre jubilación y pensiones en España: edad, cotizaciones, jubilación anticipada, cálculo, reclamaciones del INSS y carreras internacionales.">
 <PageHero eyebrow="Jubilación y Seguridad Social" title="Jubilación y pensiones: revisa cuándo puedes acceder y qué importe te corresponde." description="La edad, los años cotizados, las bases y tu trayectoria laboral determinan el acceso y la cuantía de la pensión. Revisamos los datos y la resolución antes de decidir el siguiente paso." primaryLabel="Consultar mi situación de jubilación" primaryHref="/contacto" secondaryLabel="Jubilación anticipada" secondaryHref="/laboral/jubilacion-anticipada" note="Barcelona · Cataluña · Toda España · Atención presencial y online" />
-<RetirementChecker lang="es" />
+<section class="section section-paper" data-reveal aria-labelledby="simulador-jubilacion-acceso">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Herramienta complementaria</span>
+      <h2 id="simulador-jubilacion-acceso">¿Quieres explorar distintos escenarios antes de consultar?</h2>
+      <p>El simulador avanzado está en una página independiente. Permite revisar una primera orientación de acceso y, cuando se aportan los datos completos necesarios, una estimación matemática de la pensión.</p>
+    </div>
+    <div class="prose">
+      <p>Los datos introducidos y el CSV se procesan en tu navegador; no se envían al servidor ni a la analítica. La herramienta identifica expresamente los supuestos que quedan fuera de su ámbito validado.</p>
+      <a class="btn btn-dark" href="/laboral/simulador-jubilacion" data-track="retirement_simulator_open">Abrir simulador avanzado de jubilación →</a>
+      <p class="small">El simulador es orientativo y no sustituye la revisión de la vida laboral, las bases de cotización ni una resolución del INSS.</p>
+    </div>
+  </div>
+</section>
 <section class="section section-paper"><div class="container cards">
 <a class="card card-featured" href="/laboral/jubilacion-anticipada"><div><span class="card-kicker">Decisión antes de retirarte</span><h2>Jubilación anticipada</h2><p>Compara la modalidad voluntaria y la derivada de un cese no imputable a tu voluntad, sus requisitos y los coeficientes reductores.</p></div><span class="link-arrow">Revisar la jubilación anticipada →</span></a>
 <a class="card" href="/laboral/reclamacion-pension"><div><span class="card-kicker">Resoluciones del INSS</span><h2>Reclamación de una pensión</h2><p>Revisa una denegación, una cuantía, las cotizaciones computadas o un cálculo que no coincide con tu historial.</p><span class="link-arrow">Revisar una resolución →</span></div></a>

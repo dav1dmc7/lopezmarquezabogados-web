@@ -2,31 +2,57 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
-import { site } from '../../lib/site';
 ---
-<Layout title="Abogado laboralista en Barcelona | Despidos, salarios e incapacidad" description="Abogado laboralista en Barcelona para trabajadores y empresas: despidos, indemnizaciones, salarios, accidentes e incapacidad. Revisa tu situación, documentos y plazos.">
-<PageHero eyebrow="Derecho Laboral" title="¿Te han despedido, te deben dinero o tienes un problema en el trabajo?" description="Te ayudamos a entender qué puedes hacer, qué documentación necesitas y qué plazos pueden afectar a tu situación. Trabajamos con trabajadores y empresas." primaryLabel="Cuéntanos tu situación" primaryHref="/contacto" secondaryLabel="Me han despedido" secondaryHref="/laboral/despidos" note="No hace falta que conozcas el procedimiento. Cuéntanos qué te ha ocurrido." />
-<section class="section section-paper" data-reveal><div class="container"><div class="cards">
-<a class="card" href="/laboral/despidos"><div><span class="card-kicker">Urgente</span><h3>Me han despedido</h3><p>Carta, fecha de efectos, finiquito, indemnización y plazo de impugnación.</p></div><span class="link-arrow">Revisar un despido →</span></a>
-<a class="card" href="/laboral/indemnizacion-despido"><div><span class="card-kicker">Cálculo</span><h3>No sé si la indemnización es correcta</h3><p>Primero revisamos antigüedad, salario y tipo de extinción.</p></div><span class="link-arrow">Ver qué revisar →</span></a>
-<a class="card" href="/laboral/reclamacion-salarios"><div><span class="card-kicker">Cantidades</span><h3>Quiero reclamar cantidades</h3><p>Revisamos nóminas, contrato, convenio aplicable y las diferencias o importes pendientes.</p></div><span class="link-arrow">Ver reclamación →</span></a>
-<a class="card" href="/laboral/accidentes-laborales"><div><span class="card-kicker">Accidente</span><h3>He tenido un accidente laboral</h3><p>Documentación, comunicaciones y posibles vías jurídicas.</p></div><span class="link-arrow">Ver accidentes →</span></a>
-<a class="card" href="/laboral/incapacidad-temporal"><div><span class="card-kicker">Baja médica</span><h3>Estoy de baja y necesito saber qué derechos tengo</h3><p>Incapacidad temporal, duración, contingencia y documentación que conviene conservar.</p></div><span class="link-arrow">Ver incapacidad temporal →</span></a>
-<a class="card" href="/laboral/incapacidad-permanente"><div><span class="card-kicker">Incapacidad permanente</span><h3>Mi salud ya no me permite trabajar igual</h3><p>Revisión de incapacidad permanente, Seguridad Social y efectos sobre la relación laboral.</p></div><span class="link-arrow">Ver incapacidad permanente →</span></a>
-<a class="card card-featured" href="/laboral/simulador-jubilacion"><div><span class="card-kicker">Herramienta orientativa</span><h3>Quiero saber cuándo podría jubilarme</h3><p>Comprueba de forma inicial la edad y los requisitos generales de jubilación ordinaria o anticipada.</p></div><span class="link-arrow">Abrir simulador →</span></a>
-<a class="card" href="/laboral/jubilacion-pensiones"><div><span class="card-kicker">Jubilación y Seguridad Social</span><h3>Estoy cerca de jubilarme</h3><p>Edad, cotizaciones, modalidades de jubilación y revisión de la pensión.</p></div><span class="link-arrow">Ver jubilación y pensiones →</span></a>
-<a class="card" href="/laboral/jubilacion-anticipada"><div><span class="card-kicker">Anticipada</span><h3>Quiero jubilarme antes</h3><p>Requisitos, causa del cese y posibles coeficientes reductores.</p></div><span class="link-arrow">Revisar jubilación anticipada →</span></a>
-<a class="card" href="/laboral/reclamacion-pension"><div><span class="card-kicker">INSS</span><h3>No estoy de acuerdo con mi pensión</h3><p>Denegaciones, cuantía, cotizaciones y reclamaciones.</p></div><span class="link-arrow">Revisar una resolución →</span></a>
-<a class="card" href="/laboral/penal-laboral"><div><span class="card-kicker">Especial</span><h3>Puede haber una dimensión penal</h3><p>Separar la cuestión laboral de otras posibles responsabilidades.</p></div><span class="link-arrow">Ver penal laboral →</span></a>
-<a class="card" href="/empresas/asesoramiento-laboral"><div><span class="card-kicker">Empresas</span><h3>Necesito criterio antes de decidir</h3><p>Contratos, disciplina, conflictos y extinciones.</p></div><span class="link-arrow">Ver asesoramiento →</span></a>
-</div></div></section>
-<section class="section"><div class="container split"><div><span class="eyebrow">Cómo empezamos</span><h2>Una primera revisión concreta ayuda a decidir qué merece atención.</h2></div><div class="prose"><ol><li>Qué ha pasado y qué necesitas resolver.</li><li>Qué documentos tienes y qué muestran.</li><li>Qué fecha puede hacer que el tiempo sea importante.</li><li>Qué opciones conviene revisar a partir de esos datos.</li></ol><p>¿Prefieres escribirnos? <a href={site.emailHref} data-track="email_click">Enviar una consulta por email →</a></p></div></div></section>
-<CTA title="¿Tienes un problema laboral ahora mismo?" text="Cuéntanos qué ha ocurrido, cuándo y qué necesitas resolver. Empezaremos por lo esencial." label="Cuéntanos tu situación" />
-
-<section class="section section-paper" data-reveal aria-labelledby="laboral-contacto-title">
-  <div class="container split">
-    <div><span class="eyebrow">Siguiente paso</span><h2 id="laboral-contacto-title">¿Tienes una situación laboral que necesitas revisar?</h2></div>
-    <div class="prose"><p>No necesitas saber cómo se llama el procedimiento. Explícanos los hechos, las fechas y qué necesitas resolver.</p><a class="btn btn-dark" href="/contacto" data-track="contextual_cta_laboral">Cuéntanos tu caso</a></div>
+<Layout title="Abogado laboralista en Barcelona | Despidos, incapacidades y pensiones" description="Abogado laboralista en Barcelona para revisar despidos, indemnizaciones, incapacidades, jubilaciones, pensiones y reclamaciones laborales. Orientación jurídica sobre hechos, documentos y plazos.">
+<PageHero eyebrow="Derecho Laboral" title="Cuando cambia tu situación laboral, importa saber qué puedes hacer y en qué plazo." description="Revisamos problemas con la empresa, despidos, bajas, incapacidades y prestaciones de Seguridad Social. Ordenamos los hechos, las fechas y la documentación para valorar qué opciones jurídicas tienen sentido." primaryLabel="Cuéntanos qué necesitas resolver" primaryHref="/contacto" secondaryLabel="Me han despedido" secondaryHref="/laboral/despidos" note="No necesitas conocer el nombre del procedimiento. Empieza por explicar qué ha ocurrido y cuándo." />
+<section class="section section-paper" aria-labelledby="laboral-despidos-title" data-reveal>
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">01 · Despidos y reclamaciones</span><h2 id="laboral-despidos-title">Revisar decisiones, cantidades y plazos.</h2></div><p>Cuando se extingue una relación laboral o hay cantidades pendientes, la carta, la antigüedad, el salario y las fechas pueden cambiar el análisis.</p></div>
+    <div class="cards">
+      <a class="card card-featured" href="/laboral/despidos"><div><span class="card-kicker">Plazo relevante</span><h3>Despidos y extinciones</h3><p>Revisión de la carta, la fecha de notificación, la causa comunicada, el finiquito y las vías de impugnación.</p></div><span class="link-arrow">Revisar un despido →</span></a>
+      <a class="card" href="/laboral/indemnizacion-despido"><div><span class="card-kicker">Herramienta orientativa</span><h3>Calculadora de indemnización</h3><p>Estima un escenario económico y comprueba qué salario, antigüedad y régimen deben revisarse.</p></div><span class="link-arrow">Calcular una estimación →</span></a>
+      <a class="card" href="/laboral/reclamacion-salarios"><div><span class="card-kicker">Cantidades</span><h3>Salarios y cantidades pendientes</h3><p>Nóminas, diferencias retributivas, complementos, pagas y cantidades que pueden ser reclamables.</p></div><span class="link-arrow">Ver reclamación de salarios →</span></a>
+    </div>
   </div>
 </section>
+<section class="section" aria-labelledby="laboral-salud-title" data-reveal>
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">02 · Salud e incapacidad</span><h2 id="laboral-salud-title">Cuando una enfermedad o un accidente afecta al trabajo.</h2></div><p>La contingencia, las limitaciones funcionales, las resoluciones y la relación con la empresa requieren un análisis conectado, pero no son lo mismo.</p></div>
+    <div class="cards">
+      <a class="card" href="/laboral/incapacidad-temporal"><div><span class="card-kicker">Baja médica</span><h3>Incapacidad temporal</h3><p>Duración, contingencia, alta médica, comunicaciones y problemas laborales durante la baja.</p></div><span class="link-arrow">Revisar una baja médica →</span></a>
+      <a class="card" href="/laboral/incapacidad-permanente"><div><span class="card-kicker">Seguridad Social y empleo</span><h3>Incapacidad permanente</h3><p>Grados, resolución del INSS, revisión, reclamación y efectos sobre la continuidad del empleo.</p></div><span class="link-arrow">Ver incapacidad permanente →</span></a>
+      <a class="card" href="/laboral/accidentes-laborales"><div><span class="card-kicker">Contingencia profesional</span><h3>Accidentes de trabajo</h3><p>Documentación del accidente, determinación de contingencia y posibles responsabilidades.</p></div><span class="link-arrow">Revisar un accidente laboral →</span></a>
+    </div>
+  </div>
+</section>
+<section class="section section-paper" aria-labelledby="laboral-jubilacion-title" data-reveal>
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">03 · Jubilación y pensiones</span><h2 id="laboral-jubilacion-title">Planificar el acceso y revisar la pensión reconocida.</h2></div><p>La edad, las cotizaciones, las bases y la modalidad elegida pueden cambiar tanto la fecha de acceso como la cuantía. Las simulaciones son orientativas y dependen de la calidad de los datos.</p></div>
+    <div class="cards">
+      <a class="card card-featured" href="/laboral/simulador-jubilacion"><div><span class="card-kicker">Herramienta avanzada · estimación</span><h3>Simulador de jubilación</h3><p>Explora requisitos generales y, cuando se aportan los datos necesarios y el caso está dentro del alcance validado, una estimación de la pensión.</p></div><span class="link-arrow">Abrir simulador →</span></a>
+      <a class="card" href="/laboral/jubilacion-pensiones"><div><span class="card-kicker">Asesoramiento</span><h3>Jubilación y pensiones</h3><p>Revisión de edad, periodos cotizados, bases, modalidades y documentación antes de decidir.</p></div><span class="link-arrow">Consultar jubilación →</span></a>
+      <a class="card" href="/laboral/jubilacion-anticipada"><div><span class="card-kicker">Decisión anticipada</span><h3>Jubilación anticipada</h3><p>Requisitos, causa del cese, periodos de anticipación y posibles coeficientes reductores.</p></div><span class="link-arrow">Revisar jubilación anticipada →</span></a>
+      <a class="card" href="/laboral/reclamacion-pension"><div><span class="card-kicker">INSS</span><h3>Reclamación de una pensión</h3><p>Denegaciones, cuantía, cotizaciones computadas y resoluciones que conviene revisar.</p></div><span class="link-arrow">Revisar una resolución →</span></a>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="laboral-empresa-title" data-reveal>
+  <div class="container split">
+    <div><span class="eyebrow">04 · Asesoramiento para empresas</span><h2 id="laboral-empresa-title">También asesoramos a empresas antes de tomar decisiones laborales.</h2></div>
+    <div class="prose"><p>Contratación, cambios de condiciones, conflictos, medidas disciplinarias y extinciones requieren revisar los hechos y la documentación antes de actuar. El servicio puede ser puntual o recurrente, según las necesidades de la empresa.</p><p><a class="btn btn-dark" href="/empresas">Conocer el asesoramiento laboral para empresas →</a></p><p>Si el asunto es una necesidad individual de un trabajador, te orientamos desde el área correspondiente.</p></div>
+  </div>
+</section>
+<section class="section section-paper" aria-labelledby="laboral-otros-title" data-reveal>
+  <div class="container split">
+    <div><span class="eyebrow">Otras situaciones</span><h2 id="laboral-otros-title">Cuestiones laborales que requieren un análisis específico.</h2></div>
+    <div class="prose"><p>Algunos conflictos pueden tener además implicaciones penales o responsabilidades distintas de las estrictamente laborales. Es importante separar las vías y comprobar el alcance de cada una.</p><p><a href="/laboral/penal-laboral">Ver penal laboral →</a></p></div>
+  </div>
+</section>
+<section class="section" data-reveal aria-labelledby="laboral-proceso-title">
+  <div class="container split">
+    <div><span class="eyebrow">Cómo empezamos</span><h2 id="laboral-proceso-title">Una primera revisión ordena lo importante.</h2></div>
+    <div class="prose"><ol><li>Qué ha ocurrido y qué necesitas resolver.</li><li>Qué documentos tienes y qué muestran.</li><li>Qué fecha puede hacer que el tiempo sea importante.</li><li>Qué opciones conviene estudiar y cuál sería el siguiente paso.</li></ol><p>No envíes documentos de identidad, información médica completa ni datos bancarios en el primer contacto. Si necesitamos documentación, te indicaremos el canal adecuado.</p></div>
+  </div>
+</section>
+<CTA title="¿Necesitas revisar una situación laboral o una prestación?" text="Cuéntanos los hechos principales, la fecha relevante y qué necesitas resolver. Empezaremos por concretar el alcance de la revisión." label="Cuéntanos tu situación" />
 </Layout>

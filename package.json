@@ -8,8 +8,8 @@
     "build": "PUBLIC_CATALAN_RELEASE_ENABLED=true astro build",
     "preview": "astro preview",
     "check": "npm run generate-types && astro check && tsc --noEmit",
-    "audit": "node scripts/audit.mjs && node scripts/audit-production.mjs && node scripts/audit-lead-tools.mjs && node scripts/audit-quality.mjs && node scripts/audit-launch.mjs && node scripts/audit-international.mjs && node scripts/audit-intent.mjs && node scripts/audit-ux.mjs && node scripts/audit-contact-backend.mjs && node scripts/audit-360-current.mjs && node scripts/audit-content-360.mjs && node scripts/audit-accessibility-source.mjs && node scripts/audit-analytics.mjs && node scripts/audit-catalan.mjs && node scripts/audit-retirement-checker.mjs && node scripts/audit-retirement-engine.mjs && node scripts/audit-retirement-registry.mjs && node scripts/audit-retirement-history.mjs && node scripts/audit-retirement-ipc.mjs && node scripts/audit-retirement-gaps.mjs && npm run audit:nav-retirement && node scripts/audit-staging-smoke-cleanup.mjs",
-    "verify": "npm run check && npm run audit && npm run build && npm run audit:live-integrity",
+    "audit": "node scripts/audit-public-internal-notes.mjs && node scripts/audit.mjs && node scripts/audit-production.mjs && node scripts/audit-lead-tools.mjs && node scripts/audit-quality.mjs && node scripts/audit-launch.mjs && node scripts/audit-international.mjs && node scripts/audit-intent.mjs && node scripts/audit-ux.mjs && node scripts/audit-contact-backend.mjs && node scripts/audit-360-current.mjs && node scripts/audit-content-360.mjs && node scripts/audit-accessibility-source.mjs && node scripts/audit-analytics.mjs && node scripts/audit-catalan.mjs && node scripts/audit-retirement-checker.mjs && node scripts/audit-retirement-engine.mjs && node scripts/audit-retirement-registry.mjs && node scripts/audit-retirement-history.mjs && node scripts/audit-retirement-ipc.mjs && node scripts/audit-retirement-gaps.mjs && npm run audit:nav-retirement && node scripts/audit-staging-smoke-cleanup.mjs",
+    "verify": "npm run test:indemnizacion && npm run check && npm run audit && npm run build && npm run audit:live-integrity",
     "dev:worker": "npm run build && wrangler dev",
     "deploy": "npm run verify && npm run audit:release-readiness && npm run db:migrate:production && wrangler deploy",
     "generate-types": "wrangler types",
@@ -21,7 +21,7 @@
     "audit:observability": "node scripts/audit-observability.mjs",
     "audit:brand-assets": "node scripts/audit-brand-assets.mjs",
     "audit:release-readiness": "node scripts/audit-release-readiness.mjs",
-    "audit:live-integrity": "node scripts/audit-live-integrity.mjs",
+    "audit:live-integrity": "node scripts/audit-public-internal-notes.mjs --dist && node scripts/audit-live-integrity.mjs",
     "build:staging": "PUBLIC_STAGING_BUILD=true PUBLIC_CATALAN_NAV_ENABLED=true PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA astro build",
     "db:migrate:staging": "wrangler d1 migrations apply lopezmarquez-consultas-staging --remote --config wrangler.staging.jsonc",
     "db:migrate:production": "wrangler d1 migrations apply lopezmarquez-consultas --remote --config wrangler.jsonc",
@@ -33,7 +33,8 @@
     "audit:retirement-ipc": "node scripts/audit-retirement-ipc.mjs",
     "audit:retirement-gaps": "node scripts/audit-retirement-gaps.mjs",
     "audit:nav-retirement": "node scripts/audit-nav-retirement.mjs",
-    "cleanup:staging-smoke": "node scripts/cleanup-failed-staging-smoke.mjs"
+    "cleanup:staging-smoke": "node scripts/cleanup-failed-staging-smoke.mjs",
+    "test:indemnizacion": "node --test scripts/test-indemnizacion-calculator.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"

@@ -9,9 +9,11 @@ import PageHero from '../../components/PageHero.astro';
   <p>The website uses a first-party cookie named <code>lm_consent</code> to remember for up to 180 days whether you accepted or rejected optional analytics. It is used to respect your choice and is not used for advertising.</p>
   <h2>2. Optional first-party analytics</h2>
   <p>Only after you expressly accept, the site creates a random visitor identifier for up to 90 days and a session identifier renewed after 30 minutes of inactivity. Events are retained for up to 90 days and then automatically deleted. Names, emails, phone numbers, IP addresses, user agents, enquiry text and form fields are not stored in the analytics table.</p>
-  <h2>3. Cloudflare technical analytics</h2>
+  <h2>3. Session storage for the contact form</h2>
+  <p>Only after optional analytics is accepted, the website uses <code>sessionStorage</code> to remember the first internal path visited during the session. Separately, if you complete the Company self-assessment and expressly choose “Continue to the form”, the website may use the same temporary storage to transfer your categorical answers to the contact form; this user-requested transfer does not enable analytics or create tracking. It is not a cookie and is not used for advertising. The data remains in the current tab during the session; the assessment summary is removed after it has been added to the form or when the 30-minute transfer window expires. The contact form remains usable when session storage is disabled.</p>
+  <h2>4. Cloudflare technical analytics</h2>
   <p>The website includes Cloudflare Web Analytics for aggregated technical visit and performance metrics. Cloudflare states that this service does not use tracking cookies or collect personally identifiable data for its metrics. The provider and its configuration remain subject to review in the privacy notice.</p>
-  <h2>4. Changing your choice</h2>
+  <h2>5. Changing your choice</h2>
   <p>You can reopen the panel using the “Cookie preferences” link at the bottom of every page. Accepting and rejecting optional analytics are presented as equivalent choices. Essential website features and the contact form remain available if you reject analytics.</p>
 </div></section>
 </Layout>
