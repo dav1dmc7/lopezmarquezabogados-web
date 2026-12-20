@@ -9,7 +9,6 @@
   const contactPath = ca ? '/ca/contacte#consulta-form' : en ? '/en/contact#consulta-form' : '/contacto#consulta-form';
   const handoffKey = 'lma_company_assessment_v1';
   const get = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || '';
-  const text = (value) => String(value ?? '');
   const copy = (es, english, catalan) => ca ? catalan : en ? english : es;
 
   const labels = {

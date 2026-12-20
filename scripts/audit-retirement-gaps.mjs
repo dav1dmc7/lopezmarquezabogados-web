@@ -9,7 +9,6 @@ import {
 } from '../public/retirement-engine.js';
 import { inspectBaseHistory } from '../public/retirement-history.js';
 import {
-  OFFICIAL_MINIMUM_BASES,
   getAnnualMinimumBaseFloor,
   isOfficialMinimumBaseDataset
 } from '../public/retirement-gaps.js';

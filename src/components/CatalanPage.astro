@@ -18,7 +18,6 @@ interface CatalanPageData {
 }
 interface Props { page: CatalanPageData; }
 const { page } = Astro.props;
-const isHome = page.path === '/ca/';
 const isContact = page.path === '/ca/contacte';
 const isConfirmation = page.path === '/ca/consulta-rebuda';
 const noindex = Boolean(page.noindex) || import.meta.env.PUBLIC_CATALAN_RELEASE_ENABLED !== 'true';

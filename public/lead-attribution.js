@@ -57,7 +57,6 @@
   const locale = form.dataset.locale || 'es';
   const area = form.querySelector('select[name="area"]');
   const message = form.querySelector('textarea[name="mensaje"]');
-  const statusTarget = form.querySelector('.lm-submit-row');
   if (!(message instanceof HTMLTextAreaElement)) return;
 
   const copy = (es, en, ca) => locale === 'ca' ? ca : locale === 'en' ? en : es;
