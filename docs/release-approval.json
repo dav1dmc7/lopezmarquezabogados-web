@@ -6,7 +6,7 @@
   "legalSpanishAndEnglishReviewed": true,
   "catalanTranslationReviewed": true,
   "catalanLegalReviewed": true,
-  "contactStagingEndToEndVerified": false,
+  "contactStagingEndToEndVerified": true,
   "reviewerRole": "Dirección del despacho",
   "reviewedAt": "2026-12-19",
   "approvedSourceRoutes": [
@@ -62,7 +62,7 @@
     "legalSpanishAndEnglishReviewed": "Aprobación expresa de dirección del despacho: el contenido jurídico en español e inglés ha sido revisado, autorizado y validado. Confirmación recibida el 19-12-2026. No sustituye la revisión de identidad profesional, privacidad, alcance efectivo de servicios ni prueba end-to-end del contacto en staging.",
     "catalanTranslationReviewed": "Visto bueno expreso de dirección para publicar el contenido catalán de las 44 rutas incluidas en src/data/catalanPages.json; reafirmado expresamente el 19-12-2026. No implica aprobación de los demás bloqueos de lanzamiento, que permanecen sin validar.",
     "catalanLegalReviewed": "Aprobación expresa de publicación del conjunto catalán por dirección del despacho, incluida la ruta /actualidad/revalorizacion-pensiones-2027; confirmada el 19-12-2026. Las restantes aprobaciones legales generales se mantienen pendientes de su propia evidencia.",
-    "contactStagingEndToEndVerified": null
+    "contactStagingEndToEndVerified": "Prueba integral completada el 2026-12-20 en https://lopezmarquezabogados-staging.itciardavid.workers.dev (Worker version 4742da51-945c-4f0f-b3d3-a7efaef172d5). Los formularios ES/EN/CA aceptaron el token Turnstile de prueba; se validaron fuente inmediata y primera ruta, incluido el caso sin consentimiento analítico; el evento analítico CA con consentimiento se guardó correctamente. Las notificaciones quedaron en pending por modo staging. La limpieza y verificación posterior confirmaron cero consultas, pipeline, historial y eventos de prueba restantes."
   },
   "serviceScopeReview": {
     "version": "2026-12-20-v1",
