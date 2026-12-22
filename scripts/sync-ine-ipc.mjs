@@ -2,7 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expectedBaseMonths, getIpcTargetMonth, getRegulatoryBaseSpec, parseIsoDate } from '../public/retirement-engine.js';
+import { getIpcTargetMonth, parseIsoDate } from '../public/retirement-engine.js';
 import { OFFICIAL_INE_IPC, isOfficialIpcDataset } from '../public/retirement-ipc.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

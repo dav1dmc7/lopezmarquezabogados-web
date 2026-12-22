@@ -3,7 +3,6 @@ import { site } from '../lib/site';
 const emailHref = site.emailHref;
 const isEnglish = Astro.url.pathname.startsWith('/en');
 const isCatalan = Astro.url.pathname.startsWith('/ca');
-const locale = isCatalan ? 'ca' : isEnglish ? 'en' : 'es';
 ---
 <section class="section section-paper lm-tool" id="triaje-extranjeria" aria-labelledby="triaje-extranjeria-title">
   <div class="container split">

@@ -457,10 +457,11 @@ export function parseBaseCsv(text) {
   const delimiter = semicolonCount > commaCount ? ';' : ',';
   const headers = parseCsvLine(firstLine, delimiter).map((value) => value.toLowerCase().replace(/\s+/g, '_'));
   const monthIndex = headers.indexOf('month') >= 0 ? headers.indexOf('month') : headers.indexOf('mes');
-  const baseIndex = headers.indexOf('base');
-  const factorIndex = headers.indexOf('ipc_factor') >= 0 ? headers.indexOf('ipc_factor') : headers.indexOf('factor_ipc');
-  const integratedIndex = headers.indexOf('integrated_base') >= 0 ? headers.indexOf('integrated_base') : headers.indexOf('base_integrada');
-  const gapTypeIndex = headers.indexOf('gap_type') >= 0 ? headers.indexOf('gap_type') : headers.indexOf('tipo_laguna');
+  const indexOfAny = (...names) => names.map((name) => headers.indexOf(name)).find((index) => index >= 0) ?? -1;
+  const baseIndex = indexOfAny('base', 'base_cotizacion', 'contribution_base', 'base_cotitzacio');
+  const factorIndex = indexOfAny('ipc_factor', 'factor_ipc', 'cpi_factor');
+  const integratedIndex = indexOfAny('integrated_base', 'base_integrada');
+  const gapTypeIndex = indexOfAny('gap_type', 'tipo_laguna', 'tipo_mes', 'tipus_llacuna');
   if (monthIndex < 0 || (baseIndex < 0 && integratedIndex < 0)) {
     throw new Error('La cabecera debe incluir month, base y, cuando proceda, ipc_factor e integrated_base.');
   }
@@ -490,10 +491,15 @@ export function parseBaseCsv(text) {
   });
 }
 
-export function createBaseCsvTemplate(retirementDate) {
+export function createBaseCsvTemplate(retirementDate, locale = 'es') {
   const spec = getRegulatoryBaseSpec(retirementDate.getUTCFullYear());
   const months = expectedBaseMonths(retirementDate, spec.requiredMonths);
-  const lines = ['month,base,ipc_factor,gap_type,integrated_base'];
+  const headers = locale === 'ca'
+    ? 'mes,base_cotitzacio,factor_ipc,tipus_llacuna,base_integrada'
+    : locale === 'en'
+      ? 'month,contribution_base,cpi_factor,gap_type,integrated_base'
+      : 'mes,base_cotizacion,factor_ipc,tipo_laguna,base_integrada';
+  const lines = [headers];
   for (const month of months) lines.push(`${month},,,,`);
   return lines.join('\r\n');
 }

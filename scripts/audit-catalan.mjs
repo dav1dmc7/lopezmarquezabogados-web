@@ -14,6 +14,8 @@ const sitemap = read('src/pages/sitemap.xml.ts');
 const routesFile = read('src/pages/ca/[...slug].astro');
 const stagingSmoke = read('scripts/smoke-contact-staging.mjs');
 const safeStagingDeploy = read('scripts/deploy-staging-safe.mjs');
+const packageSource = JSON.parse(read('package.json'));
+const catalanReleaseEnabled = process.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true' || /PUBLIC_CATALAN_RELEASE_ENABLED=true/.test(packageSource.scripts?.build ?? '');
 const errors = [];
 const warnings = [];
 const expectedNoindex = new Set(['/ca/avis-legal', '/ca/privacitat', '/ca/cookies', '/ca/consulta-rebuda']);
@@ -25,11 +27,11 @@ else for (const match of pathMapBlock[1].matchAll(/["']([^"']+)["']\s*:\s*["']([
 const pagePaths = pages.map((page) => page.path);
 const sourcePaths = pages.map((page) => page.sourcePath);
 const pagePathSet = new Set(pagePaths);
-if (pages.length !== 43) errors.push(`Expected exactly 43 Catalan pages, found ${pages.length}.`);
-if (pagePathSet.size !== 43) errors.push('Catalan route manifest contains duplicate page paths.');
-if (new Set(sourcePaths).size !== 43) errors.push('Catalan route manifest contains duplicate Spanish source paths.');
-if (Object.keys(pathMap).length !== 43) errors.push(`catalanPathMap contains ${Object.keys(pathMap).length} entries instead of 43.`);
-if (!routesFile.includes("page.path !== '/ca/'") || !routesFile.includes('getStaticPaths')) errors.push('Dynamic Catalan route module does not emit the 42 non-home static paths.');
+if (pages.length !== 44) errors.push(`Expected exactly 44 Catalan pages, found ${pages.length}.`);
+if (pagePathSet.size !== 44) errors.push('Catalan route manifest contains duplicate page paths.');
+if (new Set(sourcePaths).size !== 44) errors.push('Catalan route manifest contains duplicate Spanish source paths.');
+if (Object.keys(pathMap).length !== 44) errors.push(`catalanPathMap contains ${Object.keys(pathMap).length} entries instead of 44.`);
+if (!routesFile.includes("page.path !== '/ca/'") || !routesFile.includes('getStaticPaths')) errors.push('Dynamic Catalan route module does not emit the 43 non-home static paths.');
 if (!template.includes('<h1>{page.title}</h1>')) errors.push('Catalan page template must render a dynamic H1.');
 if (!template.includes('href="/ca/contacte"')) errors.push('Catalan shared template is missing its contact CTA.');
 if (!template.includes("import.meta.env.PUBLIC_CATALAN_RELEASE_ENABLED !== 'true'")) errors.push('Catalan pages must remain noindex while the release gate is closed.');
@@ -102,17 +104,21 @@ if (!safeStagingDeploy.includes('APLICAR-MIGRACIONES-STAGING') || migrationIndex
 }
 
 const approval = JSON.parse(read('docs/release-approval.json'));
-if (approval.catalanTranslationReviewed === true || approval.catalanLegalReviewed === true || (approval.approvedSourceRoutes?.length ?? 0) > 0) {
-  warnings.push('The release manifest has a Catalan approval flag set; ensure the approval is genuine and supported by evidence.');
-}
-if (process.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true' && (approval.catalanTranslationReviewed !== true || approval.catalanLegalReviewed !== true)) {
-  errors.push('PUBLIC_CATALAN_RELEASE_ENABLED cannot be set until a professional reviewer completes and records the language/legal review.');
+if (catalanReleaseEnabled) {
+  for (const field of ['catalanTranslationReviewed', 'catalanLegalReviewed']) {
+    if (approval[field] !== true) errors.push(`Catalan publication is enabled but ${field} is not approved in the release manifest.`);
+    if (typeof approval.evidence?.[field] !== 'string' || !approval.evidence[field].trim()) errors.push(`Catalan publication is enabled but evidence for ${field} is missing.`);
+  }
+  const approvedRoutes = Array.isArray(approval.approvedSourceRoutes) ? approval.approvedSourceRoutes : [];
+  if (new Set(approvedRoutes).size !== sourcePaths.length || sourcePaths.some((path) => !approvedRoutes.includes(path))) {
+    errors.push(`Catalan publication approval does not cover all ${sourcePaths.length} source routes.`);
+  }
 }
 
 console.log(`Catalan QA pages: ${pages.length}`);
-console.log(`Catalan routes matched: ${Object.keys(pathMap).length}/43`);
+console.log(`Catalan routes matched: ${Object.keys(pathMap).length}/44`);
 console.log(`Catalan noindex-only routes: ${expectedNoindex.size}`);
-console.log(`Catalan release flag: ${process.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true' ? 'enabled' : 'disabled'}`);
+console.log(`Catalan release flag: ${catalanReleaseEnabled ? 'enabled' : 'disabled'}`);
 console.log(`Catalan QA errors: ${errors.length}`);
 console.log(`Catalan QA warnings: ${warnings.length}`);
 for (const error of errors) console.error(`ERROR ${error}`);

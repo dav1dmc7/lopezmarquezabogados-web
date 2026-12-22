@@ -108,7 +108,8 @@ const requiredOfficialUpdates = [
   'BOE-A-2026-20265',
   'BOE-A-2026-24121',
   'BOE-A-2026-19632',
-  'BOE-A-2026-19633'
+  'BOE-A-2026-19633',
+  'BOE-A-2026-26373'
 ];
 
 for (const reference of requiredOfficialUpdates) {
@@ -126,10 +127,11 @@ for (let i = 1; i < updateDates.length; i++) {
 for (const [, title] of updates.matchAll(/^\s{4}title: '([^']+)',/gm)) {
   if (!actualidad.includes(`'${title}':`)) errors.push(`actualidad: missing detail route for ${title}`);
 }
-if ((actualidad.match(/Revisado: 6 de diciembre de 2026/g) || []).length < 2) {
-  errors.push('actualidad: Spanish review date must match the latest editorial source check');
+const spanishReviewDateCount = (actualidad.match(/Revisado: 20 de diciembre de 2026/g) || []).length;
+if (spanishReviewDateCount !== 1) {
+  errors.push('actualidad: Spanish review date must appear exactly once and match the latest editorial source check');
 }
-if (!read('src/pages/en/legal-updates.astro').includes('Reviewed: 6 December 2026')) {
+if (!read('src/pages/en/legal-updates.astro').includes('Reviewed: 20 December 2026')) {
   errors.push('legal-updates: English review date must match the latest editorial source check');
 }
 if (!actualidad.includes('La publicación oficial prevalece sobre este resumen.')) {

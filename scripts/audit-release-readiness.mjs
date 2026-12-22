@@ -11,7 +11,7 @@ const workflow = existsSync(workflowPath) ? readFileSync(workflowPath, 'utf8') :
 const catalanManifest = JSON.parse(readFileSync(join(root, 'src/data/catalanPages.json'), 'utf8'));
 let approval;
 
-if (!deployCommand.includes('npm run verify && npm run audit:release-readiness && npm run db:migrate:production && wrangler deploy')) {
+if (!deployCommand.includes('npm run verify && npm run audit:legal-readiness && npm run db:migrate:production && wrangler deploy')) {
   errors.push('Deploy command must run technical verification, release readiness and then Wrangler in that order.');
 }
 if (!workflow.includes('npm run audit:release-readiness') || !workflow.includes('needs: verify')) {
@@ -40,7 +40,7 @@ const spanishRoutes = new Set(spanishPages.map((path) => {
   const route = `/${relativePath}`.replace(/\/index$/, '');
   return route === '/index' || route === '' ? '/' : route;
 }));
-const catalanEnabled = process.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true';
+const catalanEnabled = process.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true' || /PUBLIC_CATALAN_RELEASE_ENABLED=true/.test(packageSource.scripts?.build ?? '');
 const requiredApprovals = [
   ['operatorAndProfessionalDisclosureReviewed', 'public operator identity and professional disclosures, plus the client identification process'],
   ['privacyAndProcessingReviewed', 'privacy notice, providers, transfers and retention'],

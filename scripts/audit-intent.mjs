@@ -46,7 +46,7 @@ for (const file of astroFiles) {
 const site = read(siteFile);
 const catalanTemplate = read('src/components/CatalanPage.astro');
 const catalanPages = JSON.parse(read('src/data/catalanPages.json'));
-if (catalanPages.length !== 43 || !catalanTemplate.includes('import Layout') || !catalanTemplate.includes('<h1>{page.title}</h1>')) errors.push('Catalan route template must wrap all 43 content records in Layout with a single H1');
+if (catalanPages.length !== 44 || !catalanTemplate.includes('import Layout') || !catalanTemplate.includes('<h1>{page.title}</h1>')) errors.push('Catalan route template must wrap all 44 content records in Layout with a single H1');
 const mapMatch = site.match(/export const localizedPathMap: Record<string, string> = \{([\s\S]*?)\n\};/);
 if (!mapMatch) errors.push('localizedPathMap could not be parsed');
 else {
@@ -139,7 +139,7 @@ if (!retirementMain.includes('RETA') || !retirementMainEn.includes('RETA') || !c
 const layoutFile = path.join(root, 'src', 'layouts', 'Layout.astro');
 const layoutSource = read(layoutFile);
 if (layoutSource.includes('hreflang=\"x-default\" href={site.url}')) errors.push('x-default still points every localized page to the Spanish home page');
-if (layoutSource.includes('href=\"/brand/logo.svg\"')) warnings.push('structured/header logo path still references the SVG in a selector check; visual logo is expected to use the official black-background lockup');
+if (!layoutSource.includes('/brand/logo.webp')) errors.push('structured/header logo path does not use the official brand lockup');
 
 const labourHub = path.join(pagesRoot, 'laboral', 'index.astro');
 if (fs.existsSync(labourHub) && read(labourHub).includes('href=\"/laboral/asesoramiento-empresas\"')) warnings.push('/laboral still links to duplicate business-employment advice route');
@@ -151,7 +151,8 @@ const requiredFiles = [
   'src/pages/en/employment/temporary-sickness-leave.astro',
   'src/pages/en/employment/permanent-disability.astro',
   'src/pages/en/resources/permanent-disability-employment-2025.astro',
-  'public/brand/logo.svg',
+  'public/brand/logo.webp',
+  'public/favicon.png',
 ];
 for (const rel of requiredFiles) if (!fs.existsSync(path.join(root, rel))) errors.push(`Required asset/page missing: ${rel}`);
 

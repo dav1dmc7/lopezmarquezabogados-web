@@ -15,6 +15,30 @@ export interface LegalUpdate {
 
 export const legalUpdates: LegalUpdate[] = [
   {
+    date: '16/12/2026',
+    effectiveDate: '01/01/2027',
+    updatedDate: '18/12/2026',
+    category: 'Laboral',
+    title: 'Revalorización de las pensiones y cambios en Seguridad Social para 2027',
+    summary: 'El Real Decreto-ley 46/2026, publicado en el BOE el 16 de diciembre, fija para 2027 una revalorización general del 3,5 % de las pensiones contributivas de la Seguridad Social y de Clases Pasivas, con las excepciones previstas en la norma. También actualiza las pensiones mínimas por modalidad, las no contributivas y distintas reglas de cotización.',
+    impact: 'La subida general no permite calcular por sí sola una pensión individual: las cuantías mínimas dependen del tipo de pensión y de las circunstancias aplicables. La norma también introduce referencias para las bases y cuotas de 2027 que conviene revisar por separado.',
+    sourceLabel: 'BOE-A-2026-26373 · Real Decreto-ley 46/2026',
+    sourceUrl: 'https://www.boe.es/eli/es/rdl/2026/12/15/46'
+  },
+  {
+    date: '02/12/2026',
+    updatedDate: '20/12/2026',
+    category: 'Extranjería',
+    title: 'Catálogo de Ocupaciones de Difícil Cobertura · cuarto trimestre de 2026',
+    summary: 'La Resolución de 6 de noviembre de 2026 publica el catálogo del cuarto trimestre. Incluye ocupaciones de deporte profesional, Marina Mercante, carpintería metálica, instalaciones eléctricas y operación de grúas, con ámbitos territoriales que varían según la ocupación.',
+    impact: 'La inclusión permite valorar la tramitación de una autorización inicial de residencia temporal y trabajo por cuenta ajena, pero no concede la autorización ni elimina el resto de requisitos. Hay que comprobar el código exacto, el territorio y la fecha de solicitud.',
+    sourceLabel: 'BOE-A-2026-25347 · Resolución del catálogo Q4 2026',
+    sourceUrl: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25347',
+    additionalSources: [
+      { label: 'Catálogo oficial Q4 2026 (PDF)', url: 'https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-A-2026-25347.pdf' }
+    ]
+  },
+  {
     date: '18/11/2026',
     effectiveDate: '19/11/2026',
     updatedDate: '20/11/2026',

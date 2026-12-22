@@ -1,4 +1,5 @@
 # Legacy extensionless variants (the former site exposed .html and extensionless URLs).
+/og-image.svg /og-image.png 301
 /index.html / 301
 /en/index.html /en 301
 /en/about.html /en/about 301

@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process';
 
 const domain='lopezmarquezabogados.com';
-const paths=['/','/laboral/despidos/','/extranjeria/arraigo/','/empresas/','/en/','/en/contact/'];
+const paths=['/','/laboral/despidos/','/extranjeria/arraigo/','/empresas/','/en/','/en/contact/','/ca/','/ca/dret-laboral/acomiadaments','/ca/contacte','/ca/actualitat-juridica','/actualidad/revalorizacion-pensiones-2027','/en/legal-updates/retirement-pension-uplift-2027'];
 const errors=[];
 const warnings=[];
 

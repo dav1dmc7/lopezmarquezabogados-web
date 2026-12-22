@@ -73,7 +73,15 @@ for (const [label, page] of [['Spanish', read('src/pages/laboral/simulador-jubil
 }
 const indexable = site.slice(site.indexOf('export const indexableRoutes'), site.indexOf('export const catalanPathMap'));
 if (!indexable.includes("'/laboral/simulador-jubilacion'") || !indexable.includes("'/en/employment/retirement-checker'")) errors.push('Spanish/English simulator routes missing from indexableRoutes.');
-if (!hub.includes('<RetirementChecker lang="es" />')) errors.push('Spanish pension hub integration missing.');
+const spanishSimulatorPage = read('src/pages/laboral/simulador-jubilacion.astro');
+const englishHub = read('src/pages/en/employment/retirement-pensions.astro');
+const englishSimulatorPage = read('src/pages/en/employment/retirement-checker.astro');
+if (hub.includes('import RetirementChecker') || hub.includes('<RetirementChecker lang="es" />')) errors.push('Spanish pension service page must not embed the advanced checker.');
+if (!hub.includes('href="/laboral/simulador-jubilacion"') || !hub.includes('retirement_simulator_open')) errors.push('Spanish pension service page must link to the separate advanced simulator.');
+if (!spanishSimulatorPage.includes('<RetirementChecker lang="es" />')) errors.push('Spanish advanced simulator page must embed the checker.');
+if (englishHub.includes('import RetirementChecker') || englishHub.includes('<RetirementChecker lang="en" />')) errors.push('English pension service page must not embed the advanced checker.');
+if (!englishHub.includes('href="/en/employment/retirement-checker"') || !englishHub.includes('retirement_simulator_open')) errors.push('English pension service page must link to the separate advanced simulator.');
+if (!englishSimulatorPage.includes('<RetirementChecker lang="en" />')) errors.push('English advanced simulator page must embed the checker.');
 if (!/En 2026 se comparan dos fórmulas(?: transitorias)?: la anterior/.test(hub) || !/2040/.test(hub) || !/2041/.test(hub) || !/2042/.test(hub) || !/2043/.test(hub)) errors.push('Spanish pension hub must explain the legally required alternative base-regulatory calculation through 2040 and 2041–2043 transitions.');
 if (!laborIndex.includes('/laboral/simulador-jubilacion')) errors.push('Spanish employment hub entry point missing.');
 

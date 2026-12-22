@@ -45,7 +45,11 @@ function runWranglerJson(args, label) {
   try {
     data = JSON.parse(stdout);
   } catch {
-    throw new Error(`${label}: Wrangler no devolvió JSON válido.`);
+    const jsonStart = stdout.indexOf('[');
+    const jsonEnd = stdout.lastIndexOf(']');
+    if (jsonStart < 0 || jsonEnd <= jsonStart) throw new Error(`${label}: Wrangler no devolvió JSON válido.`);
+    try { data = JSON.parse(stdout.slice(jsonStart, jsonEnd + 1)); }
+    catch { throw new Error(`${label}: Wrangler no devolvió JSON válido.`); }
   }
   const entries = Array.isArray(data) ? data : [data];
   if (entries.some((entry) => entry && entry.success === false)) {
