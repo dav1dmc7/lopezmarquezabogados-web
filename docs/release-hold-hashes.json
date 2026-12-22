@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "source": "origin/main before independent release",
+  "files": {
+    "worker.ts": "6cc6cd5638c5e58c5359f85aa4987a4632d55081e207df0f2ae6b54776a3675b",
+    "public/analytics.js": "e75de18af7c38c2c29384520c30a24bd39fad229c01959091b96236ff84cba45",
+    "public/site.js": "72e020576704e9d4748a1fda08eed10ec0c6787fb409ae0e16a6232843c585f8",
+    "public/company-self-assessment.js": "d30cf54266d92262d9a1afc03f2716c6044db71d76273790d02d06c218bea4d7",
+    "src/components/CompanySelfAssessment.astro": "f9bbf09e7b3db35b0778f8f05ef48ff9e0b7644677619a3a319d5e1ada820e9a",
+    "src/components/CatalanContactForm.astro": "5d2ccc43cca264111e43f656e91425b45e103eae54c80b401436e1ee481894d6",
+    "src/pages/contacto.astro": "d0d5d71bf5a19ffe7ecd5acb8cc7e228bd35ec914b9c75477a29ea08d68d9144",
+    "src/pages/en/contact.astro": "e1c18c21448dcb269b20bf8de144d43a014ce86b1536069647ce18b79d639d41",
+    "src/pages/privacidad.astro": "66f6c69b39f9e82b4e093aab1a4e2b456177a3b7a5fe395cc57edc9118fb5385",
+    "src/pages/en/privacy.astro": "7b388417340021eaddb740820d22c4f802d12b5142a54eefb47a6fd0961092b5",
+    "src/pages/cookies.astro": "10f82f28fae11ac60ed2545f30c1f861e83d032379edc17a128831714ddc184b",
+    "src/pages/en/cookies.astro": "ea7404dd94c0befe40bb5aa6334b6032aafbde62d7da056eb98d3729b673383d"
+  },
+  "catalanRecords": {
+    "/ca/privacitat": "1f1226fc2af45930366d5b37fc22153d51f79a612a55bab44471f90166a069f9",
+    "/ca/cookies": "e950a9b158de192eac839cc12648439477d2b5b8b22a1c0ac755762e6f0c7dca"
+  }
+}

@@ -20,7 +20,8 @@ walk(pagesRoot);
 
 const catalanPages = JSON.parse(read('src/data/catalanPages.json'));
 const pageHeroHasH1 = existsSync(pageHeroPath) && /<h1\b/i.test(read(pageHeroPath));
-const placeholderRe = /(?:lorem ipsum|texto provisional|contenido provisional|contenido pendiente|por definir|pendiente de completar|\bTODO\b|\bTBD\b|xxxxx+)/i;
+const placeholderRe = /(?:lorem ipsum|texto provisional|contenido provisional|contenido pendiente|por definir|pendiente de completar|xxxxx+)/i;
+const explicitMarkerRe = /\b(?:TODO|TBD)\b/;
 const internalEditorialRe = /(?:ESBORRANY INTERN|NO PUBLICAR|REVISI[ÓO] JUR[IÍ]DICA IMPRESCINDIBLE|PENDENT D['’]APROVACI[ÓO])/i;
 const retirementChecker = read('src/components/RetirementChecker.astro');
 const retirementCheckerHasLocalizedContact = retirementChecker.includes('class="rc-report-actions"') && /href=\{locale === 'en' \? '\/en\/contact' : locale === 'ca' \? '\/ca\/contacte' : '\/contacto'\}/.test(retirementChecker);
@@ -44,7 +45,7 @@ for (const file of files) {
   const usesPageHero = /import\s+PageHero\s+from\s+['"][^'"]*\/PageHero\.astro['"]/.test(source) && /<PageHero\b/.test(source);
   const renderedH1Count = rawH1Count + (usesPageHero && pageHeroHasH1 && rawH1Count === 0 ? 1 : 0);
   const text = editorialText(source);
-  if (placeholderRe.test(text)) errors.push(`${rel}: placeholder editorial text detected`);
+  if (placeholderRe.test(text) || explicitMarkerRe.test(text)) errors.push(`${rel}: placeholder editorial text detected`);
   if (renderedH1Count !== 1) warnings.push(`${rel}: expected exactly one rendered H1, found ${renderedH1Count}`);
   const isLegal = /(?:privacy|privacidad|cookies|aviso-legal|legal-notice)/i.test(rel);
   const hasContextualContact = /data-track=|mailto:|tel:|whatsapp|\/contacto|\/en\/contact|\/ca\/contacte/i.test(visibleSource) || /import\s+CTA\s+from\s+['"][^'"]*\/CTA\.astro['"]/.test(source) || hasEmbeddedRetirementContact(source);
@@ -55,7 +56,7 @@ for (const page of catalanPages) {
   const rel = `Catalan ${page.path}`;
   const fields = ['title', 'seoTitle', 'description', 'lead', 'bodyHtml'];
   for (const field of fields) if (typeof page[field] !== 'string' || !page[field].trim()) errors.push(`${rel}: empty ${field}`);
-  if (placeholderRe.test(`${page.title} ${page.seoTitle} ${page.description} ${page.lead} ${page.bodyHtml}`)) errors.push(`${rel}: placeholder editorial text detected`);
+  if (placeholderRe.test(`${page.title} ${page.seoTitle} ${page.description} ${page.lead} ${page.bodyHtml}`) || explicitMarkerRe.test(`${page.title} ${page.seoTitle} ${page.description} ${page.lead} ${page.bodyHtml}`)) errors.push(`${rel}: placeholder editorial text detected`);
   if (internalEditorialRe.test(`${page.title} ${page.seoTitle} ${page.description} ${page.lead} ${page.bodyHtml}`)) errors.push(`${rel}: internal editorial note could appear in public content`);
   if (page.title.length < 20) warnings.push(`${rel}: H1/title is unusually short`);
   if (page.description.length < 50 || page.description.length > 180) warnings.push(`${rel}: meta description length ${page.description.length}; review for search display`);

@@ -50,7 +50,7 @@ const businessSchema = {
   telephone: site.phone,
   email: site.email,
   image: `${site.url}/og-image.png`,
-  logo: `${site.url}/brand/logo.svg`,
+  logo: `${site.url}/brand/logo.webp`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,
@@ -112,7 +112,8 @@ const webPageSchema = {
     <meta name="robots" content={effectiveNoindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#15261f" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="/favicon.png" sizes="180x180" />
     {!isStagingBuild && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={isCatalan ? 'ca_ES' : isEnglish ? 'en_GB' : 'es_ES'} />
@@ -151,14 +152,14 @@ const webPageSchema = {
       <div class="scroll-progress" aria-hidden="true"></div>
       <header class="site-header">
         <div class="container nav-wrap">
-          <a class="brand" href={isCatalan ? '/ca/' : isEnglish ? '/en' : '/'} aria-label={isCatalan ? `${site.name} — inici` : isEnglish ? `${site.name} — home` : `${site.name} — inicio`} data-track="logo_click"><img class="brand-logo" src="/brand/logo.svg" width="168" height="48" alt={site.name} decoding="async" /></a>
+          <a class="brand" href={isCatalan ? '/ca/' : isEnglish ? '/en' : '/'} aria-label={isCatalan ? `${site.name} — inici` : isEnglish ? `${site.name} — home` : `${site.name} — inicio`} data-track="logo_click"><img class="brand-logo" src="/brand/logo.webp" width="168" height="56" alt={site.name} decoding="async" /></a>
           {!isContactPage && <a class="mobile-contact-cta" href={isCatalan ? '/ca/contacte' : isEnglish ? '/en/contact' : '/contacto'} data-track="primary_cta_click">{isCatalan ? 'Contactar' : isEnglish ? 'Contact' : 'Consultar'}</a>}
           <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label={isCatalan ? 'Obrir el menú' : isEnglish ? 'Open menu' : 'Abrir menú'}>{isEnglish ? 'Menu' : 'Menú'}</button>
           <nav id="main-nav" class="main-nav" aria-label={isCatalan ? 'Navegació principal' : isEnglish ? 'Primary navigation' : 'Navegación principal'}>
             {isCatalan ? (
               <>
                 <a href="/ca/dret-laboral" aria-current={isNavActive('/ca/dret-laboral') ? 'page' : undefined}>Dret laboral</a>
-                <a href="/ca/dret-laboral/simulador-jubilacio" aria-current={isNavActive('/ca/dret-laboral/simulador-jubilacio') ? 'page' : undefined}>Jubilació</a>
+                <a href="/ca/dret-laboral/jubilacio-pensions" aria-current={isNavActive('/ca/dret-laboral/jubilacio-pensions') ? 'page' : undefined}>Jubilació</a>
                 <a href="/ca/estrangeria" aria-current={isNavActive('/ca/estrangeria') ? 'page' : undefined}>Estrangeria</a>
                 <a href="/ca/empreses" aria-current={isNavActive('/ca/empreses') ? 'page' : undefined}>Empreses</a>
                 <a href="/ca/altres-arees" aria-current={isNavActive('/ca/altres-arees') ? 'page' : undefined}>Altres àrees</a>
@@ -170,7 +171,7 @@ const webPageSchema = {
               <>
                 <a href="/en/immigration" aria-current={isNavActive('/en/immigration') ? 'page' : undefined}>Immigration</a>
                 <a href="/en/employment" aria-current={isNavActive('/en/employment') ? 'page' : undefined}>Employment</a>
-                <a href="/en/employment/retirement-checker" aria-current={isNavActive('/en/employment/retirement-checker') ? 'page' : undefined}>Retirement</a>
+                <a href="/en/employment/retirement-pensions" aria-current={isNavActive('/en/employment/retirement-pensions') ? 'page' : undefined}>Retirement</a>
                 <a href="/en/business" aria-current={isNavActive('/en/business') ? 'page' : undefined}>Business</a>
                 <a href="/en/about" aria-current={isNavActive('/en/about') ? 'page' : undefined}>About</a>
                 <a href="/en/resources" aria-current={isNavActive('/en/resources') ? 'page' : undefined}>Resources</a>
@@ -179,7 +180,7 @@ const webPageSchema = {
             ) : (
               <>
                 <a href="/laboral" aria-current={isNavActive('/laboral') ? 'page' : undefined}>Laboral</a>
-                <a href="/laboral/simulador-jubilacion" aria-current={isNavActive('/laboral/simulador-jubilacion') ? 'page' : undefined}>Jubilación</a>
+                <a href="/laboral/jubilacion-pensiones" aria-current={isNavActive('/laboral/jubilacion-pensiones') ? 'page' : undefined}>Jubilación</a>
                 <a href="/extranjeria" aria-current={isNavActive('/extranjeria') ? 'page' : undefined}>Extranjería</a>
                 <a href="/empresas" aria-current={isNavActive('/empresas') ? 'page' : undefined}>Empresas</a>
                 <a href="/otras-areas" aria-current={isNavActive('/otras-areas') ? 'page' : undefined}>Otras áreas</a>
@@ -201,7 +202,7 @@ const webPageSchema = {
       <footer class="site-footer">
         <div class="container footer-grid">
           <div>
-            <img class="footer-logo" src="/brand/logo.svg" width="170" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <img class="footer-logo" src="/brand/logo.webp" width="170" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async" />
             <p class="footer-note">{isCatalan ? 'Dret laboral · Estrangeria · Empreses · Barcelona' : isEnglish ? 'Employment · Immigration · Business · Barcelona' : 'Derecho Laboral · Extranjería · Empresas · Barcelona'}</p>
           </div>
           <div>

@@ -27,8 +27,8 @@ const retirementCheckerHasLocalizedContact = retirementChecker.includes('class="
 const hasEmbeddedRetirementContact = (source) => retirementCheckerHasLocalizedContact && /import\s+RetirementChecker\s+from\s+['"][^'"]*\/RetirementChecker\.astro['"]/.test(source) && /<RetirementChecker\b/.test(source);
 const catalanTemplate = read(join(root, 'src/components/CatalanPage.astro'));
 const catalanPages = JSON.parse(read(join(root, 'src/data/catalanPages.json')));
-if (catalanPages.length !== 43 || !/<h1>\{page\.title\}<\/h1>/.test(catalanTemplate) || !catalanTemplate.includes('href="/ca/contacte"')) {
-  errors.push('Catalan shared template: expected 43 routes, one H1 and a contact path');
+if (catalanPages.length !== 44 || !/<h1>\{page\.title\}<\/h1>/.test(catalanTemplate) || !catalanTemplate.includes('href="/ca/contacte"')) {
+  errors.push('Catalan shared template: expected 44 routes, one H1 and a contact path');
 }
 
 for (const file of files) {

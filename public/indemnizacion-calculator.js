@@ -1,3 +1,5 @@
+import { parseIsoDate, salaryToDaily, calculateObjective, calculateUnfair } from './indemnizacion-calculation.mjs';
+
 (() => {
   const form = document.querySelector('#indemnizacion-calculadora');
   const result = document.querySelector('#calculadora-resultado');
@@ -7,104 +9,103 @@
   const daysOutput = document.querySelector('#calculadora-dias');
   const monthsOutput = document.querySelector('#calculadora-meses');
   const capOutput = document.querySelector('#calculadora-tope');
-  const emailButton = document.querySelector('#calculadora-email');
-  if (!(form instanceof HTMLFormElement) || !result || !error || !amount || !summary || !daysOutput || !monthsOutput || !capOutput) return;
+  const singleResult = document.querySelector('#calculadora-result-single');
+  const comparisonResult = document.querySelector('#calculadora-result-compare');
+  if (!(form instanceof HTMLFormElement) || !result || !error || !amount || !summary || !daysOutput || !monthsOutput || !capOutput || !singleResult || !comparisonResult) return;
 
   const locale = form.closest('.calculator-shell')?.dataset.locale || 'es';
   const en = locale === 'en';
   const ca = locale === 'ca';
-  const cutoff = new Date(Date.UTC(2012, 1, 12));
   const euro = new Intl.NumberFormat(en ? 'en-GB' : ca ? 'ca-ES' : 'es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
+  const periodSelect = form.querySelector('#calc-periodo');
+  const paymentHelp = form.querySelector('#calc-periodo-ayuda');
   const t = {
     missingDates: ca ? 'Introdueix les dues dates per calcular l’estimació.' : en ? 'Enter both dates to calculate the estimate.' : 'Introduce las dos fechas para realizar la estimación.',
     invalidDates: ca ? 'La data d’acomiadament no pot ser anterior a la data d’inici de la relació laboral.' : en ? 'The dismissal date cannot be earlier than the employment start date.' : 'La fecha de despido no puede ser anterior a la fecha de inicio.',
-    invalidSalary: ca ? 'Introdueix un salari brut anual vàlid.' : en ? 'Enter a valid annual gross salary.' : 'Introduce un salario bruto anual válido.',
+    invalidSalary: ca ? 'Introdueix un salari brut positiu i vàlid.' : en ? 'Enter a valid positive gross salary.' : 'Introduce un salario bruto positivo y válido.',
     months: (n) => ca ? `${n} ${n === 1 ? 'mes' : 'mesos'}` : en ? `${n} ${n === 1 ? 'month' : 'months'}` : `${n} ${n === 1 ? 'mes' : 'meses'}`,
     days: (n) => ca ? `${n.toFixed(2).replace('.', ',')} dies` : en ? `${n.toFixed(2)} days` : `${n.toFixed(2).replace('.', ',')} días`,
     cap: (n) => en ? `Cap: ${money(n)}` : ca ? `Límit: ${money(n)}` : money(n),
-    legacy: ca ? ' El tram anterior al canvi normatiu es calcula d’acord amb la regla transitòria d’improcedència; cal revisar professionalment l’expedient.' : en ? ' The historical tranche is calculated under the transitional unfair-dismissal rule; the file still requires professional review.' : ' El tramo histórico se calcula con la regla transitoria prevista para improcedencia; la revisión del expediente sigue siendo necesaria.'
+    legacy: ca ? ' El tram anterior al 12/02/2012 aplica la regla transitòria de 45 dies/any abans del tall i 33 dies/any després, amb els límits específics. Cal revisar professionalment l’expedient.' : en ? ' The period before 12 February 2012 uses the transitional 45/33-day rule and specific caps. The case still requires professional review.' : ' El tramo anterior al 12/02/2012 aplica la regla transitoria de 45 días/año antes del corte y 33 días/año después, con los límites específicos. El expediente requiere revisión profesional.'
   };
-
-  const parseDate = (value) => {
-    if (typeof value !== 'string') return null;
-    const [year, month, day] = value.split('-').map(Number);
-    if (!year || !month || !day) return null;
-    const date = new Date(Date.UTC(year, month - 1, day));
-    if (Number.isNaN(date.getTime()) || date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-    return date;
-  };
-  const serviceMonths = (start, end) => {
-    if (end < start) return 0;
-    // Match the CGPJ's calendar-month rounding. A 365-day average miscounts
-    // short months and periods that cross the February 2012 transitional cut-off.
-    const wholeMonthDifference = (end.getUTCFullYear() - start.getUTCFullYear()) * 12
-      + end.getUTCMonth() - start.getUTCMonth();
-    const includesPartialMonth = end.getUTCDate() >= start.getUTCDate() ? 1 : 0;
-    return Math.max(1, wholeMonthDifference + includesPartialMonth);
-  };
-  const dailySalary = (annualSalary) => annualSalary / 365;
   const money = (value) => euro.format(Math.max(0, value));
   const dispatch = (name, details = {}) => { window.dispatchEvent(new CustomEvent('lm:track', { detail: { name, ...details } })); };
-
-  const calculateObjective = (start, end, annualSalary) => {
-    const months = serviceMonths(start, end);
-    const daily = dailySalary(annualSalary);
-    const rawDays = months * (20 / 12);
-    const capAmount = daily * 360;
-    const amount = Math.min(rawDays * daily, capAmount);
-    return { amount, days: amount / daily, months, cap: capAmount, summary: ca ? `${t.months(months)} de servei · 20 dies de salari per any, amb un màxim de 12 mensualitats.` : en ? `${t.months(months)} of service · 20 days of salary per year, capped at 12 monthly payments.` : `${t.months(months)} de servicio · 20 días de salario por año, con un máximo de 12 mensualidades.`, legacy: false };
+  const renderPeriodHelp = () => {
+    if (!(periodSelect instanceof HTMLSelectElement) || !(paymentHelp instanceof HTMLElement)) return;
+    const value = periodSelect.value;
+    const annual = ca
+      ? 'Introdueix la suma bruta anual real, incloses les pagues extres i els conceptes salarials computables. Si les extres són desiguals o hi ha variables, no multipliquis una mensualitat ordinària.'
+      : en
+        ? 'Enter actual total annual gross remuneration, including extra payments and salary components that may count. If extra payments differ or variable pay applies, do not multiply one ordinary month.'
+        : 'Introduce la suma bruta anual real, incluidas las pagas extraordinarias y los conceptos salariales computables. Si las extras son desiguales o hay variables, no multipliques una mensualidad ordinaria.';
+    const daily = ca
+      ? 'Introdueix el salari brut diari computable que correspongui al teu cas.'
+      : en
+        ? 'Enter the applicable gross daily salary.'
+        : 'Introduce el salario bruto diario computable que corresponda a tu caso.';
+    if (value === 'annual') { paymentHelp.textContent = annual; return; }
+    if (value === 'daily') { paymentHelp.textContent = daily; return; }
+    const payments = Number(value.replace('monthly', ''));
+    if (!Number.isInteger(payments) || payments < 12 || payments > 16) { paymentHelp.textContent = annual; return; }
+    paymentHelp.textContent = payments === 12
+      ? (ca
+        ? 'Introdueix la mensualitat bruta amb les pagues extraordinàries ja prorratejades en 12 pagues.'
+        : en
+          ? 'Enter the gross monthly amount with extra payments already spread across 12 payments.'
+          : 'Introduce la mensualidad bruta con las pagas extraordinarias ya prorrateadas en 12 pagas.')
+      : (ca
+        ? `Introdueix l’import brut d’una mensualitat ordinària. L’eina el multiplica per ${payments} pagues i el divideix entre 365. Si les extres són diferents o hi ha variables, utilitza el salari brut anual total.`
+        : en
+          ? `Enter the gross amount of one ordinary monthly payment. The tool multiplies it by ${payments} payments and divides by 365. If extra payments differ or variable pay applies, use total annual gross remuneration.`
+          : `Introduce el importe bruto de una mensualidad ordinaria. La herramienta lo multiplica por ${payments} pagas y lo divide entre 365. Si las pagas extra son distintas o hay variables, utiliza la retribución bruta anual total.`);
   };
-
-  const calculateUnfair = (start, end, annualSalary) => {
-    const daily = dailySalary(annualSalary);
-    if (start >= cutoff) {
-      const months = serviceMonths(start, end);
-      const rawDays = months * (33 / 12);
-      const capAmount = daily * 720;
-      const amount = Math.min(rawDays * daily, capAmount);
-      return { amount, days: amount / daily, months, cap: capAmount, summary: ca ? `${t.months(months)} de servei · 33 dies de salari per any, amb un màxim de 24 mensualitats.` : en ? `${t.months(months)} of service · 33 days of salary per year, capped at 24 monthly payments.` : `${t.months(months)} de servicio · 33 días de salario por año, con un máximo de 24 mensualidades.`, legacy: false };
-    }
-
-    const preEnd = end < cutoff ? end : new Date(cutoff.getTime() - 86400000);
-    const preMonths = serviceMonths(start, preEnd);
-    const postMonths = end >= cutoff ? serviceMonths(cutoff, end) : 0;
-    const preDays = preMonths * (45 / 12);
-    const postDays = postMonths * (33 / 12);
-    const rawDays = preDays + postDays;
-    const rawAmount = rawDays * daily;
-    const standardCap = daily * 720;
-    const legacyCap = Math.min(preDays * daily, daily * 1260);
-    const capAmount = preDays > 720 ? legacyCap : standardCap;
-    const amount = Math.min(rawAmount, capAmount);
-    return { amount, days: amount / daily, months: serviceMonths(start, end), cap: capAmount, summary: ca ? `Contracte anterior al 12/02/2012 · ${t.months(preMonths)} a 45 dies/any abans del tall i ${t.months(postMonths)} a 33 dies/any després.` : en ? `Contract signed before 12 February 2012 · ${t.months(preMonths)} at 45 days/year before the cutoff and ${t.months(postMonths)} at 33 days/year after it.` : `Contrato anterior al 12/02/2012 · ${t.months(preMonths)} a 45 días/año antes del corte y ${t.months(postMonths)} a 33 días/año después.`, legacy: true };
-  };
+  periodSelect?.addEventListener('change', renderPeriodHelp);
+  renderPeriodHelp();
 
   form.addEventListener('submit', (event) => {
     event.preventDefault(); error.hidden = true; result.hidden = true;
     const data = new FormData(form);
-    const start = parseDate(data.get('inicio')); const end = parseDate(data.get('fin'));
-    const annualSalary = Number(String(data.get('salario') || '').replace(',', '.'));
-    const scenario = data.get('escenario') === 'unfair' ? 'unfair' : 'objective';
+    const start = parseIsoDate(String(data.get('inicio') || ''));
+    const end = parseIsoDate(String(data.get('fin') || ''));
+    const salaryValue = Number(String(data.get('salario') || '').replace(',', '.'));
+    const salaryPeriod = String(data.get('periodo') || 'annual');
+    const selectedScenario = String(data.get('escenario') || 'compare');
+    const scenario = selectedScenario === 'objective' || selectedScenario === 'unfair' ? selectedScenario : 'compare';
     if (!start || !end) { error.textContent = t.missingDates; error.hidden = false; dispatch('calculator_error', { reason: 'missing_dates' }); return; }
     if (end < start) { error.textContent = t.invalidDates; error.hidden = false; dispatch('calculator_error', { reason: 'invalid_dates' }); return; }
-    if (!Number.isFinite(annualSalary) || annualSalary <= 0) { error.textContent = t.invalidSalary; error.hidden = false; dispatch('calculator_error', { reason: 'invalid_salary' }); return; }
+    let dailySalary;
+    try { dailySalary = salaryToDaily(salaryValue, salaryPeriod); }
+    catch (_) { error.textContent = t.invalidSalary; error.hidden = false; dispatch('calculator_error', { reason: 'invalid_salary' }); return; }
 
-    const calculation = scenario === 'unfair' ? calculateUnfair(start, end, annualSalary) : calculateObjective(start, end, annualSalary);
-    amount.textContent = money(calculation.amount);
-    daysOutput.textContent = t.days(calculation.days);
-    monthsOutput.textContent = t.months(calculation.months);
-    capOutput.textContent = t.cap(calculation.cap);
-    summary.textContent = calculation.summary + (calculation.legacy ? t.legacy : '');
-    result.hidden = false;
-
-    if (emailButton instanceof HTMLAnchorElement) {
-      const email = form.dataset.email;
-      const message = ca ? 'Bon dia, he fet servir la calculadora d’indemnització de López Márquez Abogados i voldria revisar el meu cas.' : en ? 'Hello, I used the López Márquez Abogados severance calculator and would like to review my case.' : 'Hola, he usado la calculadora de indemnización de López Márquez Abogados y quisiera revisar mi caso.';
-      if (email) {
-        emailButton.href = `mailto:${email}?subject=${encodeURIComponent(ca ? 'Revisió de la indemnització per acomiadament' : en ? 'Dismissal severance review' : 'Revisión de estimación de indemnización por despido')}&body=${encodeURIComponent(message)}`;
-        emailButton.hidden = false;
-      }
+    const objective = calculateObjective(start, end, dailySalary);
+    const unfair = calculateUnfair(start, end, dailySalary);
+    const selected = scenario === 'objective' ? objective : unfair;
+    if (scenario === 'compare') {
+      singleResult.hidden = true;
+      comparisonResult.hidden = false;
+      const fill = (kind, calculation, description) => {
+        const amountNode = document.querySelector(`#calculadora-${kind}-importe`);
+        const detailNode = document.querySelector(`#calculadora-${kind}-detalle`);
+        const capNode = document.querySelector(`#calculadora-${kind}-tope`);
+        if (amountNode) amountNode.textContent = money(calculation.amount);
+        if (detailNode) detailNode.textContent = `${t.months(calculation.months)} · ${t.days(calculation.days)} · ${description}` + (calculation.legacy ? t.legacy : '');
+        if (capNode) capNode.textContent = t.cap(calculation.cap);
+      };
+      fill('objetivo', objective, ca ? '20 dies/any · màxim 12 mensualitats' : en ? '20 days/year · 12-month cap' : '20 días/año · máximo 12 mensualidades');
+      fill('improcedente', unfair, ca ? '33 dies/any; pot aplicar-se el règim transitori' : en ? '33 days/year; transitional rules may apply' : '33 días/año; puede aplicarse el régimen transitorio');
+    } else {
+      comparisonResult.hidden = true;
+      singleResult.hidden = false;
+      amount.textContent = money(selected.amount);
+      daysOutput.textContent = t.days(selected.days);
+      monthsOutput.textContent = t.months(selected.months);
+      capOutput.textContent = t.cap(selected.cap);
+      const baseSummary = scenario === 'unfair'
+        ? (ca ? `${t.months(selected.months)} de servei · estimació de l’escenari d’improcedència amb els límits legals.` : en ? `${t.months(selected.months)} of service · unfair-dismissal scenario estimate subject to statutory caps.` : `${t.months(selected.months)} de servicio · estimación del escenario de improcedencia sujeta a los topes legales.`)
+        : (ca ? `${t.months(selected.months)} de servei · 20 dies de salari per any, amb un màxim de 12 mensualitats.` : en ? `${t.months(selected.months)} of service · 20 days of salary per year, capped at 12 monthly payments.` : `${t.months(selected.months)} de servicio · 20 días de salario por año, con un máximo de 12 mensualidades.`);
+      summary.textContent = baseSummary + (selected.legacy ? t.legacy : '');
     }
-    dispatch('calculator_complete', { scenario, service_months: calculation.months, indemnity_days: Number(calculation.days.toFixed(2)) });
+    result.hidden = false;
+    dispatch('calculator_complete', { scenario, service_months: selected.months, indemnity_days: Number(selected.days.toFixed(2)) });
   });
 })();

@@ -4,7 +4,8 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const candidates = [
-  'public/brand/logo.svg',
+  'public/brand/logo.webp',
+  'public/favicon.png',
 ];
 const referenceCandidates = [
   'docs/brand-reference/lopez_marquez_abogados_logo_premium.png',
@@ -52,7 +53,7 @@ for (const rel of ['src/layouts/Layout.astro', 'src/components/PageHero.astro', 
   if (existsSync(p)) layoutFiles.push([rel, readFileSync(p, 'utf8')]);
 }
 for (const [rel, text] of layoutFiles) {
-  if (/lopez_marquez_abogados_logo_premium|Logo_LM|brand\/logo\.svg/.test(text)) {
+  if (/lopez_marquez_abogados_logo_premium|Logo_LM|brand\/logo\.(?:svg|webp)/.test(text)) {
     console.log(`reference source: ${rel}`);
   }
 }

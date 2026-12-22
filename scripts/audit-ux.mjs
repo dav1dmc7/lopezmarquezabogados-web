@@ -50,8 +50,8 @@ const globalContact =
 if (!globalContact) {
   errors.push('Layout: expected navigation CTA plus WhatsApp, email and phone contact paths');
 }
-if (catalanPages.length !== 43 || !catalanTemplate.includes('<h1>{page.title}</h1>') || !catalanTemplate.includes('href="/ca/contacte"')) {
-  errors.push('Catalan shared template: expected 43 routes, one H1 and a contextual contact path');
+if (catalanPages.length !== 44 || !catalanTemplate.includes('<h1>{page.title}</h1>') || !catalanTemplate.includes('href="/ca/contacte"')) {
+  errors.push('Catalan shared template: expected 44 routes, one H1 and a contextual contact path');
 }
 
 for (const file of commercial) {
@@ -87,11 +87,14 @@ for (const file of commercial) {
   }
 }
 
-if (!layout.includes('/brand/logo.svg')) {
+if (!layout.includes('/brand/logo.webp')) {
   errors.push('Layout: current brand logo is not referenced');
 }
-if (!existsSync(join(root, 'public', 'brand', 'logo.svg'))) {
-  errors.push('public/brand/logo.svg missing from working tree');
+if (!existsSync(join(root, 'public', 'brand', 'logo.webp'))) {
+  errors.push('public/brand/logo.webp missing from working tree');
+}
+if (!layout.includes('/favicon.png') || !existsSync(join(root, 'public', 'favicon.png'))) {
+  errors.push('official company mark favicon is not referenced or is missing');
 }
 if (!site.includes("'/en/business/employment-advice': '/empresas/asesoramiento-laboral'")) {
   errors.push('site.ts: business employment route pair is not reciprocal');
