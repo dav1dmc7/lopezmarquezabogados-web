@@ -31,7 +31,7 @@ if (pages.length !== 44) errors.push(`Expected exactly 44 Catalan pages, found $
 if (pagePathSet.size !== 44) errors.push('Catalan route manifest contains duplicate page paths.');
 if (new Set(sourcePaths).size !== 44) errors.push('Catalan route manifest contains duplicate Spanish source paths.');
 if (Object.keys(pathMap).length !== 44) errors.push(`catalanPathMap contains ${Object.keys(pathMap).length} entries instead of 44.`);
-if (!routesFile.includes("page.path !== '/ca/'") || !routesFile.includes('getStaticPaths')) errors.push('Dynamic Catalan route module does not emit the 43 non-home static paths.');
+if (!routesFile.includes("page.path !== '/ca'") || !routesFile.includes('getStaticPaths')) errors.push('Dynamic Catalan route module does not emit the 43 non-home static paths.');
 if (!template.includes('<h1>{page.title}</h1>')) errors.push('Catalan page template must render a dynamic H1.');
 if (!template.includes('href="/ca/contacte"')) errors.push('Catalan shared template is missing its contact CTA.');
 if (!template.includes("import.meta.env.PUBLIC_CATALAN_RELEASE_ENABLED !== 'true'")) errors.push('Catalan pages must remain noindex while the release gate is closed.');
@@ -41,7 +41,7 @@ if (!sitemap.includes("import.meta.env.PUBLIC_CATALAN_RELEASE_ENABLED === 'true'
 for (const page of pages) {
   const prefix = `${page.path}:`;
   if (pathMap[page.sourcePath] !== page.path) errors.push(`${prefix} path map and manifest do not match.`);
-  if (page.path !== '/ca/' && !page.path.startsWith('/ca/')) errors.push(`${prefix} route is outside /ca/.`);
+  if (page.path !== '/ca' && !page.path.startsWith('/ca/')) errors.push(`${prefix} route is outside /ca/.`);
   if (page.noindex !== expectedNoindex.has(page.path)) errors.push(`${prefix} noindex flag should be ${expectedNoindex.has(page.path)}.`);
   for (const field of ['title', 'seoTitle', 'description', 'lead', 'bodyHtml']) {
     if (typeof page[field] !== 'string' || !page[field].trim()) errors.push(`${prefix} missing ${field}.`);
@@ -72,7 +72,7 @@ for (const route of expectedNoindex) {
   if (!pages.some((page) => page.path === route && page.noindex === true)) errors.push(`Legal/private confirmation route must remain noindex: ${route}.`);
 }
 if (sourcePaths.some((path) => path === '/')) {
-  if (pathMap['/'] !== '/ca/') errors.push('Spanish home must map to /ca/.');
+  if (pathMap['/'] !== '/ca') errors.push('Spanish home must map to /ca/.');
 } else errors.push('Catalan home source path is missing.');
 
 // Check the dated legal references that became time-sensitive during the review.

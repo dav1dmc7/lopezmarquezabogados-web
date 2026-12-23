@@ -1,7 +1,7 @@
 ---
 import CatalanPage from '../../components/CatalanPage.astro';
 import catalanPages from '../../data/catalanPages.json';
-const page = catalanPages.find((item) => item.path === '/ca/');
+const page = catalanPages.find((item) => item.path === '/ca');
 if (!page) throw new Error('Catalan home page content is missing');
 ---
 <CatalanPage page={page} />

@@ -148,7 +148,7 @@ export const indexableRoutes = [
 
 
 export const catalanPathMap: Record<string, string> = {
-  "/": "/ca/",
+  "/": "/ca",
   "/actualidad-juridica": "/ca/actualitat-juridica",
   "/actualidad/medidas-laborales-ayudas-2026": "/ca/actualitat/mesures-laborals-ajuts-2026",
   "/actualidad/ocupaciones-dificil-cobertura-t3-2026": "/ca/actualitat/cataleg-ocupacions-dificil-cobertura-t3-2026",

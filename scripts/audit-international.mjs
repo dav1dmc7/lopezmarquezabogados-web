@@ -64,7 +64,7 @@ for (const page of catalanPages) {
   for (const field of ['title', 'seoTitle', 'description', 'lead', 'bodyHtml']) {
     if (typeof page[field] !== 'string' || !page[field].trim()) errors.push(`Catalan page ${page.path} is missing ${field}.`);
   }
-  if (page.path !== '/ca/' && !page.path.startsWith('/ca/')) errors.push(`Catalan route is outside /ca/: ${page.path}.`);
+  if (page.path !== '/ca' && !page.path.startsWith('/ca/')) errors.push(`Catalan route is outside /ca/: ${page.path}.`);
 }
 const standaloneNoindexCatalanDrafts = new Map([
   ['/laboral/simulador-jubilacion', 'src/pages/ca/dret-laboral/simulador-jubilacio.astro']
@@ -133,7 +133,7 @@ for (const required of [
 for (const needle of ["'/laboral/jubilacion-pensiones': '/en/employment/retirement-pensions'", "'/laboral/jubilacion-anticipada': '/en/employment/early-retirement'", "'/laboral/reclamacion-pension': '/en/employment/pension-claims'", "'/laboral': '/en/employment'", "'/extranjeria': '/en/immigration'", "'/sobre-nosotros': '/en/about'", "'/preguntas-frecuentes': '/en/faqs'", "'/contacto': '/en/contact'"]) {
   if (!site.includes(needle)) errors.push(`localizedPathMap missing: ${needle}`);
 }
-if (!layout.includes("isCatalan ? '/ca/'")) errors.push('Layout: Catalan logo does not return to Catalan home.');
+if (!layout.includes("isCatalan ? '/ca'")) errors.push('Layout: Catalan logo does not return to Catalan home.');
 if (!layout.includes("isCatalan ? 'Navegació principal'")) errors.push('Layout: Catalan primary navigation label missing.');
 if (!layout.includes("isCatalan ? 'Contacte'")) errors.push('Layout: Catalan contact/navigation labels missing.');
 if (!layout.includes('hreflang="ca"')) errors.push('Layout: Catalan hreflang link missing.');
