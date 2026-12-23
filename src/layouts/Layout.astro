@@ -24,7 +24,7 @@ const countryLabel = isCatalan ? 'Espanya' : isEnglish ? 'Spain' : 'España';
 const regionLabel = isCatalan ? 'Catalunya' : isEnglish ? 'Catalonia' : 'Cataluña';
 const spanishPath = isCatalan ? (catalanSourcePathMap[pathname] || '/') : isEnglish ? (localizedPathMap[pathname] || '/') : pathname;
 const englishHref = localizedPathMap[spanishPath] || (spanishPath === '/' ? '/en' : '/en');
-const catalanHref = catalanPathMap[spanishPath] || '/ca/';
+const catalanHref = catalanPathMap[spanishPath] || '/ca';
 const hasEnglishAlternate = Boolean(localizedPathMap[spanishPath]);
 const hasCatalanAlternate = catalanReleaseEnabled && Boolean(catalanPathMap[spanishPath]);
 const showCatalanLanguageLink = catalanNavigationEnabled && Boolean(catalanPathMap[spanishPath]);
@@ -152,7 +152,7 @@ const webPageSchema = {
       <div class="scroll-progress" aria-hidden="true"></div>
       <header class="site-header">
         <div class="container nav-wrap">
-          <a class="brand" href={isCatalan ? '/ca/' : isEnglish ? '/en' : '/'} aria-label={isCatalan ? `${site.name} — inici` : isEnglish ? `${site.name} — home` : `${site.name} — inicio`} data-track="logo_click"><img class="brand-logo" src="/brand/logo.webp" width="168" height="56" alt={site.name} decoding="async" /></a>
+          <a class="brand" href={isCatalan ? '/ca' : isEnglish ? '/en' : '/'} aria-label={isCatalan ? `${site.name} — inici` : isEnglish ? `${site.name} — home` : `${site.name} — inicio`} data-track="logo_click"><img class="brand-logo" src="/brand/logo.webp" width="168" height="56" alt={site.name} decoding="async" /></a>
           {!isContactPage && <a class="mobile-contact-cta" href={isCatalan ? '/ca/contacte' : isEnglish ? '/en/contact' : '/contacto'} data-track="primary_cta_click">{isCatalan ? 'Contactar' : isEnglish ? 'Contact' : 'Consultar'}</a>}
           <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label={isCatalan ? 'Obrir el menú' : isEnglish ? 'Open menu' : 'Abrir menú'}>{isEnglish ? 'Menu' : 'Menú'}</button>
           <nav id="main-nav" class="main-nav" aria-label={isCatalan ? 'Navegació principal' : isEnglish ? 'Primary navigation' : 'Navegación principal'}>

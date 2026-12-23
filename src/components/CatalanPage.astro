@@ -35,7 +35,7 @@ const related = page.path.startsWith('/ca/dret-laboral')
 <Layout title={page.seoTitle} description={page.description} noindex={noindex}>
   <section class="page-hero catalan-page-hero">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Fil d’Ariadna"><a href="/ca/">Inici</a><span aria-hidden="true">·</span><span aria-current="page">{page.eyebrow || pathLabel}</span></nav>
+      <nav class="breadcrumbs" aria-label="Fil d’Ariadna"><a href="/ca">Inici</a><span aria-hidden="true">·</span><span aria-current="page">{page.eyebrow || pathLabel}</span></nav>
       <span class="eyebrow">{page.eyebrow}</span>
       <h1>{page.title}</h1>
       <p>{page.lead}</p>
@@ -53,7 +53,7 @@ const related = page.path.startsWith('/ca/dret-laboral')
       {reference && <p><strong>Referència: {reference}</strong></p>}
       <p>Revisarem la informació inicial i, si cal, ens posarem en contacte amb tu per aclarir algun punt o explicar-te el pas següent.</p>
       <p class="small">Enviar una consulta no implica l’acceptació de l’encàrrec ni suspèn cap termini legal.</p>
-      <a class="btn btn-dark" href="/ca/">Tornar a l’inici</a>
+      <a class="btn btn-dark" href="/ca">Tornar a l’inici</a>
     </div></section>
   ) : (
     <>
