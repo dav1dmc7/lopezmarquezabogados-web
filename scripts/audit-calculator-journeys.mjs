@@ -51,7 +51,7 @@ for (const needle of ['startInput.max = today', 'endInput.min = startInput.value
 const engine = read('public/indemnizacion-calculation.mjs');
 if (!engine.includes('Employment start date cannot be in the future')) errors.push('Calculation engine does not reject a future employment start date.');
 if (!engine.includes('referenceDate = localTodayDate()')) errors.push('Calculation engine must use a dynamic local-date reference by default.');
-if (!existsSync(resolve(root, 'scripts/qa-multilingual-navigation.py'))) errors.push('Playwright navigation/date QA script is missing.');
+if (!existsSync(resolve(root, 'scripts/qa-multilingual-comprehensive.py'))) errors.push('Comprehensive Playwright navigation/date QA script is missing.');
 
 if (errors.length) {
   console.error('Calculator and multilingual journey audit: FAIL');
