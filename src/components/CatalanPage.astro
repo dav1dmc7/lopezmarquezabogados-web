@@ -59,8 +59,8 @@ const related = page.path.startsWith('/ca/dret-laboral')
     <>
       {page.path === '/ca/estrangeria' && <ExtranjeriaTriage lang="ca" />}
       {page.path === '/ca/empreses' && <CompanySelfAssessment lang="ca" />}
-      <section class="section catalan-content-section"><div class="container prose catalan-content" set:html={page.bodyHtml}></div></section>
       {page.path === '/ca/dret-laboral/indemnitzacio-acomiadament' && <IndemnizacionCalculator lang="ca" />}
+      <section class="section catalan-content-section"><div class="container prose catalan-content" set:html={page.bodyHtml}></div></section>
       <section class="section catalan-bottom-cta"><div class="container"><div class="contact-card"><span class="eyebrow">López Márquez Abogados · Barcelona</span><h2>Vols revisar la teva situació?</h2><p>Explica’ns els fets principals i les dates rellevants. Valorarem quin pot ser el pas següent.</p><a class="btn btn-dark" href="/ca/contacte" data-track="primary_cta_click">Enviar una consulta</a></div></div></section>
     </>
   )}

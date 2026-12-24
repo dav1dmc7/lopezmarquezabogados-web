@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseIsoDate, serviceMonths, salaryToDaily, calculateObjective, calculateUnfair } from '../public/indemnizacion-calculation.mjs';
+import { parseIsoDate, serviceMonths, salaryToDaily, calculateObjective, calculateUnfair, localTodayDate } from '../public/indemnizacion-calculation.mjs';
 
 const date = (value) => { const parsed = parseIsoDate(value); assert.ok(parsed, `Expected valid ISO date: ${value}`); return parsed; };
 
@@ -162,4 +162,55 @@ test('ordinary objective termination cap equals 12 statutory monthly payments at
   assert.equal(result.capDays, 360);
   assert.equal(result.days, 360);
   assert.equal(result.amount, 45000);
+});
+
+
+test('future employment start dates are rejected by both calculation scenarios', () => {
+  const today = localTodayDate();
+  const futureStart = new Date(today.getTime() + 86400000);
+  const futureEnd = new Date(today.getTime() + 45 * 86400000);
+  assert.throws(() => calculateObjective(futureStart, futureEnd, 100, today), /Employment start date cannot be in the future/);
+  assert.throws(() => calculateUnfair(futureStart, futureEnd, 100, today), /Employment start date cannot be in the future/);
+  assert.throws(() => calculateObjective(futureStart, futureEnd, 100), /Employment start date cannot be in the future/);
+  assert.doesNotThrow(() => calculateObjective(today, futureEnd, 100, today));
+});
+
+test('future termination dates are valid planned scenarios when the start date is not future', () => {
+  const today = localTodayDate();
+  const futureEnd = new Date(today.getTime() + 45 * 86400000);
+  const result = calculateObjective(date('2020-01-01'), futureEnd, 100, today);
+  assert.equal(result.scenario, 'objective');
+  assert.ok(result.months > 0);
+  assert.ok(result.amount > 0);
+});
+
+test('termination on the start date is accepted under the partial-month convention', () => {
+  const today = localTodayDate();
+  const result = calculateObjective(today, today, 100, today);
+  assert.equal(result.months, 1);
+  assert.ok(result.amount > 0);
+});
+
+test('today and future termination dates are accepted, while a termination before start is rejected', () => {
+  const today = localTodayDate();
+  const historicalStart = new Date(Date.UTC(today.getUTCFullYear() - 6, today.getUTCMonth(), Math.min(today.getUTCDate(), 28)));
+  const futureEnd = new Date(today.getTime() + 365 * 86400000);
+  assert.doesNotThrow(() => calculateObjective(historicalStart, today, 100, today));
+  assert.doesNotThrow(() => calculateUnfair(historicalStart, futureEnd, 100, today));
+  assert.throws(() => calculateObjective(date('2020-01-02'), date('2020-01-01'), 100, today), /End date cannot be earlier/);
+});
+
+test('year boundary and leap-day dates are parsed and calculated consistently', () => {
+  const today = localTodayDate();
+  const year = today.getUTCFullYear();
+  const decemberStart = new Date(Date.UTC(year - 1, 11, 1));
+  const januaryEnd = new Date(Date.UTC(year, 0, 1));
+  assert.equal(serviceMonths(decemberStart, januaryEnd), 2);
+  assert.equal(parseIsoDate('2024-02-29')?.toISOString(), '2024-02-29T00:00:00.000Z');
+  assert.equal(parseIsoDate('2025-02-29'), null);
+  const leapYear = [year - 1, year - 2, year - 3, year - 4].find((candidate) => candidate % 4 === 0 && (candidate % 100 !== 0 || candidate % 400 === 0));
+  const leapStart = date(`${leapYear}-02-29`);
+  const leapEnd = new Date(Date.UTC(leapYear + 2, 1, 28));
+  const leapResult = calculateObjective(leapStart, leapEnd, 100, today);
+  assert.ok(leapResult.months > 0);
 });
