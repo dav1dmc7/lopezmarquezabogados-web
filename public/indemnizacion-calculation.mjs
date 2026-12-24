@@ -39,14 +39,23 @@ export function salaryToDaily(amount, period = 'annual') {
   }
 }
 
-function assertCalculationInput(start, end, dailySalary) {
+export function localTodayDate(now = new Date()) {
+  if (!(now instanceof Date) || Number.isNaN(now.getTime())) throw new TypeError('A valid reference date is required.');
+  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+}
+
+function assertCalculationInput(start, end, dailySalary, referenceDate = localTodayDate()) {
   if (!(start instanceof Date) || !(end instanceof Date) || Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) throw new TypeError('Valid start and end dates are required.');
+  if (!(referenceDate instanceof Date) || Number.isNaN(referenceDate.getTime())) throw new TypeError('A valid reference date is required.');
+  const today = new Date(Date.UTC(referenceDate.getUTCFullYear(), referenceDate.getUTCMonth(), referenceDate.getUTCDate()));
+  const startDay = Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate());
+  if (startDay > today.getTime()) throw new RangeError('Employment start date cannot be in the future.');
   if (end < start) throw new RangeError('End date cannot be earlier than start date.');
   if (!Number.isFinite(dailySalary) || dailySalary <= 0) throw new RangeError('Daily salary must be a positive finite number.');
 }
 
-export function calculateObjective(start, end, dailySalary) {
-  assertCalculationInput(start, end, dailySalary);
+export function calculateObjective(start, end, dailySalary, referenceDate = localTodayDate()) {
+  assertCalculationInput(start, end, dailySalary, referenceDate);
   const months = serviceMonths(start, end);
   const rawDays = months * (20 / 12);
   const capDays = 360;
@@ -54,8 +63,8 @@ export function calculateObjective(start, end, dailySalary) {
   return { amount: days * dailySalary, days, months, cap: capDays * dailySalary, capDays, scenario: 'objective', legacy: false };
 }
 
-export function calculateUnfair(start, end, dailySalary) {
-  assertCalculationInput(start, end, dailySalary);
+export function calculateUnfair(start, end, dailySalary, referenceDate = localTodayDate()) {
+  assertCalculationInput(start, end, dailySalary, referenceDate);
   if (start >= TRANSITION_DATE) {
     const months = serviceMonths(start, end);
     const capDays = 720;

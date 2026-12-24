@@ -1,7 +1,139 @@
 ---
-import CatalanPage from '../../components/CatalanPage.astro';
-import catalanPages from '../../data/catalanPages.json';
-const page = catalanPages.find((item) => item.path === '/ca');
-if (!page) throw new Error('Catalan home page content is missing');
+import Layout from '../../layouts/Layout.astro';
+
+const calculatorHref = '/ca/dret-laboral/indemnitzacio-acomiadament';
 ---
-<CatalanPage page={page} />
+<Layout title="Advocats laboralistes a Barcelona · Dret laboral, estrangeria i empreses" description="Assessorament jurídic en dret laboral, estrangeria i empreses a Barcelona. Analitzem els fets, els documents i les dates per aclarir quines opcions convé revisar.">
+  <section class="hero hero-home" data-reveal>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">López Márquez Abogados · Barcelona</span>
+        <h1>Advocats laboralistes a Barcelona. <span>Assessorament jurídic clar per a persones i empreses.</span></h1>
+        <p class="lead">Analitzem els fets, els documents i les dates rellevants perquè entenguis <strong>què convé revisar, quines opcions hi ha i quin pot ser el pas següent.</strong></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/ca/contacte" data-track="primary_cta_click">Explica’ns el teu cas</a>
+          <a class="btn btn-ghost" href="/ca/dret-laboral">Veure àrees de pràctica</a>
+        </div>
+        <p class="hero-note">Atenció en català, castellà i anglès · Presencial i en línia a Barcelona.</p>
+        <p class="small"><a href={calculatorHref}>Calcula una estimació de la indemnització per acomiadament →</a></p>
+      </div>
+      <aside class="hero-panel hero-panel-premium" aria-label="Situacions principals">
+        <span class="card-kicker">Quina situació s’assembla més a la teva?</span>
+        <div class="route-list">
+          <a href="/ca/dret-laboral/acomiadaments"><span>01</span><strong>M’han acomiadat</strong><small>Carta · liquidació · indemnització · termini</small></a>
+          <a href="/ca/estrangeria"><span>02</span><strong>Necessito resoldre un assumpte d’estrangeria</strong><small>Arrelament · residència · nacionalitat · família</small></a>
+          <a href="/ca/empreses"><span>03</span><strong>Gestiono una empresa</strong><small>Contractació · disciplina · conflictes · extincions</small></a>
+          <a href="/ca/dret-laboral"><span>04</span><strong>Tinc una incapacitat o una pensió per revisar</strong><small>Baixa mèdica · incapacitat permanent · jubilació · INSS</small></a>
+        </div>
+      </aside>
+    </div>
+    <div class="container proof-line" aria-label="Com treballem">
+      <span>Informació clara</span><span>Dates clares</span><span>Atenció directa</span><span>Fonts oficials</span>
+    </div>
+  </section>
+
+  <section class="section section-paper" data-reveal>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Àrees principals</span><h2>Comença pel que t’està passant.</h2></div>
+        <p>Tria la situació que més s’hi assembli. A cada àrea trobaràs quins documents, dates i opcions convé revisar.</p>
+      </div>
+      <div class="cards">
+        <div class="card card-featured">
+          <div>
+            <span class="card-kicker">01 · Dret laboral</span>
+            <h3>Acomiadaments, indemnitzacions, incapacitats i pensions</h3>
+            <p>Per a persones treballadores i empreses que necessiten revisar una decisió, un document o una situació laboral.</p>
+            <p class="small"><a href={calculatorHref}>Obrir la calculadora d’indemnització →</a></p>
+          </div>
+          <a class="link-arrow" href="/ca/dret-laboral">Veure dret laboral →</a>
+        </div>
+        <a class="card" href="/ca/estrangeria">
+          <div><span class="card-kicker">02 · Estrangeria</span><h3>Residència, arrelament i nacionalitat</h3><p>Per entendre quina via et podria correspondre i quina documentació convé preparar.</p></div>
+          <span class="link-arrow">Veure estrangeria →</span>
+        </a>
+        <a class="card" href="/ca/empreses">
+          <div><span class="card-kicker">03 · Empreses</span><h3>Decisions laborals abans del conflicte</h3><p>Assessorament per a direcció i responsables que prefereixen consultar abans d’aplicar una mesura delicada.</p>
+          <span class="link-arrow">Veure empreses →</span>
+        </div>
+      </a>
+    </div>
+    </div>
+  </section>
+
+  <section class="section retirement-home-section" data-reveal aria-labelledby="retirement-home-title">
+    <div class="container">
+      <div class="retirement-home-panel">
+        <div class="retirement-home-copy">
+          <span class="card-kicker">Jubilació i pensions</span>
+          <h2 id="retirement-home-title">Revisa els requisits de jubilació i la pensió amb una primera orientació clara.</h2>
+          <p>La data d’accés, els períodes cotitzats, les bases i la modalitat de jubilació poden canviar l’anàlisi. T’ajudem a identificar quina informació convé contrastar abans de prendre una decisió o revisar una pensió reconeguda.</p>
+          <div class="retirement-home-actions">
+            <a class="btn btn-primary" href="/ca/dret-laboral/jubilacio-pensions">Consultar jubilació i pensions</a>
+            <a class="retirement-home-secondary" href="/ca/dret-laboral/jubilacio-anticipada">Veure jubilació anticipada</a>
+          </div>
+          <p class="retirement-home-disclaimer">Informació general subjecta als requisits, a les dades de cotització i a la normativa aplicable en cada cas.</p>
+        </div>
+        <div class="retirement-home-points" aria-label="Aspectes que convé revisar">
+          <div><span>01</span><strong>Edat i modalitat</strong><small>Ordinària o anticipada</small></div>
+          <div><span>02</span><strong>Historial de cotització</strong><small>Períodes i possibles llacunes</small></div>
+          <div><span>03</span><strong>Bases de cotització</strong><small>Imports i períodes computables</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="container split">
+      <div><span class="eyebrow">Abast de l’encàrrec</span><h2>L’abast del treball depèn de l’assumpte i del que necessitis revisar.</h2></div>
+      <div class="prose"><p>Segons el cas, podem valorar una consulta puntual o la revisió de documentació concreta. Per a empreses també hi ha assessorament laboral recurrent. Si l’assumpte encaixa, expliquem l’abast i els honoraris abans d’iniciar l’encàrrec.</p><p><a href="/ca/empreses">Veure les opcions per a empreses →</a></p></div>
+    </div>
+  </section>
+
+  <section class="section section-ink-soft" data-reveal>
+    <div class="container split split-wide">
+      <div>
+        <span class="eyebrow">Quan el temps importa</span>
+        <h2>Abans de decidir, aclareix què pot canviar el teu cas.</h2>
+        <p class="small light-copy">Una primera revisió ajuda a separar el que és urgent del que és important i a saber quina informació necessites tenir clara abans de fer el pas següent.</p>
+      </div>
+      <div class="number-list number-list-light">
+        <div class="number-item"><span class="number">01</span><div><h3>La data</h3><p>Notificació, efectes, impagament o qualsevol altra data que pugui activar un termini.</p></div></div>
+        <div class="number-item"><span class="number">02</span><div><h3>El document</h3><p>Carta, contracte, nòmina, resolució o comunicació que permeti comprovar els fets.</p></div></div>
+        <div class="number-item"><span class="number">03</span><div><h3>Què necessites resoldre</h3><p>Entendre les opcions, negociar, reclamar, presentar un tràmit o preparar una actuació.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Empreses</span><h2>Les decisions laborals importants sovint comencen abans del conflicte.</h2></div><p>Un canal jurídic estable permet consultar contractacions, canvis, mesures disciplinàries, conflictes i extincions quan encara hi ha marge per decidir.</p></div>
+      <div class="business-grid">
+        <div class="business-panel"><span class="card-kicker">Prevenció</span><h3>Revisar abans d’aplicar</h3><p>Analitzem la situació i la documentació abans que una decisió delicada surti de la taula de direcció.</p><a class="link-arrow" href="/ca/empreses/assessorament-laboral">Veure assessorament laboral →</a></div>
+        <div class="business-panel"><span class="card-kicker">Continuïtat</span><h3>Un canal jurídic estable</h3><p>Un àmbit definit per a les consultes laborals recurrents de l’empresa.</p><a class="link-arrow" href="/ca/empreses/assessorament-recurrent">Veure assessorament recurrent →</a></div>
+        <div class="business-panel business-panel-accent"><span class="card-kicker">Revisió preventiva</span><h3>Descobrir què convé revisar primer</h3><p>Unes preguntes senzilles per detectar on pot ser útil revisar decisions laborals abans d’aplicar-les.</p><a class="link-arrow" href="/ca/empreses#autodiagnostico-empresa">Veure revisió preventiva →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" data-reveal>
+    <div class="container editorial-grid">
+      <div><span class="eyebrow">Recursos</span><h2>Informació pràctica per fer els primers passos amb més claredat.</h2></div>
+      <div class="resource-preview">
+        <a href="/ca/recursos/primeres-hores-despres-acomiadament"><span class="card-kicker">Urgent</span><strong>M’acaben d’acomiadar</strong><span>Què guardar, quina data anotar i què convé revisar primer.</span></a>
+        <a href="/ca/recursos/termini-acomiadament-20-dies-habils"><span class="card-kicker">Dret laboral</span><strong>Quant de temps tinc per reclamar?</strong><span>Què significa el termini general i quina data has de comprovar.</span></a>
+        <a href="/ca/recursos/arrelament-dos-anys-2026"><span class="card-kicker">Estrangeria</span><strong>Quina via d’arrelament em podria correspondre?</strong><span>Modalitats i requisits que convé revisar.</span></a>
+        <a href="/ca/actualitat-juridica"><span class="card-kicker">Actualitat</span><strong>Canvis jurídics que et poden afectar</strong><span>Novetats oficials seleccionades i explicades amb llenguatge pràctic.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark trust-section" data-reveal>
+    <div class="container trust-grid">
+      <div><span class="eyebrow">El despatx</span><h2>Una manera de treballar basada en els fets i els documents.</h2></div>
+      <div class="trust-copy"><p>Estudiem els fets, els documents i les dates que poden canviar el cas. T’expliquem què hi veiem, què falta comprovar i quines opcions val la pena valorar.</p><div class="pill-row"><span class="pill">Barcelona</span><span class="pill">Presencial i en línia</span><span class="pill">Dret laboral</span><span class="pill">Estrangeria</span><span class="pill">Empreses</span></div><a class="btn btn-ghost" href="/ca/el-despatx">Conèixer el despatx</a></div>
+    </div>
+  </section>
+
+  <section class="section tight"><div class="container"><div class="cta"><div><span class="eyebrow">López Márquez Abogados · Barcelona</span><h2>Vols començar per la teva situació concreta?</h2><p>Explica’ns breument què ha passat, quina data et preocupa i què necessites resoldre.</p></div><a class="btn btn-dark" href="/ca/contacte" data-track="primary_cta_click">Enviar una consulta</a></div></div></section>
+</Layout>

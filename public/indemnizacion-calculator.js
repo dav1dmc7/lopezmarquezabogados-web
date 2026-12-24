@@ -19,9 +19,21 @@ import { parseIsoDate, salaryToDaily, calculateObjective, calculateUnfair } from
   const euro = new Intl.NumberFormat(en ? 'en-GB' : ca ? 'ca-ES' : 'es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
   const periodSelect = form.querySelector('#calc-periodo');
   const paymentHelp = form.querySelector('#calc-periodo-ayuda');
+  const startInput = form.querySelector('#calc-inicio');
+  const endInput = form.querySelector('#calc-fin');
+  const futureDateNote = form.querySelector('#calc-fin-future-note');
+  const futureResultNote = document.querySelector('#calculadora-future-notice');
+  const localTodayIso = () => {
+    const now = new Date();
+    const pad = (value) => String(value).padStart(2, '0');
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  };
   const t = {
     missingDates: ca ? 'Introdueix les dues dates per calcular l’estimació.' : en ? 'Enter both dates to calculate the estimate.' : 'Introduce las dos fechas para realizar la estimación.',
-    invalidDates: ca ? 'La data d’acomiadament no pot ser anterior a la data d’inici de la relació laboral.' : en ? 'The dismissal date cannot be earlier than the employment start date.' : 'La fecha de despido no puede ser anterior a la fecha de inicio.',
+    invalidDates: ca ? 'La data d’extinció no pot ser anterior a la data d’inici de la relació laboral.' : en ? 'The termination date cannot be earlier than the employment start date.' : 'La fecha de extinción no puede ser anterior a la fecha de inicio.',
+    futureStart: ca ? 'La data d’inici de la relació laboral no pot ser posterior a avui.' : en ? 'The employment start date cannot be later than today.' : 'La fecha de inicio de la relación laboral no puede ser posterior a hoy.',
+    futureDateHint: ca ? 'Data futura: es tracta d’una simulació d’extinció prevista.' : en ? 'Future date: this is a planned-termination simulation.' : 'Fecha futura: se trata de una simulación de extinción prevista.',
+    futureLegalNote: ca ? 'Simulació d’extinció prevista. Aquesta estimació aplica el marc normatiu conegut en la data del càlcul i no anticipa canvis legals futurs. Abans de prendre una decisió, caldrà comprovar la normativa vigent en la data efectiva.' : en ? 'Planned-termination simulation. This estimate applies the legal framework known on the calculation date and does not predict future legal changes. Check the rules in force on the actual termination date before relying on it.' : 'Simulación de extinción prevista. Esta estimación aplica el marco normativo conocido en la fecha del cálculo y no anticipa cambios legales futuros. Antes de decidir, habrá que comprobar la normativa vigente en la fecha efectiva.',
     invalidSalary: ca ? 'Introdueix un salari brut positiu i vàlid.' : en ? 'Enter a valid positive gross salary.' : 'Introduce un salario bruto positivo y válido.',
     months: (n) => ca ? `${n} ${n === 1 ? 'mes' : 'mesos'}` : en ? `${n} ${n === 1 ? 'month' : 'months'}` : `${n} ${n === 1 ? 'mes' : 'meses'}`,
     days: (n) => ca ? `${n.toFixed(2).replace('.', ',')} dies` : en ? `${n.toFixed(2)} days` : `${n.toFixed(2).replace('.', ',')} días`,
@@ -30,6 +42,35 @@ import { parseIsoDate, salaryToDaily, calculateObjective, calculateUnfair } from
   };
   const money = (value) => euro.format(Math.max(0, value));
   const dispatch = (name, details = {}) => { window.dispatchEvent(new CustomEvent('lm:track', { detail: { name, ...details } })); };
+  const syncDateConstraints = () => {
+    const today = localTodayIso();
+    if (startInput instanceof HTMLInputElement) {
+      startInput.max = today;
+      const futureStart = Boolean(startInput.value) && startInput.value > today;
+      if (futureStart) startInput.setAttribute('aria-invalid', 'true');
+      else startInput.removeAttribute('aria-invalid');
+    }
+    if (endInput instanceof HTMLInputElement) {
+      if (startInput instanceof HTMLInputElement && startInput.value) endInput.min = startInput.value;
+      else endInput.removeAttribute('min');
+      if (startInput instanceof HTMLInputElement && endInput.value >= startInput.value) endInput.removeAttribute('aria-invalid');
+    }
+    const future = endInput instanceof HTMLInputElement && endInput.value && endInput.value > today;
+    if (futureDateNote instanceof HTMLElement) {
+      futureDateNote.textContent = future ? t.futureDateHint : '';
+      futureDateNote.hidden = !future;
+    }
+  };
+  [startInput, endInput].forEach((input) => {
+    if (!(input instanceof HTMLInputElement)) return;
+    input.addEventListener('input', () => { syncDateConstraints(); result.hidden = true; error.hidden = true; if (futureResultNote instanceof HTMLElement) futureResultNote.hidden = true; });
+    input.addEventListener('change', syncDateConstraints);
+    input.addEventListener('focus', syncDateConstraints);
+    input.addEventListener('pointerdown', syncDateConstraints);
+  });
+  window.addEventListener('focus', syncDateConstraints);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncDateConstraints(); });
+  syncDateConstraints();
   const renderPeriodHelp = () => {
     if (!(periodSelect instanceof HTMLSelectElement) || !(paymentHelp instanceof HTMLElement)) return;
     const value = periodSelect.value;
@@ -64,21 +105,29 @@ import { parseIsoDate, salaryToDaily, calculateObjective, calculateUnfair } from
 
   form.addEventListener('submit', (event) => {
     event.preventDefault(); error.hidden = true; result.hidden = true;
+    if (futureResultNote instanceof HTMLElement) futureResultNote.hidden = true;
     const data = new FormData(form);
-    const start = parseIsoDate(String(data.get('inicio') || ''));
-    const end = parseIsoDate(String(data.get('fin') || ''));
+    const startValue = String(data.get('inicio') || '');
+    const endValue = String(data.get('fin') || '');
+    const start = parseIsoDate(startValue);
+    const end = parseIsoDate(endValue);
+    const todayIso = localTodayIso();
     const salaryValue = Number(String(data.get('salario') || '').replace(',', '.'));
     const salaryPeriod = String(data.get('periodo') || 'annual');
     const selectedScenario = String(data.get('escenario') || 'compare');
     const scenario = selectedScenario === 'objective' || selectedScenario === 'unfair' ? selectedScenario : 'compare';
     if (!start || !end) { error.textContent = t.missingDates; error.hidden = false; dispatch('calculator_error', { reason: 'missing_dates' }); return; }
-    if (end < start) { error.textContent = t.invalidDates; error.hidden = false; dispatch('calculator_error', { reason: 'invalid_dates' }); return; }
+    if (startValue > todayIso) { error.textContent = t.futureStart; error.hidden = false; startInput?.setAttribute('aria-invalid', 'true'); dispatch('calculator_error', { reason: 'future_start_date' }); return; }
+    if (endValue < startValue) { error.textContent = t.invalidDates; error.hidden = false; endInput?.setAttribute('aria-invalid', 'true'); dispatch('calculator_error', { reason: 'invalid_dates' }); return; }
+    const futureTermination = endValue > todayIso;
+    syncDateConstraints();
     let dailySalary;
     try { dailySalary = salaryToDaily(salaryValue, salaryPeriod); }
     catch (_) { error.textContent = t.invalidSalary; error.hidden = false; dispatch('calculator_error', { reason: 'invalid_salary' }); return; }
 
-    const objective = calculateObjective(start, end, dailySalary);
-    const unfair = calculateUnfair(start, end, dailySalary);
+    const referenceDate = parseIsoDate(todayIso);
+    const objective = calculateObjective(start, end, dailySalary, referenceDate);
+    const unfair = calculateUnfair(start, end, dailySalary, referenceDate);
     const selected = scenario === 'objective' ? objective : unfair;
     if (scenario === 'compare') {
       singleResult.hidden = true;
@@ -105,7 +154,11 @@ import { parseIsoDate, salaryToDaily, calculateObjective, calculateUnfair } from
         : (ca ? `${t.months(selected.months)} de servei · 20 dies de salari per any, amb un màxim de 12 mensualitats.` : en ? `${t.months(selected.months)} of service · 20 days of salary per year, capped at 12 monthly payments.` : `${t.months(selected.months)} de servicio · 20 días de salario por año, con un máximo de 12 mensualidades.`);
       summary.textContent = baseSummary + (selected.legacy ? t.legacy : '');
     }
+    if (futureResultNote instanceof HTMLElement) {
+      futureResultNote.textContent = futureTermination ? t.futureLegalNote : '';
+      futureResultNote.hidden = !futureTermination;
+    }
     result.hidden = false;
-    dispatch('calculator_complete', { scenario, service_months: selected.months, indemnity_days: Number(selected.days.toFixed(2)) });
+    dispatch('calculator_complete', { scenario, service_months: selected.months, indemnity_days: Number(selected.days.toFixed(2)), planned_termination: futureTermination });
   });
 })();
